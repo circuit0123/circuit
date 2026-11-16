@@ -107,6 +107,8 @@ test.describe("404, 500 and the banner", () => {
   test("/intros exists only under ui_v2: with it off it is the same 404", async ({ page }) => {
     await page.goto("/intros?scenario=default");
     await expect(page.getByRole("heading", { name: "We couldn't find that page" })).toBeVisible();
+    await page.goto("/intros/2?scenario=default");
+    await expect(page.getByRole("heading", { name: "We couldn't find that page" })).toBeVisible();
   });
 
   test("a screen that throws shows the 500 page and can try again", async ({ page }) => {

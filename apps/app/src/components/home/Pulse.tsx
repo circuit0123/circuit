@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAskIntro } from "./IntroSheet";
 import { useUiV2 } from "@/lib/uiV2";
-import { PostCardV2 } from "../v2/PostCardV2";
+import { PostFeedItem } from "../v5/PostFeedItem";
 import { loadFailed, memberHref, roleHref, useHome, useMarkPulseSeen, usePulse, useReact, useReport, type PulseEntry } from "@/data";
 
 const REASONS = ["Spam or scam", "Harassment or hate", "Misleading or fake", "Something else"];
@@ -63,7 +63,7 @@ export function Pulse() {
 
   const renderItem = (it: (typeof items)[number]) => {
     if (it.kind === "post") {
-      if (v2) return <div className="px-4 pb-4 lg:px-0"><PostCardV2 post={it.post} onReact={reactTo(it.post)} onMore={() => setMenu(it.post.id)} onOpenAuthor={memberHref(it.post.author.id) ? () => router.push(memberHref(it.post.author.id)!) : undefined} hideReactions={minor ? ["intro_me"] : undefined} /></div>;
+      if (v2) return <PostFeedItem post={it.post} onReact={reactTo(it.post)} onMore={() => setMenu(it.post.id)} onOpenAuthor={memberHref(it.post.author.id) ? () => router.push(memberHref(it.post.author.id)!) : undefined} hideReactions={minor ? ["intro_me"] : undefined} />;
       return <FeedItem><PostCard post={it.post} onReact={reactTo(it.post)} onMore={() => setMenu(it.post.id)} onOpenAuthor={memberHref(it.post.author.id) ? () => router.push(memberHref(it.post.author.id)!) : undefined} priority={false} hideReactions={minor ? ["intro_me"] : undefined} /></FeedItem>;
     }
     if (it.kind === "role") return <FeedItem><RoleCard role={it.role} onOpen={() => router.push(roleHref(it.role.id))} /></FeedItem>;

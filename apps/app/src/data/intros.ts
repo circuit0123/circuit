@@ -15,6 +15,17 @@ export class IntroError extends Error {
   constructor(readonly failure: IntroFailure) { super(failure); }
 }
 
+/** One sentence per reason an intro can't be sent (DESIGN.md §9: what happened, what to do). */
+export function introFailureText(f: IntroFailure, name: string): string {
+  switch (f) {
+    case "weekly_limit": return "You've used this week's intros. You can ask again next week.";
+    case "target_full": return `${name} isn't taking more intros this week. Try again next week.`;
+    case "no_path": return `You don't share a connection with ${name} yet.`;
+    case "under_18": return "Introductions aren't available for under-18 accounts.";
+    default: return "Couldn't send that. Check your connection and try again.";
+  }
+}
+
 function failureOf(e: unknown): IntroFailure {
   if (!(e instanceof ApiError)) return "failed";
   if (e.code === "intro_weekly_limit") return "weekly_limit";
@@ -63,9 +74,9 @@ export function useRequestIntro() {
   const { key: dropKey } = useKey("drop");
   const { key: capacityKey } = useKey("intro-capacity");
   return useMutation({
-    mutationFn: async ({ id, fromDrop }: { id: number; fromDrop?: boolean }) => {
+    mutationFn: async ({ id, fromDrop, message }: { id: number; fromDrop?: boolean; /** An optional note (up to 500 characters) for whoever is asked first. */ message?: string }) => {
       try {
-        await unwrap(api.POST("/api/intros", { body: { target_id: id, message: "" } }));
+        await unwrap(api.POST("/api/intros", { body: { target_id: id, message: message ?? "" } }));
       } catch (e) {
         throw new IntroError(failureOf(e));
       }
@@ -92,9 +103,9 @@ export type IntroRow = {
   stage: string;
   /** The viewer is the one who has to answer now. */
   canRespond: boolean;
-  requester: { id: number; name: string };
-  target: { id: number; name: string };
-  via: { id: number; name: string } | null;
+  requester: { id: number; name: string; photo: string | null };
+  target: { id: number; name: string; photo: string | null };
+  via: { id: number; name: string; photo: string | null } | null;
   message: string;
   /** 1–5 once the person who asked has rated it. */
   rating: number | null;
@@ -103,7 +114,7 @@ export type IntroRow = {
   line: string;
 };
 
-const person = (p: { id: number; display_name: string }) => ({ id: p.id, name: p.display_name });
+const person = (p: { id: number; display_name: string; photo?: string | null }) => ({ id: p.id, name: p.display_name, photo: p.photo ?? null });
 
 function introLine(i: { my_role: string; status: string; stage: string; via?: { display_name: string } | null; target: { display_name: string } }): string {
   if (i.status === "accepted" || i.status === "completed") return "Accepted";
@@ -153,16 +164,6 @@ export function useIntros(box: IntroBox) {
     queryFn: async () => (await unwrap(api.GET("/api/intros", { params: { query: { box, limit: 50 } } }))).items.map(toIntroRow),
   });
   return { rows: q.data ?? [], isPending: q.isPending && q.fetchStatus !== "idle", isError: q.isError, refetch: q.refetch };
-}
-
-/**
- * How many intros are waiting for the viewer to answer: asked of me and passing through me, where it is my turn. The v5 Intros tab badge.
- * Under-18s have no intros (the hooks are off for them), so this is 0.
- */
-export function useIntrosWaiting(): number {
-  const received = useIntros("received").rows;
-  const brokered = useIntros("brokered").rows;
-  return [...received, ...brokered].filter((r) => r.canRespond).length;
 }
 
 /** Accept or decline an intro when it's your turn (the mutual connection answers first, then the person). Safe to repeat. */

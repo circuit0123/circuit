@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { composeHref, useHome, useUnreadCount } from "@/data";
 import { useDesktop } from "@/hooks/useDesktop";
 import { useUiV2 } from "@/lib/uiV2";
-import { HomeHeader } from "../v5/HomeHeader";
+import { HomeV5 } from "../v5/HomeV5";
 import { DropSection } from "./DropSection";
 import { LiveWireSection } from "./LiveWireSection";
 import { Pulse } from "./Pulse";
@@ -56,7 +56,7 @@ export function Home() {
       )}
     </>
   );
-  if (v2) return <div className="bg-bg text-text"><HomeHeader /><h1 className="sr-only">Today</h1>{body}</div>;
+  if (v2) return <HomeV5 />;
   return (
     <Screen title="Today" left={home.pulse ? <NewBuildLog /> : undefined} right={<NotificationsBell />}>
       {body}

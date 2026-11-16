@@ -1,4 +1,5 @@
 import { cx } from "../cx";
+import { firstName } from "../LiveWire";
 import { Avatar } from "./Avatar";
 import { VouchIcon } from "./icons";
 
@@ -40,7 +41,7 @@ export function InviteCard({ title, meta, status, cover, voucher, href, onNaviga
         {voucher && (
           <span className="mt-2.5 flex items-center gap-1.5 text-subhead text-text">
             <Avatar id={voucher.id} name={voucher.name} src={voucher.photo ?? null} size={20} />
-            {voucher.name.trim().split(/\s+/)[0]} vouches
+            {firstName(voucher.name)} vouches
             <span className="text-accent"><VouchIcon size={14} strokeWidth={2.2} /></span>
           </span>
         )}

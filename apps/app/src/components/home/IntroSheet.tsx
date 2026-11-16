@@ -2,7 +2,9 @@
 
 import { Button, Sheet, Skeleton, firstName, useToast } from "@circuit/ui";
 import { createContext, useCallback, useContext, useState } from "react";
-import { IntroError, useIntroCapacity, useIntroPath, useRequestIntro, type IntroFailure } from "@/data";
+import { IntroError, introFailureText, useIntroCapacity, useIntroPath, useRequestIntro, type IntroFailure } from "@/data";
+import { useUiV2 } from "@/lib/uiV2";
+import { AskSheetV5 } from "../v5/AskSheetV5";
 
 type Target = { id: number; name: string; /** From the Daily Drop: the swipe is recorded with the intro. */ fromDrop?: boolean };
 type Ask = (target: Target, onSent?: () => void) => void;
@@ -11,24 +13,16 @@ const Ctx = createContext<Ask>(() => {});
 /** Every "Intro me" opens the same confirm sheet. Returns `ask(target, onSent)`; `onSent` runs after the request went through. */
 export const useAskIntro = () => useContext(Ctx);
 
-/** One sentence per reason an intro can't be sent (DESIGN.md §9: what happened, what to do). */
-export function introFailureText(f: IntroFailure, name: string): string {
-  switch (f) {
-    case "weekly_limit": return "You've used this week's intros. You can ask again next week.";
-    case "target_full": return `${name} isn't taking more intros this week. Try again next week.`;
-    case "no_path": return `You don't share a connection with ${name} yet.`;
-    case "under_18": return "Introductions aren't available for under-18 accounts.";
-    default: return "Couldn't send that. Check your connection and try again.";
-  }
-}
+export { introFailureText };
 
 export function IntroProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState<{ target: Target; onSent?: () => void } | null>(null);
   const ask = useCallback<Ask>((target, onSent) => setOpen({ target, onSent }), []);
+  const v5 = useUiV2();
   return (
     <Ctx.Provider value={ask}>
       {children}
-      <IntroSheet open={open} onClose={() => setOpen(null)} />
+      {v5 ? <AskSheetV5 open={open} onClose={() => setOpen(null)} /> : <IntroSheet open={open} onClose={() => setOpen(null)} />}
     </Ctx.Provider>
   );
 }

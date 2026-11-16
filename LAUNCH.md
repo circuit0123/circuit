@@ -286,7 +286,7 @@ Design kit: `design-kit/` (README.md, COMPONENTS.md). Everything stays behind `N
 - [x] 1 Foundations: kit tokens scoped to `data-ui="v2"`, Tailwind names, icons, Logo, dark only, `make check-v5-tokens`, `/design` v5 section
 - [x] 2 Shell: four-tab bar (Home, Intros, Discover, Inbox) with real badges, nav header (lockup, +, avatar), back button; Profile and Circuits become pushed screens; bell on Profile
 - [x] 3 Core atoms (`packages/ui/src/v5`): button, chip, tag, avatar stack, startup logo, grouped list, row, switch, stepper, fields, segmented control, sheet, bottom bar, invite card, post (icon button and avatar came in Phase 2)
-- [ ] 4 Screens A: Home, Intros, Intro detail, Ask sheet
+- [x] 4 Screens A: Home, Intros, Intro detail ("Meet <person>"), Ask sheet (with an optional note); Live wire left off v5 Home (your choice)
 - [ ] 5 Backend: neighbourhoods and coarse map pins (migration, local only)
 - [ ] 6 Screens B: Discover, Startup, Event (Event stays hidden until Stage 4g)
 - [ ] 7 Screens C: Inbox, Chat

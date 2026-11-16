@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { composeHref, useFeatures, useInboxDot, useMe, useNotificationNudges, useUnreadCount } from "@/data";
 import { useDesktop } from "@/hooks/useDesktop";
 import { useUiV2 } from "@/lib/uiV2";
-import { IntrosTab } from "./v5/IntrosTab";
+import { Intros } from "./v5/Intros";
 import { TabBarV5 } from "./v5/TabBarV5";
 import { V5_TABS } from "./v5/tabs";
 import { Circuits } from "./circuits/Circuits";
@@ -22,7 +22,7 @@ import { Profile } from "./profile/Profile";
 /** The screen behind each tab id. Circuits is only in the bar while its flag is on (the features hook decides). */
 const NODES: Record<string, React.ReactNode> = {
   home: <Home />,
-  intros: <IntrosTab />, // v5 only
+  intros: <Intros />, // v5 only
   discover: <Discover />,
   circuits: <Circuits />,
   inbox: <Inbox />,
@@ -102,7 +102,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <TabPager className={pushed ? undefined : "min-h-dvh overflow-x-clip"} tabs={panes} value={active} progress={progress} swipe={!!me?.appearance.swipeTabs && !desktop && !pushed} onSwipe={(id) => select(id)} />
             {pushed && children}
           </main>
-          {!pushed && desktop && active === "home" && <HomeRail />}
+          {!pushed && desktop && active === "home" && !v2 && <HomeRail />}
         </div>
       </div>
 

@@ -6,9 +6,9 @@ import { ChevronIcon } from "./icons";
  * with a 1px `border` between them. A row can have a 40px icon tile and trailing content: a chevron, a Switch, a Stepper, a Tag or any node.
  * A row is a link (`href`), a button (`onClick`) or static. A row that holds a Switch or Stepper is static: no control inside another.
  */
-export function GroupedList({ header, children, className }: { header?: string; children: React.ReactNode; className?: string }) {
+export function GroupedList({ header, children, flush, className }: { header?: string; children: React.ReactNode; /** No side margins: the parent already sets the screen's 16px inset. */ flush?: boolean; className?: string }) {
   return (
-    <section className={cx("mx-4", className)}>
+    <section className={cx(!flush && "mx-4", className)}>
       {header && <h2 className="mb-2 text-subhead font-medium text-text-secondary">{header}</h2>}
       <ul className="divide-y divide-border overflow-hidden rounded-md bg-surface">{children}</ul>
     </section>
@@ -20,6 +20,8 @@ type RowProps = {
   subtitle?: string;
   /** The icon inside the 40px tile. */
   icon?: React.ReactNode;
+  /** Something that replaces the tile, such as an Avatar. */
+  leading?: React.ReactNode;
   trailing?: React.ReactNode;
   className?: string;
 } & ({ href: string; onNavigate?: () => void; onClick?: undefined } | { onClick: () => void; href?: undefined; onNavigate?: undefined } | { href?: undefined; onClick?: undefined; onNavigate?: undefined });
@@ -30,7 +32,8 @@ export const RowChevron = () => <span className="text-icon-muted"><ChevronIcon s
 export function Row(p: RowProps) {
   const body = (
     <>
-      {p.icon && <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-tile bg-surface-raised text-text-secondary">{p.icon}</span>}
+      {p.leading}
+      {p.icon && !p.leading && <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-tile bg-surface-raised text-text-secondary">{p.icon}</span>}
       <span className="min-w-0 flex-1">
         <span className="block text-callout font-semibold">{p.title}</span>
         {p.subtitle && <span className="block text-subhead text-text-secondary">{p.subtitle}</span>}

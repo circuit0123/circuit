@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { checkPage as axeCheck } from "../e2e/helpers";
+import { checkPage as axeCheck, hideDevOverlay } from "../e2e/helpers";
 
 /**
  * ui_v2 (docs/ui-v2-plan.md §6) on mock mode with NEXT_PUBLIC_UI_V2=on: each rebuilt screen renders at 390px and 1440px, with axe.
@@ -11,6 +11,7 @@ const checkPage = (page: Page, label: string) => axeCheck(page, label, { exclude
 
 const open = async (page: Page, path: string) => {
   await page.goto(path.includes("?") ? path : `${path}?scenario=default`);
+  await hideDevOverlay(page);
   await expect(page.locator("html")).toHaveAttribute("data-ui", "v2");
 };
 const checkAxeIn = async (page: Page, include: string) => {
@@ -62,21 +63,12 @@ test.describe("ui_v2", () => {
 
   test("Badges come from real data and say so in the name", async ({ page }, info) => {
     test.skip(!phoneOnly(info), "phone bar");
-    await open(page, "/?scenario=requests"); // one intro asked of you and one passing through you
+    await open(page, "/?scenario=requests"); // three suggestions, one intro asked of you and one passing through you
     const bar = page.getByRole("navigation", { name: "Main" });
-    await expect(bar.getByRole("link", { name: "Intros, 2 new" })).toBeVisible();
+    await expect(bar.getByRole("link", { name: "Intros, 5 new" })).toBeVisible(); // 3 suggestions + 2 intros waiting for you
     await open(page, "/?scenario=empty");
     await expect(bar.getByRole("link", { name: "Intros" })).toBeVisible(); // no badge, so the plain name
     await expect(bar.getByRole("link", { name: /new$/ })).toHaveCount(0);
-  });
-
-  test("Intros: an honest screen until Phase 4, and none for under-18s", async ({ page }) => {
-    await open(page, "/intros?scenario=requests");
-    await expect(page.getByRole("heading", { name: "Intros", level: 1 })).toBeVisible();
-    await expect(page.getByText("2 introductions are waiting for your answer.")).toBeVisible();
-    await checkPage(page, "intros");
-    await open(page, "/intros?scenario=under18");
-    await expect(page.getByText("Introductions aren't available on accounts under 18.")).toBeVisible();
   });
 
   test("The + is only there while Pulse is on", async ({ page }) => {

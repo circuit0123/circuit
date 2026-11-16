@@ -15,21 +15,28 @@ type Props = {
   /** An account run by Circuit (pip): shows a Bot tag instead. */
   bot?: boolean;
   meta: string;
+  /** What the verified icon says to a screen reader. "Vouched" when someone vouches for the author, "Verified" for a verification level. */
+  badgeLabel?: string;
+  /** Opens the author's profile. The name becomes the button. */
+  onOpenAuthor?: () => void;
+  /** A control at the end of the first line, such as a "More options" button. */
+  menu?: React.ReactNode;
   children: React.ReactNode;
   attachment?: React.ReactNode;
   actions?: React.ReactNode;
   className?: string;
 };
 
-export function Post({ author, vouched, bot, meta, children, attachment, actions, className }: Props) {
+export function Post({ author, vouched, bot, meta, badgeLabel = "Vouched", onOpenAuthor, menu, children, attachment, actions, className }: Props) {
   return (
     <article className={cx("flex gap-3 border-b border-border px-4 py-3", className)}>
       <Avatar id={author.id} name={author.name} src={author.photo ?? null} size={36} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1 text-body">
-          <span className="shrink-0 font-semibold">{author.name}</span>
-          {bot ? <Tag>Bot</Tag> : vouched && <span className="text-accent"><VouchIcon size={14} strokeWidth={2.2} label="Vouched" /></span>}
-          <span className="truncate text-text-secondary">· {meta}</span>
+          {onOpenAuthor ? <button type="button" onClick={onOpenAuthor} className="hit-44 shrink-0 text-left font-semibold">{author.name}</button> : <span className="shrink-0 font-semibold">{author.name}</span>}
+          {bot ? <Tag>Bot</Tag> : vouched && <span className="text-accent"><VouchIcon size={14} strokeWidth={2.2} label={badgeLabel} /></span>}
+          <span className="min-w-0 flex-1 truncate text-text-secondary">· {meta}</span>
+          {menu && <span className="-my-2 -mr-2 shrink-0">{menu}</span>}
         </div>
         <div className="mt-1 text-body">{children}</div>
         {attachment && <div className="mt-2.5">{attachment}</div>}

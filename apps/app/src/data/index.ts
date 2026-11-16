@@ -13,6 +13,7 @@ export * from "./gate";
 export * from "./home";
 export * from "./inbox";
 export * from "./intros";
+export * from "./introsV5";
 export * from "./jobs";
 export * from "./links";
 export * from "./join";

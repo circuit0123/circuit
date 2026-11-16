@@ -73,7 +73,7 @@ export function V5Atoms() {
       </Block>
 
       <Block title="Grouped list">
-        <GroupedList header="Rows" className="mx-0 max-w-md">
+        <GroupedList header="Rows" flush className="max-w-md">
           <Row icon={<SettingsIcon size={22} />} title="Opens something" subtitle="With a subtitle" trailing={<RowChevron />} onClick={() => {}} />
           <Row title="A tag on the right" trailing={<Tag tone="accent">New</Tag>} />
           <Row title="Allow intro requests" subtitle="People you know can introduce you" trailing={<Switch label="Allow intro requests" checked={sw.a} onChange={(a) => setSw({ ...sw, a })} />} />

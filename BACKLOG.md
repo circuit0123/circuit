@@ -74,3 +74,7 @@ The code has 10 fixed sectors (`seed/data.py`); CLAUDE.md plans ~25. `load_start
 
 ## Note — flaky test (found during the v5 redesign, Nov 2026)
 Flaky test: `apps/app/tests/tabpager.spec.ts` "five-tab pager (/design/pager) › each tab keeps its scroll position across swipes" (phone project) fails about half the time (scrollY is not restored within 500ms after a swipe back). Seen failing 5 of 10 on the Phase 2 code, so it predates the v5 work. Find out whether it is the test's timing or a real scroll-restore bug in `TabPager`.
+
+## Note — Live wire under v5 (decided in the v5 redesign, Nov 2026)
+The v5 design kit's Home has no Live wire (the row of shipped / hiring / needs / joined / closed-a-circuit updates, F16), so under `ui_v2` Home no longer shows it. The feature, API and the old UI are untouched. Decide where it goes in v5 (above the intros, below Pulse, or on Discover), then build it with the v5 atoms.
+

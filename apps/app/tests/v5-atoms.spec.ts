@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { hideDevOverlay } from "../e2e/helpers";
 
 /**
  * v5 atoms (Phase 3) on /design with NEXT_PUBLIC_UI_V2=on: roles and names, keyboard, the sheet's focus handling, 44px tappable areas, fields
@@ -8,6 +9,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const open = async (page: Page) => {
   await page.goto("/design?scenario=default");
+  await hideDevOverlay(page);
   await expect(page.locator("html")).toHaveAttribute("data-ui", "v2");
   await expect(page.locator('section[aria-label="v5 atoms"]')).toBeVisible();
 };
