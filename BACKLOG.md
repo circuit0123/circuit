@@ -71,3 +71,6 @@ Priority: P1 = during pilot · P2 = after pilot · Later = only when data says s
 
 ## Note — sector list (from the startup load, Oct 2026)
 The code has 10 fixed sectors (`seed/data.py`); CLAUDE.md plans ~25. `load_startups` folds the CSV's 22 sector words into the 10 (ai and spacetech → deeptech, climate → cleantech, mobility → logistics, ecommerce/consumer/media/gaming → d2c, proptech/hrtech/legaltech → saas). When the sector list grows, re-map and re-run the load.
+
+## Note — flaky test (found during the v5 redesign, Nov 2026)
+Flaky test: `apps/app/tests/tabpager.spec.ts` "five-tab pager (/design/pager) › each tab keeps its scroll position across swipes" (phone project) fails about half the time (scrollY is not restored within 500ms after a swipe back). Seen failing 5 of 10 on the Phase 2 code, so it predates the v5 work. Find out whether it is the test's timing or a real scroll-restore bug in `TabPager`.

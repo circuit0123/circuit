@@ -115,7 +115,7 @@ export function V5Foundations() {
 
       <div className="flex flex-col gap-3">
         <h3 className="text-headline">Shell</h3>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <IconButton label="New build log" onClick={() => {}}><PlusIcon size={22} /></IconButton>
           <IconButton label="Notifications, unread" dot onClick={() => {}}><PlusIcon size={22} /></IconButton>
           {([28, 32, 36, 44, 64, 80] as const).map((n) => <Avatar key={n} id={n} name="Riya Sharma" size={n} />)}

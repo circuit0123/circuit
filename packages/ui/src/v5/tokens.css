@@ -56,6 +56,9 @@
   --duration-medium: 410ms;
   --ease: cubic-bezier(.25, 1, .5, 1);
 
+  /* The smallest tappable area (kit `hit-target`). Small controls keep their drawn size and reach this with `hit-44`. */
+  --hit-target: 44px;
+
   /* Radius scale (kit). Redefines Tailwind's sm/md/lg/xl under v5 only. */
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -159,7 +162,39 @@
   --text-tab--font-weight: 500;
   --text-tab--letter-spacing: 0em;
 
+  /* Kit dimensions that are not on its scale (COMPONENTS.md): row icon tile 10, tag 6, segmented track 11 and segment 9, the invite code
+     field at 22px mono with 0.12em tracking, a 10px initial for the 20px avatar, and the switch knob's shadow. Named here so a component
+     never writes the raw value. */
+  --radius-tile: 10px;
+  --radius-tag: 6px;
+  --radius-track: 11px;
+  --radius-segment: 9px;
+  --text-code: 22px;
+  --text-code--line-height: 28px;
+  --text-code--font-weight: 400;
+  --text-code--letter-spacing: 0.12em;
+  --text-micro: 10px;
+  --text-micro--line-height: 12px;
+  --text-micro--font-weight: 600;
+  --text-micro--letter-spacing: 0em;
+  --shadow-knob: 0 2px 4px rgba(0, 0, 0, 0.3);
+
   --ease-circuit: cubic-bezier(.25, 1, .5, 1);
+}
+
+/* A small control keeps the size the kit draws and still gets a 44px tappable area: a centred, invisible box at least `--hit-target` wide
+   and tall. Used on the 36px buttons, chips and stepper buttons and the 31px switch. */
+@utility hit-44 {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, var(--hit-target));
+    height: max(100%, var(--hit-target));
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* `duration-fast` (175ms: press, toggles) and `duration-medium` (410ms: content entering, sheets). */
@@ -168,11 +203,17 @@
 
 /* Press: scale .97 over the fast duration. Entering content: fades in from 8px below (stagger with animation-delay in 40ms steps). */
 :root[data-ui="v2"] .tap { transition: transform var(--duration-fast) var(--ease), opacity var(--duration-fast) ease; }
-:root[data-ui="v2"] .tap:active { transform: scale(.97); opacity: .85; }
+:root[data-ui="v2"] .tap:not(:disabled):not([aria-disabled="true"]):active { transform: scale(.97); opacity: .85; }
 @keyframes circuit-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 :root[data-ui="v2"] .enter { animation: circuit-in var(--duration-medium) var(--ease) both; }
 
+/* Sheet (COMPONENTS.md): slides up over the medium duration, over a 60% black dim that fades in. Both off under reduced motion. */
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes dim-in { from { opacity: 0; } to { opacity: 1; } }
+:root[data-ui="v2"] dialog.sheet-v5[open] { animation: sheet-up var(--duration-medium) var(--ease) both; }
+:root[data-ui="v2"] dialog.sheet-v5::backdrop { background: rgb(0 0 0 / 0.6); animation: dim-in 300ms ease both; }
+
 /* Reduced motion turns every animation and transition off. */
 @media (prefers-reduced-motion: reduce) {
-  :root[data-ui="v2"] *, :root[data-ui="v2"] *::before, :root[data-ui="v2"] *::after { animation: none !important; transition: none !important; }
+  :root[data-ui="v2"] *, :root[data-ui="v2"] *::before, :root[data-ui="v2"] *::after, :root[data-ui="v2"] dialog::backdrop { animation: none !important; transition: none !important; }
 }

@@ -3,11 +3,12 @@ import { cx } from "../cx";
 /**
  * Avatar (COMPONENTS.md): a photo when the person has one, otherwise initials on a tint (green, warm or cool) picked by a stable hash of
  * the id, so the same person is always the same colour. Decorative (`aria-hidden`): the name is always written next to it.
- * 32 is the Home header's size, between the kit's 28 and 36.
+ * 32 is the Home header's size, between the kit's 28 and 36; 20 is the voucher line on an invite card.
  */
-export type AvatarSize = 28 | 32 | 36 | 44 | 64 | 80;
+export type AvatarSize = 20 | 28 | 32 | 36 | 44 | 64 | 80;
 
 const SIZE: Record<AvatarSize, string> = {
+  20: "size-5 text-micro",
   28: "size-7 text-caption",
   32: "size-8 text-caption",
   36: "size-9 text-subhead",
