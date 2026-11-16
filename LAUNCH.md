@@ -281,6 +281,23 @@ Deployment (next session):
 - [x] RUNBOOK.md: deploy, rollback, restore, rotate secrets, outage, data request, takedown — completed in B7 part 2 ("Running the beta": deploy approval, invite codes, waitlist, flags, takedowns, staging load test, incident checklist, contacts, dated manual checks). The `<…>` placeholders are yours to fill
 - [ ] All tests and smoke green
 
+## Stage R — v5 redesign behind `ui_v2` (branch `redesign-v5`, one commit per phase; plan in PROGRESS.md)
+Design kit: `design-kit/` (README.md, COMPONENTS.md). Everything stays behind `NEXT_PUBLIC_UI_V2`; the old UI works with it off. Each phase: typecheck, lint, `make test-web` (flag off), `make test-web-v2`, `next build`.
+- [x] 1 Foundations: kit tokens scoped to `data-ui="v2"`, Tailwind names, icons, Logo, dark only, `make check-v5-tokens`, `/design` v5 section
+- [ ] 2 Shell: four-tab bar (Home, Intros, Discover, Inbox), nav header, back button
+- [ ] 3 Core atoms (`packages/ui/src/v5`): button, icon button, chip, tag, avatar, avatar stack, grouped list, row, switch, stepper, field, sheet, bottom bar
+- [ ] 4 Screens A: Home, Intros, Intro detail, Ask sheet
+- [ ] 5 Backend: neighbourhoods and coarse map pins (migration, local only)
+- [ ] 6 Screens B: Discover, Startup, Event (Event stays hidden until Stage 4g)
+- [ ] 7 Screens C: Inbox, Chat
+- [ ] 8 Screens D: Profile, Notifications, Settings (incl. "Max requests per week")
+- [ ] 9 Screens E: onboarding (Welcome, Invite, Role, Photo, Offers)
+- [ ] 10 In-app map (MapLibre + OpenFreeMap, kit colours, OSM credit)
+- [ ] 11 Public `/chennai` page + public startups endpoint
+- [ ] 12 Startup logos (Brandfetch, lettermark fallback)
+- [ ] 13 pip, the news bot (RSS headlines, admin-managed feeds)
+- [ ] 14 Cleanup: delete the PM code and its aliases
+
 ## Stage 12 — Go live
 - [ ] [YOU] Buy domain; follow PRODUCTION.md §2a switch checklist
 - [ ] [YOU] Fresh-eyes test with 5 real students + 1 founder; fix what confused them

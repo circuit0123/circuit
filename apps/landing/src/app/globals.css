@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@circuit/ui/tokens.css";
+@import "@circuit/ui/v5/tokens.css";
 @source "../../../../packages/ui/src";
 
 /* The hero subhead (Landing.dc.html): Title 2 size, regular weight, body line height. Landing only. */

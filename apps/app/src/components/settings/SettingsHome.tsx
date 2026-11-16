@@ -4,6 +4,7 @@ import { Button, ErrorState, GroupedList, ListRow, PushScreen, Skeleton } from "
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { APP_VERSION } from "@/lib/env";
+import { useUiV2 } from "@/lib/uiV2";
 import { loadFailed, settingsHref, useMe, useSettings, useSignOut } from "@/data";
 import { goBack } from "../jobs/JobScreen";
 import { ROW_INSET } from "../sheets";
@@ -27,6 +28,7 @@ export function SettingsHome() {
   const router = useRouter();
   const s = useSettings();
   const me = useMe().data;
+  const v5 = useUiV2(); // v5 is dark only, so there is no Appearance row (the member's saved choice is kept)
   const [verify, setVerify] = useState(false);
   const out = useSignOut();
   const v = s.summary;
@@ -45,9 +47,11 @@ export function SettingsHome() {
             <ListRow className={ROW_INSET} title="Notifications" value={v.notifications} onClick={go(settingsHref("notifications"))} />
             <ListRow className={ROW_INSET} title="Blocked people" value={v.blocked ? String(v.blocked) : "None"} onClick={go(settingsHref("blocked"))} />
           </GroupedList>
-          <GroupedList header="Appearance">
-            <ListRow className={ROW_INSET} title="Appearance" value={v.appearance} onClick={go(settingsHref("appearance"))} />
-          </GroupedList>
+          {!v5 && (
+            <GroupedList header="Appearance">
+              <ListRow className={ROW_INSET} title="Appearance" value={v.appearance} onClick={go(settingsHref("appearance"))} />
+            </GroupedList>
+          )}
           <GroupedList header="Your data">
             <ListRow className={ROW_INSET} title="Export my data" onClick={go(settingsHref("export"))} />
             <ListRow className={ROW_INSET} title="Delete account" danger onClick={go(settingsHref("delete"))} />

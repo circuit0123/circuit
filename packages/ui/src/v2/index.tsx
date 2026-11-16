@@ -1,28 +1,11 @@
 import { cx } from "../cx";
+import { CircuitLockup, CircuitMark } from "../v5/Logo";
 
 /** UI v2 building blocks (docs/ui-v2-plan.md §2). Colours come from the --c-* tokens, which exist only under <html data-ui="v2">. */
 
-/** The PM logo, copied from PMHome.dc.html: emerald arc, three nodes, "circuit" in Geist. Not the brand file; see the plan, risk 1. */
+/** The kit's Circuit logo (v5/Logo.tsx, never redrawn or recoloured). Kept under its PM name until the PM screens are replaced. */
 export function LogoV2({ height = 23, wordmark = true, className }: { height?: number; wordmark?: boolean; className?: string }) {
-  return (
-    <span className={cx("inline-flex items-center gap-2", className)}>
-      <svg width={(height * 32) / 23} height={height} viewBox="6 22 88 62" role="img" aria-label="Circuit">
-        <defs>
-          <mask id="logo-v2-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-            <rect x="0" y="0" width="100" height="100" fill="#fff" />
-            <circle cx="20" cy="68" r="11" fill="#000" />
-            <circle cx="80" cy="68" r="11" fill="#000" />
-            <circle cx="50" cy="39.5" r="8" fill="#000" />
-          </mask>
-        </defs>
-        <path d="M20 68 C20 30, 80 30, 80 68" fill="none" stroke="#2FBF8A" strokeWidth="7" strokeLinecap="round" mask="url(#logo-v2-mask)" />
-        <circle cx="20" cy="68" r="7" fill="#2FBF8A" />
-        <circle cx="80" cy="68" r="7" fill="#2FBF8A" />
-        <circle cx="50" cy="39.5" r="4" fill="#ECEDEF" />
-      </svg>
-      {wordmark && <span className="text-[18px] font-semibold tracking-[-0.035em]" style={{ fontSize: Math.round((height * 18) / 23) }}>circuit</span>}
-    </span>
-  );
+  return <span className={cx("inline-flex", className)}>{wordmark ? <CircuitLockup height={height} /> : <CircuitMark height={height} />}</span>;
 }
 
 /** Two-line display headline; the second line is outlined. One per screen. */

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circuit · Offers and needs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D0C}
+a{color:#F4F6F5;text-decoration:none}
+button,input,textarea{font-family:inherit}
+input::placeholder,textarea::placeholder{color:#8A918D}
+:focus-visible{outline:2px solid #2FBF8A;outline-offset:2px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+.in{animation:in 410ms cubic-bezier(.25,1,.5,1) both}
+.d1{animation-delay:40ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:160ms}
+.sheet{animation:sheet 410ms cubic-bezier(.25,1,.5,1) both}.dim{animation:dim 300ms ease both}
+.tap{transition:transform 175ms cubic-bezier(.25,1,.5,1),opacity 175ms ease}
+.tap:active{transform:scale(.97);opacity:.85}
+.scroller{scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0B0D0C; color: #F4F6F5; font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; ">
+<header style="position: relative; height: 56px; padding: 6px 12px 0 12px; display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; align-items: center"><div style="display: flex"><a class="tap" href="Photo.dc.html" aria-label="Back" style="position: relative; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #F4F6F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a></div><span></span><div style="display: flex; justify-content: flex-end; gap: 8px"><a class="tap" href="#skip" style="height: 44px; display: flex; align-items: center; padding: 0 8px; font-size: 15px; line-height: 20px; font-weight: 500; color: #9AA19D; ">Skip</a></div></header>
+<div style="margin: 4px 16px 0 16px"><div role="progressbar" aria-label="Step 4 of 5" aria-valuemin="1" aria-valuemax="5" aria-valuenow="4" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px"><span style="height: 4px; border-radius: 2px; background: #2FBF8A"></span><span style="height: 4px; border-radius: 2px; background: #2FBF8A"></span><span style="height: 4px; border-radius: 2px; background: #2FBF8A"></span><span style="height: 4px; border-radius: 2px; background: #2FBF8A"></span><span style="height: 4px; border-radius: 2px; background: #2A2F2C"></span></div></div>
+<div class="in" style="margin: 32px 16px 0 16px">
+  <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.025em; ">What do you offer and need?</h1>
+  <a class="tap" href="#resume" style="margin-top: 16px; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; border: 1px dashed #2A2F2C">
+    <span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #11291F; color: #2FBF8A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5"></path><path d="M5 19h14"></path></svg></span>
+    <span><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 500;  font-weight: 600">Upload your resume</span><span style="display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D; ">We'll suggest these for you to confirm</span></span></a>
+  <h2 style="margin: 24px 0 8px 0; font-size: 17px; line-height: 22px; font-weight: 600; ">I can help with</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="tap" aria-pressed="true" style="height: 36px; padding: 0 12px; border: 1px solid #2FBF8A; border-radius: 999px; background: #11291F; color: #9FE3C6; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>React</button><button class="tap" aria-pressed="true" style="height: 36px; padding: 0 12px; border: 1px solid #2FBF8A; border-radius: 999px; background: #11291F; color: #9FE3C6; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Maps</button><button class="tap" aria-pressed="true" style="height: 36px; padding: 0 12px; border: 1px solid #2FBF8A; border-radius: 999px; background: #11291F; color: #9FE3C6; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>UI design</button><button class="tap" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #2A2F2C; border-radius: 999px; background: transparent; color: #F4F6F5; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">Flutter</button><button class="tap" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #2A2F2C; border-radius: 999px; background: transparent; color: #F4F6F5; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">Python</button><button class="tap" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #2A2F2C; border-radius: 999px; background: transparent; color: #F4F6F5; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">Pitch decks</button><button class="tap" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #2A2F2C; border-radius: 999px; background: transparent; color: #F4F6F5; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">Tamil content</button><button class="tap" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #2A2F2C; border-radius: 999px; background: transparent; color: #F4F6F5; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">Sales</button></div>
+  <h2 style="margin: 24px 0 8px 0; font-size: 17px; line-height: 22px; font-weight: 600; ">I'm looking for</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="tap" aria-pressed="true" style="height: 36px; padding: 0 12px; border: 1px solid #2FBF8A; border-radius: 999px; background: #11291F; color: #9FE3C6; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>A mentor</button><button class="tap" aria-pressed="true" style="height: 36px; padding: 0 12px; border: 1px solid #2FBF8A; border-radius: 999px; background: #11291F; color: #9FE3C6; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Paid internship</button><button class="tap" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #2A2F2C; border-radius: 999px; background: transparent; color: #F4F6F5; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">Co-founder</button><button class="tap" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #2A2F2C; border-radius: 999px; background: transparent; color: #F4F6F5; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">Pricing help</button><button class="tap" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #2A2F2C; border-radius: 999px; background: transparent; color: #F4F6F5; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer">Test users</button></div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 34px 16px; background: rgba(11,13,12,0.94); border-top: 1px solid #2A2F2C; "><a class="tap" href="Home.dc.html" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 0; border-radius: 12px; background: #2FBF8A; color: #06140E; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; cursor: pointer; ">Finish</a>
+<p style="margin: 8px 0 0 0; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA19D;  font-weight: 400">Your first introductions arrive tomorrow at 8:00 AM.</p></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

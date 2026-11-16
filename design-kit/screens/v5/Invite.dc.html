@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circuit · Invite code</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D0C}
+a{color:#F4F6F5;text-decoration:none}
+button,input,textarea{font-family:inherit}
+input::placeholder,textarea::placeholder{color:#8A918D}
+:focus-visible{outline:2px solid #2FBF8A;outline-offset:2px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+.in{animation:in 410ms cubic-bezier(.25,1,.5,1) both}
+.d1{animation-delay:40ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:160ms}
+.sheet{animation:sheet 410ms cubic-bezier(.25,1,.5,1) both}.dim{animation:dim 300ms ease both}
+.tap{transition:transform 175ms cubic-bezier(.25,1,.5,1),opacity 175ms ease}
+.tap:active{transform:scale(.97);opacity:.85}
+.scroller{scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0B0D0C; color: #F4F6F5; font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; ">
+<header style="position: relative; height: 56px; padding: 6px 12px 0 12px; display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; align-items: center"><div style="display: flex"><a class="tap" href="Welcome.dc.html" aria-label="Back" style="position: relative; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #F4F6F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a></div><span></span><div style="display: flex; justify-content: flex-end; gap: 8px"></div></header>
+<div style="margin: 4px 16px 0 16px"><div role="progressbar" aria-label="Step 1 of 5" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px"><span style="height: 4px; border-radius: 2px; background: #2FBF8A"></span><span style="height: 4px; border-radius: 2px; background: #2A2F2C"></span><span style="height: 4px; border-radius: 2px; background: #2A2F2C"></span><span style="height: 4px; border-radius: 2px; background: #2A2F2C"></span><span style="height: 4px; border-radius: 2px; background: #2A2F2C"></span></div></div>
+<div class="in" style="margin: 32px 16px 0 16px">
+  <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.025em; ">Got an invite code?</h1>
+  <p style="margin: 8px 0 0 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #9AA19D; ">Circuit is invite-only while we start in Chennai. Codes come from a friend, a mentor or your college.</p>
+  <div style="margin-top: 24px"><label for="code" style="display: block; margin-bottom: 6px; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D;  font-weight: 500">Invite code</label><input id="code" value="X924RPMJ" placeholder="10 characters" autocomplete="off" style="width: 100%; box-sizing: border-box; border: 1px solid #2A2F2C; border-radius: 12px; background: #171A19; color: #F4F6F5; outline: none; font-family: 'Geist Mono', monospace; letter-spacing: 0.12em; font-size: 22px; height: 52px; padding: 0 16px"></div>
+  <p style="margin: 8px 0 0 0; display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D; "><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>2 more characters</p>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 34px 16px; background: rgba(11,13,12,0.94); border-top: 1px solid #2A2F2C; "><a class="tap" href="Role.dc.html" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 0; border-radius: 12px; background: #2FBF8A; color: #06140E; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; cursor: pointer; ">Continue</a>
+<a href="#waitlist" style="display: block; margin-top: 12px; text-align: center; font-size: 15px; line-height: 20px; font-weight: 500; color: #9AA19D; ">No code? Join the waitlist</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circuit · Tatvagrid</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D0C}
+a{color:#F4F6F5;text-decoration:none}
+button,input,textarea{font-family:inherit}
+input::placeholder,textarea::placeholder{color:#8A918D}
+:focus-visible{outline:2px solid #2FBF8A;outline-offset:2px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+.in{animation:in 410ms cubic-bezier(.25,1,.5,1) both}
+.d1{animation-delay:40ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:160ms}
+.sheet{animation:sheet 410ms cubic-bezier(.25,1,.5,1) both}.dim{animation:dim 300ms ease both}
+.tap{transition:transform 175ms cubic-bezier(.25,1,.5,1),opacity 175ms ease}
+.tap:active{transform:scale(.97);opacity:.85}
+.scroller{scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0B0D0C; color: #F4F6F5; font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; ">
+<div style="position: relative; height: 180px"><img src="/_blob/c5c681012d475cc8675e90505e4179c7" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(11,13,12,0.2), rgba(11,13,12,0) 40%, #0B0D0C)"></div>
+  <div style="position: absolute; left: 0; right: 0; top: 0"><header style="position: relative; height: 56px; padding: 6px 12px 0 12px; display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; align-items: center"><div style="display: flex"><a class="tap" href="Discover.dc.html" aria-label="Back" style="position: relative; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #F4F6F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a></div><span></span><div style="display: flex; justify-content: flex-end; gap: 8px"><a class="tap" href="#share" aria-label="Share" style="position: relative; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #F4F6F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 9l5-5 5 5"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></a></div></header></div></div>
+<div class="in" style="position: relative; margin: -40px 16px 0 16px"><span aria-hidden="true" style="flex: 0 0 72px; width: 72px; height: 72px; border-radius: 19px; background: #0F3D2E; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center"><svg width="43" height="43" viewBox="0 0 24 24"><rect x="5" y="5" width="6" height="6" rx="1.5" fill="#9BE7C4"></rect><rect x="13" y="5" width="6" height="6" rx="1.5" fill="#9BE7C4" opacity=".55"></rect><rect x="5" y="13" width="6" height="6" rx="1.5" fill="#9BE7C4" opacity=".55"></rect><rect x="13" y="13" width="6" height="6" rx="1.5" fill="#9BE7C4"></rect></svg></span></div>
+<section class="in d1" style="margin: 12px 16px 0 16px">
+  <div style="display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.025em; ">Tatvagrid</h1><span style="flex: 0 0 auto; height: 24px; padding: 0 8px; border-radius: 6px; background: #11291F; color: #9FE3C6; display: inline-flex; align-items: center; font-size: 12px; font-weight: 500">On Circuit</span></div>
+  <div style="margin-top: 2px; font-size: 15px; line-height: 22px; font-weight: 400; color: #9AA19D; ">Agritech · Guindy · 3.2 km</div>
+  <p style="margin: 12px 0 0 0; font-size: 15px; line-height: 22px; font-weight: 400; ">Farm maps for field teams. Offline first, fast on cheap phones, readable in bright sunlight.</p>
+  <div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D; "><span style="display: flex"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 999px; background: #1E2A25; color: #9FD9BF; border: 2px solid #0B0D0C; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">DM</span><span aria-hidden="true" style="margin-left: -8px; width: 24px; height: 24px; border-radius: 999px; background: #23232E; color: #C3BCF0; border: 2px solid #0B0D0C; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">KP</span></span>Divya M and 1 teammate</div></section>
+<div class="in d2" style="margin: 16px 16px 0 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px"><a class="tap" href="#follow" style="height: 52px; padding: 0 16px; box-sizing: border-box; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #F4F6F5; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; cursor: pointer; ">Follow</a><a class="tap" href="IntroDetail.dc.html" style="height: 52px; padding: 0 16px; box-sizing: border-box; border: 0; border-radius: 12px; background: #2FBF8A; color: #06140E; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; cursor: pointer; font-size: 15px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17C5 8 19 8 19 17"></path><circle cx="5" cy="17" r="2"></circle><circle cx="19" cy="17" r="2"></circle><circle cx="12" cy="10.25" r="1.5" fill="currentColor" stroke="none"></circle></svg>Ask for an intro</a></div>
+<div class="in d3"><div style="margin: 24px 16px 0 16px; display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; ">Open roles</h2></div><section style="margin: 8px 16px 0 16px; border-radius: 12px; background: #171A19; overflow: hidden"><a class="tap" href="#role" style="min-height: 64px; padding: 8px 16px; box-sizing: border-box; display: flex; gap: 12px; align-items: center; color: #F4F6F5"><span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #1F2321; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"></path></svg></span><span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 500;  font-weight: 600">Frontend intern</span><span style="display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D; ">₹15k / month · 6 months · You match 4 of 5 skills</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E7671" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><a class="tap" href="#role" style="border-top: 1px solid #2A2F2C; min-height: 64px; padding: 8px 16px; box-sizing: border-box; display: flex; gap: 12px; align-items: center; color: #F4F6F5"><span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #1F2321; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"></path></svg></span><span style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 500;  font-weight: 600">Backend engineer</span><span style="display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D; ">₹6–8L / year · You match 2 of 4 skills</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E7671" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></section></div>
+<p class="in d3" style="margin: 12px 16px 0 16px; font-size: 12px; line-height: 16px; font-weight: 500; color: #9AA19D;  font-weight: 400">Founders reply in about 2 days on average.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>
