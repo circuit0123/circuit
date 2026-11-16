@@ -23,8 +23,11 @@ export const uiV2Script = `try{var m="${UI_V2_MODE}",d=document.documentElement,
 
 const subscribe = () => () => {};
 const read = () => document.documentElement.dataset.ui === "v2";
+// An `on` build is v2 for everyone, so the server render and first hydration already say true (no v1 layout in v2 colours). In `preview` the
+// choice lives in this browser, so they say false and it flips after hydration.
+const server = () => UI_V2_MODE === "on";
 
-/** True when this browser is showing v2. Server render and first hydration pass say false, then it flips. */
+/** True when this browser is showing v2. */
 export function useUiV2(): boolean {
-  return useSyncExternalStore(subscribe, read, () => false);
+  return useSyncExternalStore(subscribe, read, server);
 }

@@ -153,6 +153,12 @@
   --text-caption--font-weight: 500;
   --text-caption--letter-spacing: 0em;
 
+  /* Tab bar labels and count badges: 11px (COMPONENTS.md "Tab bar"). The kit scale has no step this small. */
+  --text-tab: 11px;
+  --text-tab--line-height: 13px;
+  --text-tab--font-weight: 500;
+  --text-tab--letter-spacing: 0em;
+
   --ease-circuit: cubic-bezier(.25, 1, .5, 1);
 }
 

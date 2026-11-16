@@ -11,7 +11,7 @@ import {
 } from "@/data";
 import { useAskIntro } from "../home/IntroSheet";
 import { useUiV2 } from "@/lib/uiV2";
-import { HeaderV2 } from "../v2/ScreenV2";
+import { HomeHeader } from "../v5/HomeHeader";
 import { SegmentTabsV2 } from "../v2/DiscoverV2";
 import { FilterSheet } from "./FilterSheet";
 import { GridSkeleton, JobRowItem, PersonTileCard, PromotedSlot, RowsSkeleton, StartupTileCard, TileGrid } from "./parts";
@@ -77,7 +77,7 @@ export function Discover() {
         <h1 className="sr-only">Discover</h1>
       ) : v2 ? (
         <div className="bg-c-bg text-c-text">
-          <HeaderV2 />
+          <HomeHeader />
           <SegmentTabsV2 items={SEGMENTS} value={seg} onChange={pick} label="Discover sections" className="mt-5 px-5" />
           <h1 className="m-0 mt-4 px-5 text-[72px] font-bold leading-[0.9] tracking-[-0.06em]">{SEGMENTS.find((x) => x.id === seg)?.label}<span className="text-c-bright">.</span></h1>
           <div className="mt-4 px-4 lg:px-0"><SearchField placeholder="People, startups, roles" aria-label="Search people, startups and roles" value={query} onChange={(e) => setQuery(e.target.value)} /></div>

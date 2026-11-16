@@ -284,7 +284,7 @@ Deployment (next session):
 ## Stage R — v5 redesign behind `ui_v2` (branch `redesign-v5`, one commit per phase; plan in PROGRESS.md)
 Design kit: `design-kit/` (README.md, COMPONENTS.md). Everything stays behind `NEXT_PUBLIC_UI_V2`; the old UI works with it off. Each phase: typecheck, lint, `make test-web` (flag off), `make test-web-v2`, `next build`.
 - [x] 1 Foundations: kit tokens scoped to `data-ui="v2"`, Tailwind names, icons, Logo, dark only, `make check-v5-tokens`, `/design` v5 section
-- [ ] 2 Shell: four-tab bar (Home, Intros, Discover, Inbox), nav header, back button
+- [x] 2 Shell: four-tab bar (Home, Intros, Discover, Inbox) with real badges, nav header (lockup, +, avatar), back button; Profile and Circuits become pushed screens; bell on Profile
 - [ ] 3 Core atoms (`packages/ui/src/v5`): button, icon button, chip, tag, avatar, avatar stack, grouped list, row, switch, stepper, field, sheet, bottom bar
 - [ ] 4 Screens A: Home, Intros, Intro detail, Ask sheet
 - [ ] 5 Backend: neighbourhoods and coarse map pins (migration, local only)

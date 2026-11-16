@@ -6,7 +6,7 @@ import { Avatar, BarButton, Button, EmptyState, ErrorState, PrivateBadge, Screen
 import { useRouter } from "next/navigation";
 import { composeHref, loadFailed, useFeatures, memberHref, settingsHref, useMyProfile } from "@/data";
 import { useUiV2 } from "@/lib/uiV2";
-import { HeaderV2 } from "../v2/ScreenV2";
+import { ProfileHeader } from "../v5/ProfileHeader";
 import { ProfileHeroV2 } from "../v2/ProfileV2";
 import { About, BuildLogGrid, CircuitsList, Highlights, OffersNeeds, ProfileTabs, StrengthMeter } from "./parts";
 
@@ -48,7 +48,7 @@ export function Profile() {
   }
 
   const shell = (children: React.ReactNode) => v2
-    ? <div className="bg-c-bg text-c-text"><HeaderV2 /><div className="mt-5"><ProfileHeroV2 id={p.id} name={p.name} level={p.level} line={p.line} org={p.org} photo={p.photo} />{children}</div></div>
+    ? <div className="bg-c-bg text-c-text"><ProfileHeader /><div className="mt-5"><ProfileHeroV2 id={p.id} name={p.name} level={p.level} line={p.line} org={p.org} photo={p.photo} />{children}</div></div>
     : <Screen title={p.name} right={gear}>{children}</Screen>;
 
   return shell(

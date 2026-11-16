@@ -1,8 +1,10 @@
 "use client";
 
 import * as Icons from "@circuit/ui/v5";
-import { CircuitLockup, CircuitMark, CircuitTile } from "@circuit/ui/v5";
+import { Avatar, CircuitLockup, CircuitMark, CircuitTile, IconButton, PlusIcon, TabBar } from "@circuit/ui/v5";
+import { useState } from "react";
 import { useUiV2 } from "@/lib/uiV2";
+import { V5_TABS } from "./tabs";
 
 /** /design, v5 foundations: the kit's colours, type scale, icons and logo (design-kit/README.md). Shown only under ui_v2 (?ui=v2 in preview). */
 const SWATCHES = [
@@ -48,6 +50,7 @@ const ICONS = Object.entries(Icons).filter(([name]) => name.endsWith("Icon")) as
 
 export function V5Foundations() {
   const v5 = useUiV2();
+  const [tab, setTab] = useState("home");
   if (!v5) {
     return (
       <section aria-label="v5 foundations" className="px-4 py-8 lg:px-8">
@@ -100,7 +103,7 @@ export function V5Foundations() {
 
       <div className="flex flex-col gap-3">
         <h3 className="text-headline">Icons</h3>
-        <ul className="grid grid-cols-4 gap-4 sm:grid-cols-8">
+        <ul aria-label="Icons" className="grid grid-cols-4 gap-4 sm:grid-cols-8">
           {ICONS.map(([name, Icon]) => (
             <li key={name} className="flex flex-col items-center gap-2 text-text">
               <Icon size={24} />
@@ -108,6 +111,18 @@ export function V5Foundations() {
             </li>
           ))}
         </ul>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <h3 className="text-headline">Shell</h3>
+        <div className="flex items-center gap-3">
+          <IconButton label="New build log" onClick={() => {}}><PlusIcon size={22} /></IconButton>
+          <IconButton label="Notifications, unread" dot onClick={() => {}}><PlusIcon size={22} /></IconButton>
+          {([28, 32, 36, 44, 64, 80] as const).map((n) => <Avatar key={n} id={n} name="Riya Sharma" size={n} />)}
+        </div>
+        <div className="overflow-hidden rounded-lg border border-border">
+          <TabBar inline label="Tab bar demo" tabs={V5_TABS.map((t) => ({ ...t, badge: t.id === "intros" ? 3 : t.id === "inbox" ? 12 : undefined }))} active={tab} onSelect={setTab} />
+        </div>
       </div>
 
       <div className="flex flex-col gap-3">

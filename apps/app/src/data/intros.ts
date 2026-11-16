@@ -155,6 +155,16 @@ export function useIntros(box: IntroBox) {
   return { rows: q.data ?? [], isPending: q.isPending && q.fetchStatus !== "idle", isError: q.isError, refetch: q.refetch };
 }
 
+/**
+ * How many intros are waiting for the viewer to answer: asked of me and passing through me, where it is my turn. The v5 Intros tab badge.
+ * Under-18s have no intros (the hooks are off for them), so this is 0.
+ */
+export function useIntrosWaiting(): number {
+  const received = useIntros("received").rows;
+  const brokered = useIntros("brokered").rows;
+  return [...received, ...brokered].filter((r) => r.canRespond).length;
+}
+
 /** Accept or decline an intro when it's your turn (the mutual connection answers first, then the person). Safe to repeat. */
 export function useRespondIntro() {
   const qc = useQueryClient();

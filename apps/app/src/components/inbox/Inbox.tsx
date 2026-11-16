@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useUiV2 } from "@/lib/uiV2";
-import { HeaderV2 } from "../v2/ScreenV2";
+import { HomeHeader } from "../v5/HomeHeader";
 import { WaitingForYou, YourIntros } from "./Waiting";
 import { conversationHref, loadFailed, newMessageHref, useConnections, useFindConversation, useInbox, type Folder, type InboxRow } from "@/data";
 
@@ -72,7 +72,7 @@ export function Inbox() {
   if (v2) {
     return (
       <div className="bg-c-bg text-c-text">
-        <HeaderV2 />
+        <HomeHeader />
         <div className="mx-5 mt-5 flex items-end justify-between gap-3">
           <h1 className="m-0 text-[72px] font-bold leading-[0.9] tracking-[-0.06em]">Inbox<span className="text-c-bright">.</span></h1>
           {unreadCount > 0 && <span className="mb-2 font-mono text-[12px] uppercase text-c-muted">{unreadCount} unread</span>}

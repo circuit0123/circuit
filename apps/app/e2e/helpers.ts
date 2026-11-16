@@ -27,7 +27,7 @@ export async function checkPage(page: Page, label: string, opts: { exclude?: str
   const builder = new AxeBuilder({ page });
   for (const sel of opts.exclude ?? []) builder.exclude(sel);
   const axe = await builder.analyze();
-  expect(axe.violations.map((v) => `${v.id} (${v.impact}) x${v.nodes.length}`), `${label}: axe`).toEqual([]);
+  expect(axe.violations.map((v) => `${v.id} (${v.impact}) x${v.nodes.length}${v.nodes[0] ? ` e.g. ${v.nodes[0].html.slice(0, 160)}` : ""}`), `${label}: axe`).toEqual([]);
 }
 
 /** Saves <screen>-<width>[-theme].png under screenshots/frontend-core/<screen>/. */
