@@ -336,6 +336,8 @@ Fixtures `errors/{signed_out,default,rate_limited,beta_required}.json` show 401,
 
 ## 3. What changed in the API in B7 (for switching hooks from mocks)
 
+Frontend, v5 phase 6: the Startup page now reads `StartupOut.founders` (each with `via`, `connected`, `is_me`), `team_size` and `build_logs`; `StartupTile.area` comes from `PinOut.area`. `useEvent` has no endpoint (Stage 4g) and works in mock mode only.
+
 API 1.4.0 (neighbourhoods and coarse pins, v5 phase 5): `lat` / `lng` on `PinOut` (map, nearby, search), `StartupOut` and `JobOut` are now the
 public pin: the centre of the startup's neighbourhood plus a small fixed offset (at most 250 m), never the office. The exact point is used
 nowhere a member can see, and map boxes, `nearby` and job distance filters all work on the public pin too. `PinOut.lat` / `lng` can be

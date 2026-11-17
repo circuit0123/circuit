@@ -7,7 +7,7 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 3201;
 export default defineConfig({
   testDir: "tests",
-  testMatch: ["**/ui-v2.spec.ts", "**/v5-atoms.spec.ts", "**/v5-intros.spec.ts"],
+  testMatch: ["**/ui-v2.spec.ts", "**/v5-atoms.spec.ts", "**/v5-intros.spec.ts", "**/v5-discover.spec.ts"],
   timeout: 60_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,

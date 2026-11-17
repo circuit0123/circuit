@@ -51,7 +51,7 @@ test.describe("ui_v2", () => {
     test.skip(!phoneOnly(info), "the bar is for phones; the desktop rail is covered below");
     await open(page, "/");
     const bar = page.getByRole("navigation", { name: "Main" });
-    for (const [name, url, heading] of [["Intros", /\/intros/, "Intros"], ["Discover", /\/discover/, /Startups|People|Jobs|Nearby/], ["Inbox", /\/inbox/, "Inbox"]] as const) {
+    for (const [name, url, heading] of [["Intros", /\/intros/, "Intros"], ["Discover", /\/discover/, /Discover|Startups|People|Jobs|Nearby/], ["Inbox", /\/inbox/, "Inbox"]] as const) {
       await bar.getByRole("link", { name: new RegExp(`^${name}`) }).click();
       await expect(page).toHaveURL(url);
       await expect(bar.getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("aria-current", "page");
@@ -195,11 +195,11 @@ test.describe("ui_v2", () => {
 
   test("Directory: Startups and Jobs tabs", async ({ page }) => {
     await open(page, "/discover?s=startups&scenario=default");
-    await expect(page.getByRole("heading", { name: /Startups/, level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Discover", level: 1 })).toBeVisible();
     await expect(page.getByRole("tab", { name: "Startups" })).toHaveAttribute("aria-selected", "true");
     await checkPage(page, "startups");
     await page.getByRole("tab", { name: "Jobs" }).click();
-    await expect(page.getByRole("heading", { name: /Jobs/, level: 1 })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Jobs" })).toHaveAttribute("aria-selected", "true");
     await checkPage(page, "jobs");
   });
 

@@ -41,7 +41,11 @@
     ".next-mock-e2e/types/**/*.ts",
     ".next-mock-e2e/dev/types/**/*.ts",
     ".next-mock-v2/types/**/*.ts",
-    ".next-mock-v2/dev/types/**/*.ts"
+    ".next-mock-v2/dev/types/**/*.ts",
+    ".next-build-off/types/**/*.ts",
+    ".next-build-off/dev/types/**/*.ts",
+    ".next-build-on/types/**/*.ts",
+    ".next-build-on/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

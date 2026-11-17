@@ -71,8 +71,8 @@ const openJobs = (id: number) => JOBS.filter((j) => j.startup_id === id);
 const hiring = (s: Startup) => s.hiring ?? openJobs(s.id).length > 0;
 /** Like the API: to an under-18 an unverified startup has no hiring, roles or careers page. */
 const hidden = (s: Startup, sc: Scenario) => sc === "under18" && !s.claimed;
-/** Like the API: the neighbourhood is the first part of the address. A listed (unclaimed) startup shows no street address. */
-const areaOf = (s: Startup) => s.address.split(",")[0] ?? null;
+/** Like the API: the neighbourhood is the part of the address just before the city. A listed (unclaimed) startup shows no street address. */
+const areaOf = (s: Startup) => { const p = s.address.split(",").map((x) => x.trim()); return p.length > 1 ? p[p.length - 2] : null; };
 
 function startupOut(s: Startup, sc: Scenario): Schemas["StartupOut"] {
   return {

@@ -27,6 +27,8 @@ export type StartupPage = {
   sector: string;
   stage: string;
   place: string;
+  /** The neighbourhood, or null when the startup has none yet. */
+  area: string | null;
   km: number | null;
   website: string;
   about: string;
@@ -74,6 +76,7 @@ export function useStartup(id: number) {
     sector: sectorLabel(s.sector),
     stage: stageLabel(s.stage),
     place: s.area ?? s.address ?? "",
+    area: s.area ?? null,
     km: s.lat != null && s.lng != null ? km(here, { lat: s.lat, lng: s.lng }) : null,
     website: s.website_domain,
     about: s.description,
@@ -89,9 +92,14 @@ export function useStartup(id: number) {
     canClaim: !s.claimed && me?.role === "founder",
     canShowInterest: me?.role === "student",
     interested: s.interested,
-    teamSize: extras?.teamSize ?? null,
-    founders: extras?.founders ?? [],
-    logs: features.on("pulse") ? extras?.logs ?? [] : [],
+    teamSize: s.team_size ?? extras?.teamSize ?? null,
+    founders: s.founders.length > 0
+      ? s.founders.map((f) => ({
+          id: f.person.id, name: f.person.display_name, photo: f.person.photo ?? null, role: f.role, level: f.person.verification_level,
+          via: f.via ? { id: f.via.id, name: f.via.display_name, role: f.via.role } : null, connected: f.connected, isMe: f.is_me,
+        }))
+      : extras?.founders ?? [],
+    logs: !features.on("pulse") ? [] : s.build_logs.length > 0 ? s.build_logs.map((b) => ({ id: b.post_id, src: b.image.w480, alt: b.image.alt_text })) : extras?.logs ?? [],
   };
   return { ...q, data, notFound: q.error instanceof ApiError && q.error.status === 404 };
 }

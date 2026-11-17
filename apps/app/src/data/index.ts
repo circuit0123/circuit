@@ -26,6 +26,7 @@ export * from "./posts";
 export * from "./profile";
 export * from "./settings";
 export * from "./startups";
+export * from "./events";
 export { DataProvider } from "./provider";
 export { useSession } from "./session";
 export * from "./where";
