@@ -2,7 +2,8 @@ from django import forms
 from django.contrib import admin
 from django.contrib.gis.geos import Point
 
-from apps.startups.models import ClaimRequest, Startup, StartupInterest, StartupMember, StartupTrait
+from apps.startups import areas
+from apps.startups.models import ClaimRequest, Neighbourhood, Startup, StartupInterest, StartupMember, StartupTrait
 from core.adminbase import AuditedAdmin, ReadOnlyAdmin
 
 
@@ -14,7 +15,7 @@ class StartupForm(forms.ModelForm):
 
     class Meta:
         model = Startup
-        exclude = ("location",)
+        exclude = ("location", "public_location")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -31,7 +32,11 @@ class StartupForm(forms.ModelForm):
     def save(self, commit=True):
         lat, lng = self.cleaned_data.get("latitude"), self.cleaned_data.get("longitude")
         self.instance.location = Point(lng, lat, srid=4326) if lat is not None else None
-        return super().save(commit)
+        obj = super().save(commit)
+        if commit:
+            d = obj.details if isinstance(obj.details, dict) else {}
+            areas.place(obj, d.get("neighbourhood", ""), d.get("city", ""))  # the public pin follows the exact one
+        return obj
 
 
 @admin.register(Startup)
@@ -54,4 +59,5 @@ class StartupAdmin(AuditedAdmin):
         return [*fields[:i], "latitude", "longitude", *fields[i:]]
 
 
+admin.site.register([Neighbourhood])
 admin.site.register([ClaimRequest, StartupInterest, StartupMember, StartupTrait], ReadOnlyAdmin)

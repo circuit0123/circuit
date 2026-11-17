@@ -228,12 +228,21 @@ def lists(db):
 def make_startup(db):
     from django.contrib.gis.geos import Point
 
-    from apps.startups.models import Startup
+    from apps.startups import areas
+    from apps.startups.models import Neighbourhood, Startup
 
-    def _make(name="Acme", domain="acme.io", lat=13.08, lng=80.27, hiring=False, claimed_by=None, **kw):
-        return Startup.objects.create(
+    def _make(name="Acme", domain="acme.io", lat=13.08, lng=80.27, hiring=False, claimed_by=None, pin=True, **kw):
+        """`pin=True` also gives it a neighbourhood centred on the exact point, so its public pin lands within 250 m of it."""
+        s = Startup.objects.create(
             name=name, website_domain=domain, location=Point(lng, lat, srid=4326), hiring=hiring, claimed_by=claimed_by, **kw
         )
+        if pin:
+            n, _ = Neighbourhood.objects.get_or_create(
+                city="Testville", slug=f"area-{lat}-{lng}".replace(".", "-"),
+                defaults={"name": f"Area {lat},{lng}", "centre": Point(lng, lat, srid=4326)},
+            )  # fmt: skip
+            areas.place(s, rows=[n])
+        return s
 
     return _make
 

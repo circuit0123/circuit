@@ -192,7 +192,8 @@ def test_team_can_edit_claimed_startup(make_member, make_startup, client_for):
     r = client_for(owner).patch(
         f"/api/startups/{s.pk}", json.dumps({"description": "New", "hiring": True, "lat": 13.0, "lng": 80.0})
     )
-    assert r.status_code == 200 and r.json()["description"] == "New" and r.json()["hiring"] is True and r.json()["lat"] == 13.0
+    assert r.status_code == 200 and r.json()["description"] == "New" and r.json()["hiring"] is True
+    assert r.json()["lat"] is None and r.json()["area"] is None  # no neighbourhood there: the exact point is not shown instead
     assert Event.objects.filter(type="startup.updated", actor=owner).exists()
 
 

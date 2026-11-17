@@ -7,7 +7,8 @@
         "path": "/api/startups/3"
       },
       "response": {
-        "address": "OMR, Sholinganallur, Chennai",
+        "address": "Guindy, Chennai",
+        "area": "Guindy",
         "build_logs": [
           {
             "image": {
@@ -43,8 +44,8 @@
         "interest_count": null,
         "interested": false,
         "is_team": false,
-        "lat": 13.042590507024766,
-        "lng": 80.23541556147727,
+        "lat": 13.031288105993779,
+        "lng": 80.2392971960388,
         "logo": null,
         "match_pct": 96,
         "name": "Pixelwave Labs",
@@ -146,15 +147,15 @@
             },
             "created_at": "2026-02-27T13:00:00Z",
             "description": "Build screens in React with our designer.",
-            "distance_km": 5.83,
+            "distance_km": 4.5,
             "duration_weeks": null,
             "id": 66,
             "is_open": true,
             "is_team": false,
             "kind": "internship",
-            "lat": 13.042590507024766,
-            "lng": 80.23541556147727,
-            "location": "OMR, Sholinganallur, Chennai",
+            "lat": 13.031288105993779,
+            "lng": 80.2392971960388,
+            "location": "Guindy, Chennai",
             "sector": "saas",
             "skill_match": 0.96,
             "starts_on": null,

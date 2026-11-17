@@ -4434,6 +4434,17 @@
       },
       "PinOut": {
         "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          },
           "careers_url": {
             "anyOf": [
               {
@@ -4469,12 +4480,26 @@
             "type": "integer"
           },
           "lat": {
-            "title": "Lat",
-            "type": "number"
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
           },
           "lng": {
-            "title": "Lng",
-            "type": "number"
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
           },
           "logo": {
             "anyOf": [
@@ -4516,6 +4541,7 @@
           "name",
           "lat",
           "lng",
+          "area",
           "hiring",
           "sector",
           "claimed",
@@ -5729,8 +5755,26 @@
       "StartupOut": {
         "properties": {
           "address": {
-            "title": "Address",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
           },
           "build_logs": {
             "items": {
@@ -5905,6 +5949,7 @@
           "sector",
           "stage",
           "address",
+          "area",
           "team_size",
           "logo",
           "lat",
@@ -6709,7 +6754,7 @@
   "info": {
     "description": "Circuit backend. Errors always use {error: {code, message, details}}; lists use {items, count, next_offset}.",
     "title": "Circuit API",
-    "version": "1.3.1"
+    "version": "1.4.0"
   },
   "openapi": "3.1.0",
   "paths": {

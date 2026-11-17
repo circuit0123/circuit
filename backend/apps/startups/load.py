@@ -5,11 +5,13 @@ import difflib
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
+from urllib.parse import urlparse
 
 from django.contrib.gis.geos import Point
 from django.db import transaction
 
 from apps.events.services import record
+from apps.startups import areas
 from apps.startups.geocode import MAX_KM_FROM_CITY, km_between
 from apps.startups.models import Startup
 from core.cities import CITIES
@@ -24,8 +26,13 @@ DETAIL_COLUMNS = (
     "needs_check",
     "scraped_from",
     "scraped_at",
+    "city",
+    "neighbourhood",
+    "notes",
+    "open_roles_count",
 )
-CONFIDENCE = {"high": 0.9, "medium": 0.6}
+CONFIDENCE = {"high": 0.9, "medium": 0.6, "low": 0.3}
+NEW_REQUIRED = ("name", "website", "city", "neighbourhood", "office_address_public", "one_line", "sector", "stage", "hiring")
 CITY_CENTRES = {name.lower(): (lat, lng) for name, lat, lng in CITIES}
 
 # CSV sector word -> one of our fixed sectors (seed.data.SECTORS)
@@ -34,6 +41,17 @@ SECTOR_MAP = {
     "ai": "deeptech", "spacetech": "deeptech", "climate": "cleantech", "mobility": "logistics",
     "ecommerce": "d2c", "consumer": "d2c", "foodtech": "d2c", "media": "d2c", "gaming": "d2c",
     "proptech": "saas", "hrtech": "saas", "legaltech": "saas", "traveltech": "saas",
+    # words from the Nov 2026 research file (incubator directories use their own labels)
+    "healthcare & biotech": "healthtech", "healthcare": "healthtech", "medtech": "healthtech", "biotech / health / agri (bbc cohort)": "biotech",
+    "ai & data science": "deeptech", "sensors, photonics & electronic systems": "deeptech", "semiconductor & vlsi": "deeptech",
+    "robotics & automation": "deeptech", "space & aerospace": "deeptech", "space tech": "deeptech", "quantum technology": "deeptech",
+    "immersive technologies & xr": "deeptech", "communications & networking": "deeptech", "cybersecurity": "deeptech",
+    "autonomous navigation / mobility (tihan ecosystem)": "deeptech", "materials & manufacturing": "deeptech",
+    "energy & cleantech": "cleantech", "clean tech": "cleantech", "construction & built environment": "cleantech",
+    "mobility & transport": "logistics", "education": "edtech", "edtech & skilling": "edtech", "agritech & foodtech": "agritech",
+    "fintech applications": "fintech", "fintech & financial services": "fintech", "wealth tech": "fintech", "insurtech": "fintech",
+    "lending": "fintech", "banking services": "fintech", "b2b / fintech": "fintech", "b2b / finance": "fintech",
+    "b2b": "saas", "b2b / productivity": "saas", "b2b / sales": "saas", "b2b / hr": "saas", "technology enablers": "saas",
 }  # fmt: skip
 
 Geocoder = Callable[[str], tuple[float, float] | None]
@@ -52,17 +70,41 @@ def wants_pin(row: dict) -> bool:
     return bool(row["address"].strip()) and "area only" not in row["address_note"].lower()
 
 
+def _host(url: str) -> str:
+    url = url.strip()
+    if not url:
+        return ""
+    return (urlparse(url if "://" in url else f"http://{url}").hostname or "").lower().removeprefix("www.")
+
+
+def _from_research_file(r: dict) -> dict:
+    """The Nov 2026 research file has its own columns; give it the shape the loader already knows."""
+    return {
+        "name": r["name"], "website_domain": _host(r["website"]), "city": r["city"], "address": r["office_address_public"],
+        "address_note": "", "description": r["one_line"], "sector": r["sector"],
+        "stage": "" if r["stage"].lower() == "unknown" else r["stage"],
+        "hiring": "true" if r["hiring"].lower() == "yes" else "false", "careers_url": r["careers_url"],
+        "confidence": r["confidence"], "scraped_from": r["source_url"], "scraped_at": r["last_checked"],
+        "neighbourhood": r["neighbourhood"], "notes": r["notes"], "open_roles_count": r["open_roles_count"],
+    }  # fmt: skip
+
+
 def read_rows(path: Path) -> list[dict]:
     with open(path, encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        missing = [c for c in REQUIRED if c not in (reader.fieldnames or [])]
+        fields = reader.fieldnames or []
+        new_format = "website" in fields and "website_domain" not in fields
+        missing = [c for c in (NEW_REQUIRED if new_format else REQUIRED) if c not in fields]
         if missing:
             raise ValueError(f"CSV is missing columns: {', '.join(missing)}")
-        return [{k: (v or "").strip() for k, v in r.items() if k} for r in reader]
+        rows = [{k: (v or "").strip() for k, v in r.items() if k} for r in reader]
+        return [_from_research_file(r) for r in rows] if new_format else rows
 
 
 def load(path: Path, geocode: Geocoder, dry_run: bool = False) -> dict:
     rows = read_rows(path)
+    skipped = [r for r in rows if not r["website_domain"]]  # no domain: nobody could ever claim it, so it is not loaded
+    rows = [r for r in rows if r["website_domain"]]
     out = {
         "created": 0,
         "updated": 0,
@@ -73,6 +115,8 @@ def load(path: Path, geocode: Geocoder, dry_run: bool = False) -> dict:
         "no_pin": 0,
         "no_address": 0,
         "misses": 0,
+        "no_website": 0,
+        "placed": 0,
     }
     sectors: Counter[tuple[str, str]] = Counter()
     unknown: dict[str, str] = {}
@@ -81,9 +125,13 @@ def load(path: Path, geocode: Geocoder, dry_run: bool = False) -> dict:
             sector = map_sector(row["sector"], unknown)
             sectors[(row["sector"].lower(), sector)] += 1
             _load_row(row, sector, geocode, out)
+            s = Startup.objects.filter(website_domain=row["website_domain"].lower()).first()
+            if s and not s.claimed_by_id and areas.place(s, row.get("neighbourhood", ""), row["city"]):
+                out["placed"] += 1
         if dry_run:
             transaction.set_rollback(True)
-    return {**out, "sectors": sectors, "unknown_sectors": unknown, "rows": len(rows)}
+    out["no_website"] = len(skipped)
+    return {**out, "sectors": sectors, "unknown_sectors": unknown, "rows": len(rows) + len(skipped), "skipped_rows": skipped}
 
 
 def _point(row: dict, geocode: Geocoder, out: dict) -> Point | None:

@@ -16,8 +16,9 @@ router = Router()
 class PinOut(Schema):
     id: int
     name: str
-    lat: float
-    lng: float
+    lat: float | None  # the neighbourhood's centre plus a small fixed offset; None when the startup has no area yet
+    lng: float | None
+    area: str | None
     hiring: bool
     sector: str
     claimed: bool
@@ -91,7 +92,8 @@ class StartupOut(Schema):
     description: str
     sector: str
     stage: str
-    address: str
+    address: str | None  # None for a listed (unclaimed) startup: members see its area
+    area: str | None
     team_size: int | None
     logo: str | None
     careers_url: str | None = None  # same as on the pin

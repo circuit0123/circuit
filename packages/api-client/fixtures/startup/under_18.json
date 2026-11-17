@@ -7,7 +7,8 @@
         "path": "/api/startups/3"
       },
       "response": {
-        "address": "OMR, Sholinganallur, Chennai",
+        "address": "Guindy, Chennai",
+        "area": "Guindy",
         "build_logs": [
           {
             "image": {
@@ -43,8 +44,8 @@
         "interest_count": null,
         "interested": false,
         "is_team": false,
-        "lat": 13.042590507024766,
-        "lng": 80.23541556147727,
+        "lat": 13.031288105993779,
+        "lng": 80.2392971960388,
         "logo": null,
         "match_pct": 0,
         "name": "Pixelwave Labs",

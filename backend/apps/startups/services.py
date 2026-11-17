@@ -22,6 +22,7 @@ from apps.matching.models import MemberSkill
 from apps.matching.scoring import skill_match
 from apps.notifications.services import notify, notify_many
 from apps.social import media
+from apps.startups import areas
 from apps.startups.models import ClaimRequest, Startup, StartupInterest, StartupMember
 from core import codes
 from core.cache import get_cache
@@ -53,7 +54,9 @@ def minor_blocked(member: Member, startup: Startup) -> bool:
 
 # -- search ----------------------------------------------------------------------------------
 def _filtered(hiring: bool | None, capability: str | None, minor: bool = False) -> QuerySet[Startup]:
-    qs = Startup.objects.filter(location__isnull=False, hidden_at__isnull=True)  # a reported startup a moderator hid is gone
+    qs = Startup.objects.filter(
+        public_location__isnull=False, hidden_at__isnull=True
+    )  # a reported startup a moderator hid is gone; no area, no pin
     if hiring:
         qs = qs.filter(hiring=True)
         if minor:
@@ -100,10 +103,11 @@ def careers_url(s: Startup, hide: bool) -> str | None:
 
 
 def _pin(s: Startup, roles: dict[int, int], pcts: dict[int, int], minor: bool = False) -> dict:
-    loc = cast(Point, s.location)  # every search filters on location__isnull=False
+    loc = s.public_location  # the neighbourhood's centre plus a fixed jitter, never the exact point (areas.py)
     hide = minor and not is_verified(s)  # under-18: an unverified startup looks like one with no roles
     return {
-        "id": s.pk, "name": s.name, "lat": loc.y, "lng": loc.x, "hiring": s.hiring and not hide, "sector": s.sector,
+        "id": s.pk, "name": s.name, "lat": loc.y if loc else None, "lng": loc.x if loc else None,
+        "area": s.neighbourhood.name if s.neighbourhood else None, "hiring": s.hiring and not hide, "sector": s.sector,
         "claimed": s.claimed_by_id is not None, "open_roles": 0 if hide else roles.get(s.pk, 0),
         "match_pct": None if hide else pcts.get(s.pk), "logo": media.logo_of(s), "careers_url": careers_url(s, hide),
     }  # fmt: skip
@@ -133,15 +137,16 @@ def nearby(member: Member, lat: float | None, lng: float | None, radius_km: floa
     centre = Point(lng, lat, srid=4326)
     qs = (
         _filtered(hiring, capability, member.is_minor)
-        .filter(location__intersects=box)  # uses the GIST index; the exact distance check comes next
-        .annotate(dist=Distance("location", centre))
+        .select_related("neighbourhood")
+        .filter(public_location__intersects=box)  # uses the GIST index; the exact distance check comes next
+        .annotate(dist=Distance("public_location", centre))
         .filter(dist__lte=D(km=radius_km))
         .order_by("dist", "id")[:limit]
     )
     rows = list(qs)
     pins = _pins(member, rows)
     for pin, s in zip(pins, rows):
-        pin["distance_km"] = round(s.dist.km, 2)
+        pin["distance_km"] = round(round(s.dist.km * 2) / 2, 1)  # half-km steps: the public pin is already coarse
     return pins
 
 
@@ -153,7 +158,10 @@ def in_bbox(member: Member, min_lng: float, min_lat: float, max_lng: float, max_
     box = Polygon.from_bbox((min_lng, min_lat, max_lng, max_lat))
     box.srid = 4326
     rows = list(
-        _filtered(hiring, capability, member.is_minor).filter(location__intersects=box).order_by("-hiring", "id")[:MAX_PINS]
+        _filtered(hiring, capability, member.is_minor)
+        .select_related("neighbourhood")
+        .filter(public_location__intersects=box)
+        .order_by("-hiring", "id")[:MAX_PINS]
     )
     return _pins(member, rows)
 
@@ -231,6 +239,7 @@ def _build_logs(member: Member, startup: Startup) -> list[dict]:
 
 def detail(member: Member, startup: Startup, count_view: bool = True) -> dict:
     team = is_team(member, startup)
+    pub = startup.public_location
     if count_view and not team:
         _count_view(member, startup)
     hide = minor_blocked(member, startup)  # under-18: an unverified startup looks like one with no roles
@@ -239,9 +248,11 @@ def detail(member: Member, startup: Startup, count_view: bool = True) -> dict:
     views, interested = _private_counts(member, startup, team)
     return {
         "id": startup.pk, "name": startup.name, "website_domain": startup.website_domain, "description": startup.description,
-        "sector": startup.sector, "stage": startup.stage, "address": startup.address, "team_size": startup.team_size,
+        "sector": startup.sector, "stage": startup.stage, "team_size": startup.team_size,
         "logo": media.logo_of(startup), "careers_url": careers_url(startup, hide),
-        "lat": startup.location.y if startup.location else None, "lng": startup.location.x if startup.location else None,
+        "address": startup.address if is_verified(startup) or team else None,  # a listed startup shows its area, not a street
+        "area": startup.neighbourhood.name if startup.neighbourhood else None,
+        "lat": pub.y if pub else None, "lng": pub.x if pub else None,
         "hiring": startup.hiring and not hide, "tech_stack": startup.tech_stack, "claimed": is_verified(startup),
         "verified": is_verified(startup), "source": startup.source, "view_count": views, "interest_count": interested,
         "interested": StartupInterest.objects.filter(startup=startup, member=member).exists(),
@@ -291,6 +302,8 @@ def update_startup(member: Member, startup: Startup, changes: dict) -> Startup:
         if field in EDITABLE:
             setattr(startup, field, value)
     startup.save()
+    if lat is not None:
+        areas.place(startup, city=(startup.details or {}).get("city", "") if isinstance(startup.details, dict) else "")
     record("startup.updated", actor=member, target_type="startup", target_id=startup.pk, fields=sorted(changes))
     return startup
 

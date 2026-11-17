@@ -504,7 +504,7 @@
               "skills": [
                 {
                   "name": "Backend development",
-                  "open_roles": 5,
+                  "open_roles": 6,
                   "slug": "backend-dev"
                 },
                 {
@@ -513,9 +513,9 @@
                   "slug": "frontend-dev"
                 },
                 {
-                  "name": "Embedded systems",
-                  "open_roles": 3,
-                  "slug": "embedded-systems"
+                  "name": "Mobile development",
+                  "open_roles": 4,
+                  "slug": "mobile-dev"
                 }
               ]
             }
@@ -635,14 +635,14 @@
               },
               "created_at": "2026-03-01T06:00:00Z",
               "description": "",
-              "distance_km": 10.17,
+              "distance_km": 10.5,
               "duration_weeks": null,
               "id": 7,
               "is_open": true,
               "is_team": false,
               "kind": "full_time",
-              "lat": 13.108901517658738,
-              "lng": 80.217011916401,
+              "lat": 13.111921423717945,
+              "lng": 80.21966060634568,
               "location": "Anna Nagar, Chennai",
               "sector": "d2c",
               "skill_match": 0.08,

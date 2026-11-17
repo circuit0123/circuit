@@ -2,6 +2,22 @@ from django.contrib.gis.db import models as gis
 from django.db import models
 
 
+class Neighbourhood(models.Model):
+    """A named area of a city (from OpenStreetMap, ODbL). Public map pins are drawn at its centre, never at an office."""
+
+    city = models.CharField(max_length=80)
+    name = models.CharField(max_length=120)
+    slug = models.SlugField(max_length=140)
+    centre = gis.PointField(srid=4326)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["city", "slug"], name="neighbourhood_city_slug_unique")]
+        indexes = [models.Index(fields=["city"])]
+
+    def __str__(self) -> str:
+        return f"{self.name}, {self.city}"
+
+
 class Startup(models.Model):
     class Source(models.TextChoices):
         SEED = "seed"
@@ -14,7 +30,11 @@ class Startup(models.Model):
     sector = models.CharField(max_length=80, blank=True)
     stage = models.CharField(max_length=40, blank=True)
     address = models.CharField(max_length=300, blank=True)
-    location = gis.PointField(srid=4326, null=True, blank=True)
+    location = gis.PointField(srid=4326, null=True, blank=True)  # exact: admin and the team's own edit only
+    neighbourhood = models.ForeignKey(Neighbourhood, null=True, blank=True, on_delete=models.SET_NULL, related_name="startups")
+    public_location = gis.PointField(
+        srid=4326, null=True, blank=True
+    )  # neighbourhood centre + small fixed jitter: all members see
     hiring = models.BooleanField(default=False)
     tech_stack = models.JSONField(default=list, blank=True)
     team_size = models.PositiveSmallIntegerField(null=True, blank=True)  # set by the team; unknown until then

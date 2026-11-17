@@ -1,6 +1,6 @@
 # Circuit — Frontend handoff
 
-**API version:** 1.3.1 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
+**API version:** 1.4.0 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
 
 What the app's data layer (`apps/app/src/data`) can rely on from the backend. One section per screen: the hook that serves it, the
 endpoints it calls, what comes back, which errors to draw, the Realtime channels and the rate limits.
@@ -335,6 +335,13 @@ Fixtures `errors/{signed_out,default,rate_limited,beta_required}.json` show 401,
 | Profile highlights, GitHub summary | not scheduled | |
 
 ## 3. What changed in the API in B7 (for switching hooks from mocks)
+
+API 1.4.0 (neighbourhoods and coarse pins, v5 phase 5): `lat` / `lng` on `PinOut` (map, nearby, search), `StartupOut` and `JobOut` are now the
+public pin: the centre of the startup's neighbourhood plus a small fixed offset (at most 250 m), never the office. The exact point is used
+nowhere a member can see, and map boxes, `nearby` and job distance filters all work on the public pin too. `PinOut.lat` / `lng` can be
+**null** (a startup with no neighbourhood has no pin: it still shows in search and lists, not on the map). New `PinOut.area` and `StartupOut.area`
+(neighbourhood name or null). `StartupOut.address` is **null** for an unclaimed startup (show `area`; the team and members of a claimed
+startup see its address). `distance_km` is rounded to half a kilometre. Mock mode follows the same rules.
 
 API 1.3.1 (photos and logos): four responses gain a picture, so the app can draw it instead of the circuit pattern. `ApplicantOut` and
 `OrgMemberOut` gain `photo` (signed link or null; always null for under-18s). `WireStartupOut` and `FollowedStartupOut` gain `logo`, and

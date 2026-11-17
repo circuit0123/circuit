@@ -3690,6 +3690,8 @@ export interface components {
         };
         /** PinOut */
         PinOut: {
+            /** Area */
+            area: string | null;
             /** Careers Url */
             careers_url?: string | null;
             /** Claimed */
@@ -3701,9 +3703,9 @@ export interface components {
             /** Id */
             id: number;
             /** Lat */
-            lat: number;
+            lat: number | null;
             /** Lng */
-            lng: number;
+            lng: number | null;
             /** Logo */
             logo?: string | null;
             /** Match Pct */
@@ -4135,7 +4137,9 @@ export interface components {
         /** StartupOut */
         StartupOut: {
             /** Address */
-            address: string;
+            address: string | null;
+            /** Area */
+            area: string | null;
             /** Build Logs */
             build_logs: components["schemas"]["BuildLogTileOut"][];
             /** Careers Url */

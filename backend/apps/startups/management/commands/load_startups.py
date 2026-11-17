@@ -1,3 +1,4 @@
+import csv as csv_module
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
@@ -26,6 +27,13 @@ class Command(BaseCommand):
         except ValueError as exc:
             raise CommandError(str(exc)) from exc
         w = self.stdout.write
+        if r["skipped_rows"] and not dry_run:
+            report = csv.with_name(f"{csv.stem}_skipped.csv")
+            with open(report, "w", encoding="utf-8", newline="") as f:
+                writer = csv_module.DictWriter(f, fieldnames=list(r["skipped_rows"][0]))
+                writer.writeheader()
+                writer.writerows(r["skipped_rows"])
+            w(f"Rows with no website (not loaded) written to {report}")
         w("Sector mapping (CSV word -> our sector: rows)")
         for (word, sector), n in sorted(r["sectors"].items()):
             w(f"  {word:<12} -> {sector:<10} {n}")
@@ -35,5 +43,6 @@ class Command(BaseCommand):
           f"skipped {r['claimed'] + r['other_source'] + r['unchanged']} "
           f"(claimed {r['claimed']}, other source {r['other_source']}, unchanged {r['unchanged']})")  # fmt: skip
         stats = getattr(geo, "stats", {})
+        w(f"No website, not loaded: {r['no_website']}. Public pins set (neighbourhood known): {r['placed']}")
         w(f"Geocode: hits {r['pins']}, misses {r['misses']}, no address/area only {r['no_address']}"
           + (f", from cache {stats['cached']}, network errors {stats['errors']}" if stats else ""))  # fmt: skip

@@ -317,6 +317,7 @@ DASHBOARD_CACHE_SECONDS = 300
 HEATMAP_CELL_DEGREES = 0.02  # about 2 km
 CIRCUIT_MIN_LEG_SCORE = 0.2  # a loop is only proposed if even its weakest handover is at least this good a match
 STUDENT_MAX_DISTANCE_KM = 25
+NEIGHBOURHOOD_MAX_KM = 3  # a startup further than this from every neighbourhood centre gets no public pin
 
 from core.logging import configure_logging  # noqa: E402
 from core.monitoring import init_sentry  # noqa: E402

@@ -8,6 +8,7 @@
       },
       "response": {
         "address": "Nungambakkam, Chennai",
+        "area": "Nungambakkam",
         "build_logs": [
           {
             "image": {
@@ -43,8 +44,8 @@
         "interest_count": 0,
         "interested": false,
         "is_team": true,
-        "lat": 13.066316919343375,
-        "lng": 80.26378505522642,
+        "lat": 13.073388562725578,
+        "lng": 80.27286045585774,
         "logo": null,
         "match_pct": null,
         "name": "Vitrix Biosciences",

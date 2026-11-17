@@ -73,7 +73,7 @@ export function useStartup(id: number) {
     logo: s.logo ?? null,
     sector: sectorLabel(s.sector),
     stage: stageLabel(s.stage),
-    place: s.address,
+    place: s.area ?? s.address ?? "",
     km: s.lat != null && s.lng != null ? km(here, { lat: s.lat, lng: s.lng }) : null,
     website: s.website_domain,
     about: s.description,
@@ -192,7 +192,7 @@ export function useMapPins(bounds: Bounds | null, filters: DiscoverFilters) {
     } } })),
   });
   const pins: Array<StartupTile & { lat: number; lng: number }> = (q.data ?? [])
-    .map((p) => ({ ...toStartupTile(p), lat: p.lat, lng: p.lng }))
+    .flatMap((p) => (p.lat != null && p.lng != null ? [{ ...toStartupTile(p), lat: p.lat, lng: p.lng }] : [])) // no area, no pin
     .filter((p) => filters.distanceKm === null || (p.km !== null && p.km <= filters.distanceKm));
   const tooWide = q.error instanceof ApiError && q.error.code === "bbox_too_large"; // the server only serves a city-sized area
   return { pins, isPending: q.isPending && !!b, isError: q.isError && !tooWide, tooWide, refetch: q.refetch };
