@@ -28,6 +28,7 @@ DETAIL_COLUMNS = (
     "scraped_at",
     "city",
     "neighbourhood",
+    "area_basis",
     "notes",
     "open_roles_count",
 )
@@ -51,6 +52,19 @@ SECTOR_MAP = {
     "mobility & transport": "logistics", "education": "edtech", "edtech & skilling": "edtech", "agritech & foodtech": "agritech",
     "fintech applications": "fintech", "fintech & financial services": "fintech", "wealth tech": "fintech", "insurtech": "fintech",
     "lending": "fintech", "banking services": "fintech", "b2b / fintech": "fintech", "b2b / finance": "fintech",
+    "3d bioprinting": "biotech", "precision medicine": "biotech", "healthcare / life sciences": "healthtech", "healthcare it": "healthtech",
+    "aerospace": "deeptech", "aerospace / defence": "deeptech", "ai / communications": "deeptech", "ai / robotics": "deeptech",
+    "radar / semiconductors": "deeptech", "semiconductors": "deeptech", "telecom / space tech": "deeptech", "industrial ai": "deeptech",
+    "industrials / robotics": "deeptech", "xr / industrial": "deeptech", "government": "saas", "industrial safety": "deeptech",
+    "energy": "cleantech", "energy / power electronics": "cleantech", "energy storage": "cleantech", "renewable energy": "cleantech",
+    "water tech": "cleantech", "climate / ev": "cleantech", "electric vehicles": "cleantech", "construction / interiors": "cleantech",
+    "construction materials": "cleantech", "consumer / logistics": "logistics", "consumer / mobility": "logistics",
+    "b2b / automotive": "logistics", "b2b / operations": "logistics", "b2b / infrastructure": "saas", "b2b / manufacturing": "saas",
+    "b2b / ai": "saas", "b2b / product": "saas", "b2b / developer tools": "saas", "b2b / identity": "saas", "b2b / marketing": "saas",
+    "b2b / recruiting": "saas", "b2b / retail": "saas", "b2b / e-commerce": "d2c", "b2b / food tech": "d2c", "hr tech": "saas",
+    "real estate": "saas", "real estate / marketplace": "saas", "fintech / proptech": "fintech", "fintech / web3": "fintech",
+    "fintech / insurance": "fintech", "consumer / fintech": "fintech", "b2b / insurance": "fintech", "embedded finance": "fintech",
+    "p2p lending": "fintech", "payments": "fintech", "savings platforms": "fintech",
     "b2b": "saas", "b2b / productivity": "saas", "b2b / sales": "saas", "b2b / hr": "saas", "technology enablers": "saas",
 }  # fmt: skip
 
@@ -77,15 +91,30 @@ def _host(url: str) -> str:
     return (urlparse(url if "://" in url else f"http://{url}").hostname or "").lower().removeprefix("www.")
 
 
+# A row with no address and no neighbourhood takes the area of the incubator campus whose directory lists it (source_url host).
+# It says "listed with <campus>", not "office here": details["area_basis"] records it. Y Combinator rows have no campus: no pin.
+CAMPUS_AREA = {
+    "respark.iitm.ac.in": ("Chennai", "Taramani"),
+    "cie.iiit.ac.in": ("Hyderabad", "Gachibowli"),
+    "tihan.iith.ac.in": ("Hyderabad", "Kandi"),
+    "www.t-hub.co": ("Hyderabad", "Raidurg"),
+    "www.fsid-iisc.in": ("Bengaluru", "Sadashivanagar"),
+    "bioinnovationcentre.com": ("Bengaluru", "Electronic City"),
+    "nsrcel.org": ("Bengaluru", "Bannerghatta Road"),
+}
+
+
 def _from_research_file(r: dict) -> dict:
     """The Nov 2026 research file has its own columns; give it the shape the loader already knows."""
+    campus_city, campus_area = CAMPUS_AREA.get(urlparse(r["source_url"]).hostname or "", ("", ""))
+    from_campus = bool(campus_area) and not r["neighbourhood"] and not r["office_address_public"]
     return {
-        "name": r["name"], "website_domain": _host(r["website"]), "city": r["city"], "address": r["office_address_public"],
+        "name": r["name"], "website_domain": _host(r["website"]), "city": r["city"] or (campus_city if from_campus else ""), "area_basis": "incubator listing" if from_campus else "", "address": r["office_address_public"],
         "address_note": "", "description": r["one_line"], "sector": r["sector"],
         "stage": "" if r["stage"].lower() == "unknown" else r["stage"],
         "hiring": "true" if r["hiring"].lower() == "yes" else "false", "careers_url": r["careers_url"],
         "confidence": r["confidence"], "scraped_from": r["source_url"], "scraped_at": r["last_checked"],
-        "neighbourhood": r["neighbourhood"], "notes": r["notes"], "open_roles_count": r["open_roles_count"],
+        "neighbourhood": campus_area if from_campus else r["neighbourhood"], "notes": r["notes"], "open_roles_count": r["open_roles_count"],
     }  # fmt: skip
 
 

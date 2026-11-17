@@ -132,3 +132,48 @@ def test_research_file_loads_skips_no_website_and_keeps_the_old_address(tmp_path
     assert s.neighbourhood and s.neighbourhood.name == "Taramani" and s.public_location is not None and s.location is None
     assert not Startup.objects.filter(name="NoSite").exists()
     assert "NoSite" in (tmp_path / "new_skipped.csv").read_text()
+
+
+def test_an_address_that_names_the_area_places_the_startup_without_an_exact_point():
+    hood("JP Nagar", 12.9063, 77.5857, city="Bengaluru")
+    hood("Adugodi", 12.9427, 77.6074, city="Bengaluru")
+    s = startup(lat=None, address="1119, 25th Main Road, TMC Layout, J. P. Nagar, Bengaluru 560078")
+    assert areas.place(s) is True
+    s.refresh_from_db()
+    assert s.neighbourhood.name == "JP Nagar"
+    assert areas.place(startup("b.io", lat=None, address="Somewhere else, Bengaluru")) is False
+
+
+def test_a_listing_with_no_address_takes_its_incubator_campus_and_says_so(tmp_path):
+    hood("Taramani", 12.99, 80.24)
+    cols = ["name", "website", "city", "neighbourhood", "office_address_public", "one_line", "sector", "stage", "source_url",
+            "careers_url", "ats", "ats_token", "hiring", "open_roles_count", "last_checked", "confidence", "notes"]  # fmt: skip
+    base = dict.fromkeys(cols, "") | {
+        "city": "Chennai",
+        "sector": "Fintech",
+        "stage": "Unknown",
+        "hiring": "no",
+        "confidence": "high",
+    }
+    rows = [
+        base | {"name": "Listed", "website": "https://listed.in", "source_url": "https://respark.iitm.ac.in/x"},
+        base | {"name": "Yc", "website": "https://yc.in", "source_url": "https://www.ycombinator.com/companies/x"},
+    ]
+    p = tmp_path / "c.csv"
+    with open(p, "w", newline="") as f:
+        w = csv.DictWriter(f, cols)
+        w.writeheader()
+        w.writerows(rows)
+
+    class Geo:
+        def lookup(self, a):
+            return None
+
+    Command.geocoder = Geo()
+    try:
+        call_command("load_startups", str(p))
+    finally:
+        Command.geocoder = None
+    listed = Startup.objects.get(website_domain="listed.in")
+    assert listed.neighbourhood.name == "Taramani" and listed.details["area_basis"] == "incubator listing"
+    assert Startup.objects.get(website_domain="yc.in").public_location is None

@@ -7,6 +7,7 @@ we never invent a place.
 
 import hashlib
 import math
+import re
 from collections.abc import Iterable
 
 from django.conf import settings
@@ -50,7 +51,10 @@ def public_point(centre: Point, startup_id: int) -> Point:
 
 
 def _norm(s: str) -> str:
-    return " ".join(s.lower().replace(".", "").split())
+    s = " ".join(s.lower().replace(".", "").split())
+    while (t := re.sub(r"\b([a-z]) (?=[a-z]\b)", r"\1", s)) != s:  # "J. P. Nagar" and "JP Nagar" are the same place
+        s = t
+    return s
 
 
 def place(startup: Startup, hint: str = "", city: str = "", rows: list[Neighbourhood] | None = None) -> bool:
@@ -63,6 +67,10 @@ def place(startup: Startup, hint: str = "", city: str = "", rows: list[Neighbour
     found: Neighbourhood | None = None
     if hint:
         found = next((n for n in rows if _norm(n.name) == _norm(hint)), None)
+    if found is None and startup.address:  # "Koramangala, Bengaluru": the address names the area
+        text = f" {_norm(startup.address)} "
+        named = [n for n in rows if f" {_norm(n.name)} " in text.replace(",", " ")]
+        found = max(named, key=lambda n: len(n.name), default=None)
     if found is None and startup.location is not None:
         found = nearest(startup.location, rows, float(settings.NEIGHBOURHOOD_MAX_KM))
     pub = public_point(found.centre, startup.pk) if found else None
