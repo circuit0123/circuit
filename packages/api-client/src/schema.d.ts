@@ -2636,6 +2636,7 @@ export interface components {
         ConversationOut: {
             /** Id */
             id: number;
+            intro: components["schemas"]["IntroOriginOut"] | null;
             last_message: components["schemas"]["MessageOut"] | null;
             /** Last Message At */
             last_message_at: string | null;
@@ -2885,6 +2886,15 @@ export interface components {
             message: string;
             /** Target Id */
             target_id: number;
+        };
+        /** IntroOriginOut */
+        IntroOriginOut: {
+            /**
+             * Accepted At
+             * Format: date-time
+             */
+            accepted_at: string;
+            via: components["schemas"]["AuthorOut"] | null;
         };
         /** IntroOut */
         IntroOut: {

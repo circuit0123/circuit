@@ -189,7 +189,7 @@ function Jobs({ filters, onClear }: { filters: DiscoverFilters; onClear: () => v
       {skills.text && (
         <section aria-label="Skills in demand" className="px-4">
           <h2 className="mb-1 text-subhead font-medium text-text-secondary">Skills in demand near you</h2>
-          <p className="max-w-[540px] text-body">{skills.text}</p>
+          <p className="max-w-xl text-body">{skills.text}</p>
         </section>
       )}
       <section aria-label="Roles near you">

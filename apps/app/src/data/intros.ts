@@ -5,7 +5,9 @@ import type { Schemas } from "@circuit/api-client";
 import { roleLabel } from "@/lib/format";
 import { api, ApiError, unwrap } from "./client";
 import type { DailyDrop } from "./home";
+import { useFindConversation } from "./inbox";
 import { useKey } from "./keys";
+import { conversationHref, newMessageHref } from "./links";
 import { useMe } from "./me";
 
 /** Why an intro could not be sent, in the words a screen needs. */
@@ -173,6 +175,23 @@ export function useRespondIntro() {
     mutationFn: ({ id, accept }: { id: number; accept: boolean }) => unwrap(api.POST("/api/intros/{intro_id}/respond", { params: { path: { intro_id: id } }, body: { accept } })),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["intros"] }); qc.invalidateQueries({ queryKey: ["unread"] }); },
   });
+}
+
+/**
+ * "Accept and say hi": accepts an intro that is for the viewer, then says where to go next, the chat with the person who asked (the one
+ * already open, or a new message to them). The screen only pushes the URL.
+ */
+export function useAcceptIntroAndSayHi() {
+  const respond = useRespondIntro();
+  const find = useFindConversation();
+  return {
+    isPending: respond.isPending,
+    run: async (intro: Pick<IntroRow, "id" | "requester">): Promise<string> => {
+      await respond.mutateAsync({ id: intro.id, accept: true });
+      const open = find(intro.requester.id);
+      return open ? conversationHref(open) : newMessageHref(intro.requester.id);
+    },
+  };
 }
 
 /** The person who asked rates an accepted intro 1–5. */

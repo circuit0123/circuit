@@ -45,7 +45,9 @@ export function useIntrosNew(): number {
   return useTodayIntros().newCount;
 }
 
-export type IntroListRow = { id: number; other: { id: number; name: string; photo: string | null }; line: string; tag: string; tone: "accent" | "neutral"; via: string | null };
+export type IntroListRow = { id: number; other: { id: number; name: string; photo: string | null }; line: string; tag: string; tone: "accent" | "neutral"; via: string | null;
+  /** Accepted and asked by me: I can rate it 1–5, once. `rating` is what I gave. */
+  canRate: boolean; rating: number | null };
 
 const done = (r: IntroRow) => r.status === "accepted" || r.status === "completed";
 const TAG: Record<string, string> = { pending: "Waiting", declined: "Declined", expired: "Expired", accepted: "Connected", completed: "Connected" };
@@ -54,7 +56,7 @@ const TAG: Record<string, string> = { pending: "Waiting", declined: "Declined", 
 export function useIntroLists() {
   const sent = useIntros("sent");
   const received = useIntros("received");
-  const row = (r: IntroRow, other: IntroRow["target"]): IntroListRow => ({ id: r.id, other, line: r.line, tag: TAG[r.status] ?? "Waiting", tone: done(r) ? "accent" : "neutral", via: r.via?.name ?? null });
+  const row = (r: IntroRow, other: IntroRow["target"]): IntroListRow => ({ id: r.id, other, line: r.line, tag: TAG[r.status] ?? "Waiting", tone: done(r) ? "accent" : "neutral", via: r.via?.name ?? null, canRate: done(r) && r.myRole === "requester", rating: r.rating });
   return {
     sent: sent.rows.filter((r) => !done(r)).map((r) => row(r, r.target)),
     connected: [...sent.rows.filter(done).map((r) => row(r, r.target)), ...received.rows.filter(done).map((r) => row(r, r.requester))],

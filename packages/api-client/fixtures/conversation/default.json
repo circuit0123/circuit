@@ -8,6 +8,7 @@
       },
       "response": {
         "id": 1,
+        "intro": null,
         "last_message": {
           "body": "Two days, paid. I will send the template.",
           "conversation_id": 1,

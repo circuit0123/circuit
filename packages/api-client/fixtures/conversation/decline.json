@@ -13,6 +13,7 @@
       "response": {
         "conversation": {
           "id": 4,
+          "intro": null,
           "last_message": {
             "body": "Hi Ravi, can I ask you something?",
             "conversation_id": 4,

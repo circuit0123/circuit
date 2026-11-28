@@ -3,10 +3,11 @@
 import { Avatar, GroupedList, Row, SegmentedControl, Tag } from "@circuit/ui/v5";
 import { EmptyState, Skeleton, firstName } from "@circuit/ui";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { loadFailed, useIntroLists, useTodayIntros, type IntroListRow, type TodayItem } from "@/data";
 import { HomeHeader } from "./HomeHeader";
 import { STATUS_TEXT, nextBatchText, todayCard } from "./introUi";
+import { RateIntro } from "./RateIntro";
 
 type Segment = "today" | "sent" | "connected";
 const SEGMENTS: { id: Segment; label: string }[] = [{ id: "today", label: "Today" }, { id: "sent", label: "Sent" }, { id: "connected", label: "Connected" }];
@@ -76,15 +77,17 @@ function PeopleList({ rows, pending, error, empty }: { rows: IntroListRow[]; pen
   return (
     <GroupedList>
       {rows.map((r) => (
-        <Row
-          key={r.id}
-          href={`/members/${r.other.id}`}
-          onNavigate={() => router.push(`/members/${r.other.id}`)}
-          leading={<Avatar id={r.other.id} name={r.other.name} src={r.other.photo} size={44} />}
-          title={r.other.name}
-          subtitle={r.line}
-          trailing={<Tag tone={r.tone}>{r.tag}</Tag>}
-        />
+        <Fragment key={r.id}>
+          <Row
+            href={`/members/${r.other.id}`}
+            onNavigate={() => router.push(`/members/${r.other.id}`)}
+            leading={<Avatar id={r.other.id} name={r.other.name} src={r.other.photo} size={44} />}
+            title={r.other.name}
+            subtitle={r.line}
+            trailing={<Tag tone={r.tone}>{r.tag}</Tag>}
+          />
+          {r.canRate && <li><RateIntro id={r.id} name={firstName(r.other.name)} rating={r.rating} /></li>}
+        </Fragment>
       ))}
     </GroupedList>
   );

@@ -9,6 +9,7 @@
       "response": [
         {
           "id": 3,
+          "intro": null,
           "last_message": {
             "body": "Hi, I am applying to the frontend internship. Happy to share my portfolio.",
             "conversation_id": 3,
@@ -44,6 +45,7 @@
       },
       "response": {
         "id": 3,
+        "intro": null,
         "last_message": {
           "body": "Hi, I am applying to the frontend internship. Happy to share my portfolio.",
           "conversation_id": 3,

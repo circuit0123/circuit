@@ -41,7 +41,7 @@ export type TodayCard = {
   voucher: { id: number; name: string; photo: string | null } | null;
 };
 
-/** One suggestion, or one intro waiting for my answer (answered in the Inbox until that screen is rebuilt), as card/row data. */
+/** One suggestion, or one intro waiting for my answer (answered in the Inbox), as card/row data. */
 export function todayCard(item: TodayItem): TodayCard {
   if (item.kind === "drop") {
     const { card } = item;
@@ -64,7 +64,7 @@ export function todayCard(item: TodayItem): TodayCard {
     title: r.myRole === "broker" ? `${firstName(who.name)} wants to meet ${firstName(r.target.name)}` : `${firstName(who.name)} would like to meet you`,
     meta: "Waiting for your answer",
     status: "waiting",
-    href: "/inbox",
+    href: `/inbox#intro-${r.id}`,
     person: who,
     cover: <Cover id={who.id} name={who.name} src={who.photo} />,
     voucher: r.myRole === "target" && r.via ? r.via : null,

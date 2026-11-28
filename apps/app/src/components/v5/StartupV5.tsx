@@ -76,7 +76,7 @@ function Page({ s }: { s: StartupPage }) {
           <Tag tone={s.claimed ? "accent" : "neutral"}>{s.claimed ? "On Circuit" : "Listed"}</Tag>
         </div>
         <p className="mt-0.5 text-body text-text-secondary">{metaLine(s.sector, s.area, kmOrNull(s.km))}</p>
-        {s.about && <p className="mt-3 max-w-[540px] text-body">{s.about}</p>}
+        {s.about && <p className="mt-3 max-w-xl text-body">{s.about}</p>}
         {!s.claimed && <p className="mt-3 text-footnote text-text-secondary">Listed from public info. The startup&apos;s team hasn&apos;t claimed this page yet.</p>}
         {team.length > 0 && (
           <AvatarStack

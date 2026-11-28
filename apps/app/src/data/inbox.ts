@@ -21,6 +21,8 @@ export type InboxRow = {
   unread: boolean;
   /** A request the viewer started and is waiting on. */
   waiting: boolean;
+  /** Set when the two met through an accepted intro; `via` is who passed it on (null: a direct intro). */
+  intro: { via: string | null } | null;
 };
 
 const IST = "Asia/Kolkata";
@@ -50,6 +52,7 @@ export const toInboxRow = (c: Conv): InboxRow => ({
   time: inboxTime(c.last_message_at),
   unread: c.unread > 0,
   waiting: c.status === "request" && c.started_by_me,
+  intro: c.intro ? { via: c.intro.via?.display_name ?? null } : null,
 });
 
 export const inboxKey = (folder: Folder) => ["inbox", folder];

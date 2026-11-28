@@ -289,7 +289,7 @@ Design kit: `design-kit/` (README.md, COMPONENTS.md). Everything stays behind `N
 - [x] 4 Screens A: Home, Intros, Intro detail ("Meet <person>"), Ask sheet (with an optional note); Live wire left off v5 Home (your choice)
 - [x] 5 Backend: neighbourhoods and coarse map pins (migration, local only); `neighbourhoods.csv` is hand-entered and approximate, see PROGRESS.md
 - [x] 6 Screens B: Discover, Startup, Event (Event is mock mode only until Stage 4g, a 404 in the real app)
-- [ ] 7 Screens C: Inbox, Chat
+- [x] 7 Screens C: Inbox, Chat (API 1.5.0: `ConversationOut.intro`; intro cards answer here with Decline and "Accept and say hi"; the rating moved to Intros → Connected)
 - [ ] 8 Screens D: Profile, Notifications, Settings (incl. "Max requests per week")
 - [ ] 9 Screens E: onboarding (Welcome, Invite, Role, Photo, Offers)
 - [ ] 10 In-app map (MapLibre + OpenFreeMap, kit colours, OSM credit)
