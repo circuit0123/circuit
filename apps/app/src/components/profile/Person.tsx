@@ -9,7 +9,7 @@ import { useAskIntro } from "../home/IntroSheet";
 import { goBack } from "../jobs/JobScreen";
 import { ConfirmSheet, ReportSheet } from "../sheets";
 import { useUiV2 } from "@/lib/uiV2";
-import { ProfileHeroV2 } from "../v2/ProfileV2";
+import { PersonV5 } from "../v5/PersonV5";
 import { About, BuildLogGrid, CircuitsList, Highlights, OffersNeeds, ProfileTabs } from "./parts";
 
 /**
@@ -18,6 +18,10 @@ import { About, BuildLogGrid, CircuitsList, Highlights, OffersNeeds, ProfileTabs
  * never followers. An under-18 member's profile is private to people they aren't connected to, and strangers can't message them.
  */
 export function Person({ id }: { id: number }) {
+  return useUiV2() ? <PersonV5 id={id} /> : <PersonClassic id={id} />;
+}
+
+function PersonClassic({ id }: { id: number }) {
   const router = useRouter();
   const me = useMe().data;
   const q = useProfile(id);
@@ -41,15 +45,13 @@ export function Person({ id }: { id: number }) {
       )}
       {q.isError && !q.notFound && <ErrorState className="px-4 pt-6 lg:px-0" text={loadFailed("this profile")} onRetry={() => void q.refetch()} />}
       {p && (p.hidden ? <Private p={p} /> : <Page p={p} connect={(note) => q.connect.mutate(note)} />)}
-      {p && <Sheets p={p} sheet={sheet} setSheet={setSheet} report={q.report} block={() => q.block.mutateAsync()} remove={() => q.remove.mutateAsync()} onBlocked={() => router.replace("/")} />}
+      {p && <PersonSheets p={p} sheet={sheet} setSheet={setSheet} report={q.report} block={() => q.block.mutateAsync()} remove={() => q.remove.mutateAsync()} onBlocked={() => router.replace("/")} />}
     </PushScreen>
   );
 }
 
 function Head({ p }: { p: PersonView }) {
-  const v2 = useUiV2();
   const mutuals = p.mutuals ? `${p.mutuals} mutual connection${p.mutuals === 1 ? "" : "s"}` : null;
-  if (v2) return <ProfileHeroV2 id={p.id} name={p.name} level={p.level} line={[p.line, mutuals].filter(Boolean).join(" · ")} org={p.org} photo={p.photo} />;
   return (
     <header>
       <Avatar id={p.id} name={p.name} src={p.photo} size={96} />
@@ -80,7 +82,6 @@ function Page({ p, connect }: { p: PersonView; connect: (note: string) => void }
   const path = useIntroPath(p.connection === "connected" || me?.isMinor ? null : p.id);
   const via = path.data?.via ?? null;
   const first = firstName(p.name);
-  const v2 = useUiV2();
 
   const connectButton =
     p.connection === "connected" ? <Button disabled aria-disabled>Connected</Button>
@@ -90,14 +91,13 @@ function Page({ p, connect }: { p: PersonView; connect: (note: string) => void }
 
   return (
     <>
-      {v2 && <Head p={p} />}
       <div className="px-4 lg:px-0">
-        {!v2 && <Head p={p} />}
-        <div className={v2 ? "mt-4 grid grid-cols-[2fr_1fr] gap-2" : "mt-5 grid grid-cols-2 gap-3"}>
+        <Head p={p} />
+        <div className="mt-5 grid grid-cols-2 gap-3">
           {connectButton}
           <Button disabled={!p.canMessage} onClick={() => router.push(newMessageHref(p.id))}>Message</Button>
         </div>
-        {!p.canMessage && <p className="t-footnote mt-2 text-text-muted">{v2 ? `You can't message ${first} right now.` : `${first} only takes messages from connections.`}</p>}
+        {!p.canMessage && <p className="t-footnote mt-2 text-text-muted">{first} only takes messages from connections.</p>}
         {via && (
           <button type="button" onClick={() => ask({ id: p.id, name: p.name })} className="mt-3 flex min-h-11 w-full items-center justify-between t-subhead text-text-muted active:opacity-80">
             Intro via {via.name}, {via.role.toLowerCase()}
@@ -131,7 +131,7 @@ function Page({ p, connect }: { p: PersonView; connect: (note: string) => void }
   );
 }
 
-function Sheets({ p, sheet, setSheet, report, block, remove, onBlocked }: {
+export function PersonSheets({ p, sheet, setSheet, report, block, remove, onBlocked }: {
   p: PersonView; sheet: null | "menu" | "report" | "block" | "remove"; setSheet: (s: null | "menu" | "report" | "block" | "remove") => void;
   report: (reason: string) => Promise<unknown>; block: () => Promise<unknown>; remove: () => Promise<unknown>; onBlocked: () => void;
 }) {

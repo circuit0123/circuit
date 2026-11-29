@@ -1,11 +1,13 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import type { Schemas } from "@circuit/api-client";
 import { roleLabel } from "@/lib/format";
 import { ACCENTS } from "@circuit/ui";
 import { api, ApiError, unwrap } from "./client";
 import { useKey } from "./keys";
+import { useMe, type Me } from "./me";
 import { useSession } from "./session";
 
 type Settings = Schemas["SettingsOut"];
@@ -186,4 +188,38 @@ export function useSupport() {
 export function useSignOut() {
   const { signOut } = useSession();
   return useMutation({ mutationFn: () => signOut() });
+}
+
+export const INTRO_SLOTS_MAX = 10;
+const INTRO_SLOTS_DEFAULT = 2;
+
+/**
+ * "Allow intro requests" and "Max requests per week" are one number, `open_intro_slots` (0 to 10, PATCH /api/me): the switch off is 0, and
+ * on again brings back the last number you had (2 if there was none). Saved at once; a failure puts the old number back.
+ */
+export function useIntroLimit() {
+  const qc = useQueryClient();
+  const { key } = useKey("me");
+  const me = useMe().data;
+  const slots = me?.introSlots ?? 0;
+  const last = useRef(INTRO_SLOTS_DEFAULT);
+  useEffect(() => { if (slots > 0) last.current = slots; }, [slots]);
+  const save = useMutation({
+    mutationFn: (n: number) => unwrap(api.PATCH("/api/me", { body: { open_intro_slots: n } })),
+    onMutate: (n) => {
+      const before = qc.getQueryData<Me>(key);
+      if (before) qc.setQueryData<Me>(key, { ...before, introSlots: n });
+      return { before };
+    },
+    onError: (_e, _n, ctx) => { if (ctx?.before) qc.setQueryData(key, ctx.before); },
+    onSettled: () => { qc.invalidateQueries({ queryKey: key }); },
+  });
+  return {
+    loaded: !!me,
+    on: slots > 0,
+    perWeek: slots,
+    setOn: (on: boolean) => save.mutate(on ? last.current : 0),
+    setPerWeek: (n: number) => save.mutate(Math.min(INTRO_SLOTS_MAX, Math.max(1, n))),
+    problem: save.isError ? "Couldn't save that. Try again." : null,
+  };
 }

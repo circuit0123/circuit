@@ -114,6 +114,7 @@ only the fields a screen draws are listed. `?` = may be `null`.
 | `GET /api/config` (public) | `ConfigOut` `{env, beta_mode, beta_access, features: {flag: bool}, llm_available}`. `llm_available: false` = skip the paste-your-bio box |
 | `GET /api/me` | `MeOut`: `id, role, display_name, bio, city, college, lat?, lng?, verification_level, organisation_id?, is_minor, profile_visibility, visible_to_org, circuits_opt_in, allow_requests, open_intro_slots, read_receipts, photo?, startup_id?, has_needs_and_offers, beta_access, needs_consent, policy_version, appearance {theme, accent, swipe_tabs}` |
 | `GET /api/me/settings` | `SettingsOut` (see `settings`) |
+| `PATCH /api/me` `{open_intro_slots}` | v5 Settings: "Allow intro requests" (off = 0) and "Max requests per week" (1 to 10) are this one number; hook `useIntroLimit` |
 
 Notes: the accent is `emerald | sky | indigo | rose | lime | mono`. `mint` is the old name of `emerald`: the server still accepts it on
 write but never sends it (drop the app's `mint` mapping). `role` is one of `student | founder | mentor | investor | partner_admin | super_admin`.
