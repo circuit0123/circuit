@@ -18,3 +18,4 @@ export * from "./Sheet";
 export * from "./BottomBar";
 export * from "./InviteCard";
 export * from "./Post";
+export * from "./StepV5";

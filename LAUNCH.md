@@ -291,7 +291,7 @@ Design kit: `design-kit/` (README.md, COMPONENTS.md). Everything stays behind `N
 - [x] 6 Screens B: Discover, Startup, Event (Event is mock mode only until Stage 4g, a 404 in the real app)
 - [x] 7 Screens C: Inbox, Chat (API 1.5.0: `ConversationOut.intro`; intro cards answer here with Decline and "Accept and say hi"; the rating moved to Intros → Connected)
 - [x] 8 Screens D: Profile, Person, Notifications, Settings (incl. "Max requests per week", one number with "Allow intro requests": `open_intro_slots`, no backend change)
-- [ ] 9 Screens E: onboarding (Welcome, Invite, Role, Photo, Offers)
+- [x] 9 Screens E: onboarding (Welcome, Invite, Role, Photo, Offers; every other sign-up step wears the same v5 frame; Offers and needs are one screen, the Colour step is gone under v5)
 - [ ] 10 In-app map (MapLibre + OpenFreeMap, kit colours, OSM credit)
 - [ ] 11 Public `/chennai` page + public startups endpoint
 - [ ] 12 Startup logos (Brandfetch, lettermark fallback)

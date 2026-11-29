@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Step } from "@circuit/ui";
+import { Button } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import type { Flow } from "@/data";
 
 /** Shown only to members under 18, before Where (DESIGN.md §4 "Consent"). Plain words about the defaults we switch on. */

@@ -94,9 +94,12 @@ type Suggestions = { offers: string[]; needs: string[]; skills: string[]; traits
 const NONE: Suggestions = { offers: [], needs: [], skills: [], traits: [] };
 
 /** Which of the steps show, in order. Pure: the same inputs give the same list, so a reload resumes in the same place. */
-function visibleSteps(o: { steps: string[]; skipped: string[]; answers: Answers; joinRole?: RoleChoice; organisationKnown: boolean; roleChoice?: RoleChoice }): StepId[] {
+function visibleSteps(o: { steps: string[]; skipped: string[]; answers: Answers; joinRole?: RoleChoice; organisationKnown: boolean; roleChoice?: RoleChoice; merged?: boolean }): StepId[] {
   return o.steps.filter((s): s is StepId => (SCREENS as readonly string[]).includes(s)).filter((s) => {
     switch (s) {
+      // v5: Offers holds both lists, and there is one accent, so these two screens aren't there.
+      case "needs":
+      case "colour": return !o.merged && !o.skipped.includes(s);
       case "safety": return o.answers.age?.adult === false; // the server can't know the age answer yet (PROGRESS.md "Frontend → API needed")
       case "role": return !o.joinRole;
       case "organisation": return o.roleChoice === "student" && !o.organisationKnown && !o.skipped.includes(s);
@@ -119,7 +122,7 @@ export type Flow = ReturnType<typeof useOnboarding>;
  * person moves on (`PATCH /api/onboarding/state`), so closing the app resumes on the same screen with the same answers. Screens call
  * `actions.<step>(…)`; each returns true once saved and moved on, false (with `error` set, nothing cleared) if it failed.
  */
-export function useOnboarding() {
+export function useOnboarding({ merged = false }: { merged?: boolean } = {}) {
   const qc = useQueryClient();
   const k = useKey("onboarding");
   const state = useOnboardingState().data;
@@ -144,7 +147,7 @@ export function useOnboarding() {
   const joinRole = join.role ? JOIN_ROLE[join.role] : undefined;
   const linkRole = joinRole && roleRows.some((r) => r.choice === joinRole) ? joinRole : undefined;
   const roleChoice = (answers.role?.choice as RoleChoice | undefined) ?? linkRole;
-  const visible = visibleSteps({ steps: state?.steps ?? [], skipped, answers, joinRole: linkRole, organisationKnown, roleChoice });
+  const visible = visibleSteps({ steps: state?.steps ?? [], skipped, answers, joinRole: linkRole, organisationKnown, roleChoice, merged });
 
   const resume = (): StepId => {
     const saved = state?.currentStep as StepId | null | undefined;
@@ -155,7 +158,7 @@ export function useOnboarding() {
   const index = Math.max(0, visible.indexOf(current));
   // The bar counts what we already knew as done (a name from Google, a college from the email): it must read the same after a reload,
   // when the server has started skipping the steps that were answered a minute ago.
-  const whole = visibleSteps({ steps: state?.steps ?? [], skipped: [], answers, joinRole: linkRole, organisationKnown: false, roleChoice });
+  const whole = visibleSteps({ steps: state?.steps ?? [], skipped: [], answers, joinRole: linkRole, organisationKnown: false, roleChoice, merged });
   const place = whole.indexOf(current);
   const progress = whole.length ? (place >= 0 ? place + 1 : index + 1) / whole.length : 0;
 
@@ -172,15 +175,15 @@ export function useOnboarding() {
   const patchMe = (body: Record<string, unknown>) => unwrap(api.PATCH("/api/me", { body: body as never })).then(() => qc.invalidateQueries({ queryKey: ["me"] }));
 
   /** Runs one step's work, saves the answer and moves to the next visible screen. */
-  const run = async (step: StepId, work: () => Promise<Record<string, unknown>>) => {
+  const run = async (step: StepId, work: () => Promise<Record<string, unknown>>, also?: Partial<Record<StepId, Record<string, unknown>>>) => {
     setSaving(true);
     setError(null);
     try {
       const answer = await work();
-      const after = { ...answers, [step]: answer } as Answers;
-      const list = visibleSteps({ steps: state?.steps ?? [], skipped, answers: after, joinRole: linkRole, organisationKnown, roleChoice: step === "role" ? (answer.choice as RoleChoice) : roleChoice });
+      const after = { ...answers, ...also, [step]: answer } as Answers;
+      const list = visibleSteps({ steps: state?.steps ?? [], skipped, answers: after, joinRole: linkRole, organisationKnown, roleChoice: step === "role" ? (answer.choice as RoleChoice) : roleChoice, merged });
       const next = list[list.indexOf(step) + 1] ?? "ready";
-      await patchState({ current_step: next, answers: { [step]: answer } });
+      await patchState({ current_step: next, answers: { ...also, [step]: answer } as Record<string, Record<string, unknown>> });
       setDirection(1);
       setView(next);
       return true;
@@ -265,6 +268,19 @@ export function useOnboarding() {
         if (suggestions.traits.length) void unwrap(api.PUT("/api/me/traits", { body: suggestions.traits.slice(0, 10) })).catch(() => {});
         return { slugs };
       }),
+    /** v5's one Offers screen: both lists saved together; the Needs step is answered with it and never shown. */
+    offersAndNeeds: (offers: string[], needs: string[]) =>
+      run(
+        "offers",
+        async () => {
+          await putList("/api/me/offers", offers);
+          await putList("/api/me/needs", needs);
+          if (suggestions.skills.length) void unwrap(api.PUT("/api/me/skills", { body: suggestions.skills.slice(0, 8).map((capability) => ({ capability, level: 1, proof_url: "" })) })).catch(() => {});
+          if (suggestions.traits.length) void unwrap(api.PUT("/api/me/traits", { body: suggestions.traits.slice(0, 10) })).catch(() => {});
+          return { slugs: offers };
+        },
+        { needs: { slugs: needs } },
+      ),
     needs: (slugs: string[]) =>
       run("needs", async () => {
         await putList("/api/me/needs", slugs);
@@ -318,6 +334,8 @@ export function useOnboarding() {
     current,
     direction,
     progress,
+    /** Where the person is, for "Step 2 of 5": counted the same way as `progress`, so it reads the same after a reload. */
+    step: { n: place >= 0 ? place + 1 : index + 1, total: whole.length },
     /** False on the first screen: nothing to go back to inside sign-up. */
     canGoBack: index > 0,
     back,

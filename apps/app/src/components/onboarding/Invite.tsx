@@ -1,11 +1,12 @@
 "use client";
 
-import { Button, Skeleton, Step, TextField } from "@circuit/ui";
+import { Button, Skeleton, TextField } from "@circuit/ui";
 import { useState } from "react";
 import { inviteMessage, problemOf, useInviteLink, useJoinWaitlist, useRedeem, useRoleChoices, useSession } from "@/data";
 import { useUiV2 } from "@/lib/uiV2";
 import { Centered } from "../Centered";
-import { CodeV2 } from "../v2/InviteV2";
+import { OnboardingStep as Step } from "./OnboardingStep";
+import { CodeV5 } from "../v5/onboarding/InviteV5";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_CODE = 6;
@@ -42,7 +43,7 @@ function Code({ prefill, onWaitlist, onBack }: { prefill: { code: string; error:
     setError(null);
     redeem.mutate(code, { onError: (e) => setError(inviteMessage(e)) }); // what was typed stays put
   };
-  if (v2) return <CodeV2 code={code} onCode={(v) => { setCode(v.toUpperCase()); setError(null); }} error={error} ready={ready} pending={redeem.isPending} onSubmit={submit} onWaitlist={onWaitlist} onBack={onBack} />;
+  if (v2) return <CodeV5 code={code} onCode={(v) => { setCode(v.toUpperCase()); setError(null); }} error={error} ready={ready} missing={Math.max(0, MIN_CODE - code.replace(/\s/g, "").length)} pending={redeem.isPending} onSubmit={submit} onWaitlist={onWaitlist} onBack={onBack} />;
   return (
     <Step
       title="Got an invite code?"

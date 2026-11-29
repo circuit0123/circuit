@@ -1,6 +1,7 @@
 "use client";
 
-import { AddChip, Button, Chip, ErrorState, SearchField, Sheet, Skeleton, Step } from "@circuit/ui";
+import { AddChip, Button, Chip, ErrorState, SearchField, Sheet, Skeleton } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import { useMemo, useState } from "react";
 import { type Flow, useCapabilities } from "@/data";
 

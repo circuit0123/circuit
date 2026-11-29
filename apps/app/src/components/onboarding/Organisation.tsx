@@ -1,6 +1,7 @@
 "use client";
 
-import { SearchField, Step } from "@circuit/ui";
+import { SearchField } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import { useState } from "react";
 import { type Flow, useOrganisationSearch } from "@/data";
 import { ChoiceRow } from "./ChoiceRow";

@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, SearchField, Sheet, Step } from "@circuit/ui";
+import { Button, SearchField, Sheet } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import { useState } from "react";
 import { type Flow, useWhere } from "@/data";
 
