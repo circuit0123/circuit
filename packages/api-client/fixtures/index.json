@@ -277,6 +277,11 @@
       "useProfile"
     ]
   },
+  "public": {
+    "city_map": [
+      "useCityStartups"
+    ]
+  },
   "settings": {
     "block_from_chat": [
       "useBlock"

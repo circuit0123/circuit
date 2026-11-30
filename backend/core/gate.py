@@ -1,7 +1,7 @@
 """The access gates: consent (Stage 7) and the invite-only beta (F18). Both are called from one place,
 SupabaseAuth.authenticate, so every protected endpoint is gated without its author doing anything.
 
-Public endpoints (/api/health*, /api/config, /api/waitlist, /api/support/contact, /api/unsubscribe, /api/demo/*) are `auth=None`
+Public endpoints (/api/health*, /api/config, /api/waitlist, /api/public/startups, /api/support/contact, /api/unsubscribe, /api/demo/*) are `auth=None`
 and never reach the gates. Of the protected ones, a few stay open on purpose:
 
 - Consent: a member who has not accepted the current policy version can still ask who they are, accept it, export or delete

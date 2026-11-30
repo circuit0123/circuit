@@ -293,7 +293,7 @@ Design kit: `design-kit/` (README.md, COMPONENTS.md). Everything stays behind `N
 - [x] 8 Screens D: Profile, Person, Notifications, Settings (incl. "Max requests per week", one number with "Allow intro requests": `open_intro_slots`, no backend change)
 - [x] 9 Screens E: onboarding (Welcome, Invite, Role, Photo, Offers; every other sign-up step wears the same v5 frame; Offers and needs are one screen, the Colour step is gone under v5)
 - [x] 10 In-app map (MapLibre + OpenFreeMap, kit colours, OSM credit; Geist Mono glyphs built once with `make map-glyphs`)
-- [ ] 11 Public `/chennai` page + public startups endpoint
+- [x] 11 Public city map at `/<city>/` on the landing site (city from `NEXT_PUBLIC_PILOT_CITY`) + public startups endpoint (API 1.6.0: `GET /api/public/startups`)
 - [ ] 12 Startup logos (Brandfetch, lettermark fallback)
 - [ ] 13 pip, the news bot (RSS headlines, admin-managed feeds)
 - [ ] 14 Cleanup: delete the PM code and its aliases

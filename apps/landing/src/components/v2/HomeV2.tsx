@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BigHeadline, EmeraldBand, LogoV2, MonoLabel } from "@circuit/ui/v2";
 import { AUDIENCES, FAQ_V2, INVITE_ONLY, SRC, STEPS_V2 } from "@/content/home";
-import { COMPANY_LEGAL_NAME, CONTACT_EMAIL, JOIN_LIVE } from "@/lib/env";
+import { COMPANY_LEGAL_NAME, CONTACT_EMAIL, JOIN_LIVE, PILOT_CITY, PILOT_SLUG } from "@/lib/env";
 import { CtaLink } from "../CtaLink";
 import { Waitlist } from "../Waitlist";
 
@@ -28,6 +28,7 @@ export function HomeV2({ investorOpen }: { investorOpen: boolean }) {
           <a href="#how" className="inline-flex min-h-11 items-center hover:text-c-bright">How it works</a>
           <a href="#who" className="inline-flex min-h-11 items-center hover:text-c-bright">Who it&rsquo;s for</a>
           <a href="#faq" className="inline-flex min-h-11 items-center hover:text-c-bright">FAQ</a>
+          {PILOT_SLUG && <Link prefetch={false} href={`/${PILOT_SLUG}/`} className="inline-flex min-h-11 items-center hover:text-c-bright">{PILOT_CITY} map</Link>}
         </nav>
         <CtaLink src={SRC} className="inline-flex h-11 items-center rounded-xl bg-c-bright px-[18px] text-[15px] font-semibold text-c-bg">Join the beta</CtaLink>
       </header>

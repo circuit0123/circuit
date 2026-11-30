@@ -1,8 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Builds the static export four times with test URLs (e2e/serve-test-builds.sh): feature flags ON on :3101 (the default baseURL), flags OFF
- * on :3102, both with NEXT_PUBLIC_JOIN_LIVE=true; flags ON with the join switch off (the default) on :3103, and flags ON in LAUNCH_MODE=waitlist on :3104. The API and the app are never contacted: the waitlist call is mocked in each test and every other request
+ * Builds the static export six times with test URLs (e2e/serve-test-builds.sh): feature flags ON on :3101 (the default baseURL), flags OFF
+ * on :3102, both with NEXT_PUBLIC_JOIN_LIVE=true; flags ON with the join switch off (the default) on :3103, and flags ON in LAUNCH_MODE=waitlist on :3104; ui_v2 on with a pilot city on :3105, and ui_v2 preview with a pilot city and no join screen on :3106. The API and the app are never contacted: the waitlist call is mocked in each test and every other request
  * must stay on the landing origin. Two projects: a 375px phone and a 1280px desktop.
  */
 const ON = "http://localhost:3101";

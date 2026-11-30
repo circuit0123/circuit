@@ -1896,6 +1896,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/startups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A city's startups, for the public map
+         * @description Public, for the landing site's city map. No account needed. Company facts only at the coarse public pin: no member data, founders, view counts or exact addresses. Hidden startups and startups with no area are left out; an unknown city gives an empty list. Hiring first, then by name, at most 500. Cached for 5 minutes. Rate limited per address.
+         */
+        get: operations["apps_startups_public_api_public_startups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/pulse": {
         parameters: {
             query?: never;
@@ -3905,6 +3925,36 @@ export interface components {
             role: string;
             /** Verification Level */
             verification_level: number;
+        };
+        /** PublicStartupOut */
+        PublicStartupOut: {
+            /** Area */
+            area: string | null;
+            /** Claimed */
+            claimed: boolean;
+            /** Hiring */
+            hiring: boolean;
+            /** Id */
+            id: number;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Logo */
+            logo: string | null;
+            /** Name */
+            name: string;
+            /** Open Roles */
+            open_roles: number;
+            /** Sector */
+            sector: string;
+            /** Website Domain */
+            website_domain: string | null;
+        };
+        /** PublicStartupsParams */
+        PublicStartupsParams: {
+            /** City */
+            city: string;
         };
         /** PulseItemOut */
         PulseItemOut: {
@@ -6942,6 +6992,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReplyOut"];
+                };
+            };
+        };
+    };
+    apps_startups_public_api_public_startups: {
+        parameters: {
+            query: {
+                city: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicStartupOut"][];
                 };
             };
         };

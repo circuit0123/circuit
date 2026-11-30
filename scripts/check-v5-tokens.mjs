@@ -8,9 +8,10 @@ import { join, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 // Directories that hold v5 code. Later phases add their screen folders here.
-const DIRS = ["packages/ui/src/v5", "apps/app/src/components/v5"];
+const DIRS = ["packages/ui/src/v5", "apps/app/src/components/v5", "apps/landing/src/components/v5"];
 // The kit's logo is the official mark and is never recoloured or redrawn, so its colours stay as shipped.
-const EXEMPT = new Set(["packages/ui/src/v5/Logo.tsx"]);
+// The map style is the one file that holds the kit's raw map colours (design-kit/COMPONENTS.md "Map").
+const EXEMPT = new Set(["packages/ui/src/v5/Logo.tsx", "packages/ui/src/v5/mapStyle.ts"]);
 
 const RULES = [
   { name: "raw hex colour", re: /#[0-9a-fA-F]{3,8}\b/ },

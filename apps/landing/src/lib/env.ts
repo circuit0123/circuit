@@ -42,3 +42,9 @@ export function waitlistUrl(src: string, role?: Role): string {
   u.searchParams.set("src", src);
   return u.toString();
 }
+
+/** The pilot city (a name such as "Chennai"). Its public startup map is built at `/<slug>/`; with no city set there is no such page. */
+export const PILOT_CITY = (process.env.NEXT_PUBLIC_PILOT_CITY ?? "").trim();
+export const PILOT_SLUG = PILOT_CITY.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+/** The city map's vector tiles (TileJSON; OpenFreeMap by default), the same source as the app's map. */
+export const MAP_VECTOR_URL = process.env.NEXT_PUBLIC_MAP_VECTOR_URL || "https://tiles.openfreemap.org/planet";

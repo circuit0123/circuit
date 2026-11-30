@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Chip, IconButton, PinIcon, SearchIcon, SegmentedControl, StartupLogo, Tag, VouchIcon, tintFor } from "@circuit/ui/v5";
+import { Button, Chip, IconButton, MARKER_HIT, PinIcon, SearchIcon, SegmentedControl, StartupLogo, Tag, VouchIcon, claimedShape, clusterShape, listedShape } from "@circuit/ui/v5";
 import { ErrorState } from "@circuit/ui";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -26,42 +26,6 @@ const saveView = (v: View) => { try { sessionStorage.setItem(VIEW_KEY, JSON.stri
 /** Bounds around a point when there is no map to ask (no WebGL): roughly the 15 km the first view shows. */
 const around = (c: { lat: number; lng: number }): Bounds => ({ west: c.lng - 0.16, east: c.lng + 0.16, south: c.lat - 0.14, north: c.lat + 0.14 });
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** A pin or cluster is a real button with a 54px hit area; the drawn shape sits inside it (kit: Map). */
-const HIT = "group relative flex size-13.5 items-center justify-center rounded-full";
-const claimedShape = (id: number, name: string, logo: string | null) => {
-  const wrap = document.createElement("span");
-  wrap.setAttribute("aria-hidden", "true");
-  wrap.className = "relative flex size-10 items-center justify-center overflow-hidden rounded-[27%] text-callout font-semibold ring-2 ring-text group-data-[selected=true]:size-12.5 group-data-[selected=true]:ring-3 group-data-[selected=true]:ring-accent";
-  if (logo) {
-    const img = document.createElement("img");
-    img.alt = ""; img.src = logo; img.referrerPolicy = "no-referrer"; img.className = "size-full object-cover";
-    img.onerror = () => { img.remove(); wrap.className += ` ${tintFor(id)}`; wrap.textContent = name.trim().charAt(0).toUpperCase(); };
-    wrap.className += " bg-surface-raised";
-    wrap.append(img);
-  } else {
-    wrap.className += ` ${tintFor(id)}`;
-    wrap.textContent = name.trim().charAt(0).toUpperCase();
-  }
-  const tail = document.createElement("span");
-  tail.setAttribute("aria-hidden", "true");
-  tail.className = "absolute bottom-1.5 hidden size-2 rotate-45 bg-accent group-data-[selected=true]:block";
-  return [wrap, tail];
-};
-const listedShape = (name: string) => {
-  const wrap = document.createElement("span");
-  wrap.setAttribute("aria-hidden", "true");
-  wrap.className = "flex size-7.5 items-center justify-center rounded-full bg-surface-raised text-subhead font-semibold text-text-secondary ring-1 ring-icon-muted group-data-[selected=true]:ring-2 group-data-[selected=true]:ring-accent";
-  wrap.textContent = name.trim().charAt(0).toUpperCase();
-  return [wrap];
-};
-const clusterShape = (n: number) => {
-  const wrap = document.createElement("span");
-  wrap.setAttribute("aria-hidden", "true");
-  wrap.className = "flex size-11.5 items-center justify-center rounded-full bg-accent-soft text-headline font-bold text-accent-soft-text ring-2 ring-accent";
-  wrap.textContent = String(n);
-  return [wrap];
-};
 
 type Props = { visible: boolean; filters: DiscoverFilters; onFilters: (f: DiscoverFilters) => void; onOpenFilters: () => void; onList: () => void };
 
@@ -196,7 +160,7 @@ export function MapV5({ visible, filters, onFilters, onOpenFilters, onList }: Pr
           if (!x) {
             const el = document.createElement("button");
             el.type = "button";
-            el.className = HIT;
+            el.className = MARKER_HIT;
             if (pin) {
               el.append(...(pin.verified ? claimedShape(pin.id, pin.name, pin.logo) : listedShape(pin.name)));
               el.addEventListener("click", (e) => { e.stopPropagation(); setSelected(pin.id); });

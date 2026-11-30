@@ -5156,6 +5156,105 @@
         "title": "ProfileSummary",
         "type": "object"
       },
+      "PublicStartupOut": {
+        "properties": {
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          },
+          "claimed": {
+            "title": "Claimed",
+            "type": "boolean"
+          },
+          "hiring": {
+            "title": "Hiring",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "title": "Lng",
+            "type": "number"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "open_roles": {
+            "title": "Open Roles",
+            "type": "integer"
+          },
+          "sector": {
+            "title": "Sector",
+            "type": "string"
+          },
+          "website_domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website Domain"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sector",
+          "area",
+          "hiring",
+          "open_roles",
+          "claimed",
+          "logo",
+          "website_domain",
+          "lat",
+          "lng"
+        ],
+        "title": "PublicStartupOut",
+        "type": "object"
+      },
+      "PublicStartupsParams": {
+        "properties": {
+          "city": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "City",
+            "type": "string"
+          }
+        },
+        "required": [
+          "city"
+        ],
+        "title": "PublicStartupsParams",
+        "type": "object"
+      },
       "PulseItemOut": {
         "properties": {
           "activity": {
@@ -6790,7 +6889,7 @@
   "info": {
     "description": "Circuit backend. Errors always use {error: {code, message, details}}; lists use {items, count, next_offset}.",
     "title": "Circuit API",
-    "version": "1.5.0"
+    "version": "1.6.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -11180,6 +11279,45 @@
         "summary": "Reply to a build log",
         "tags": [
           "social"
+        ]
+      }
+    },
+    "/api/public/startups": {
+      "get": {
+        "description": "Public, for the landing site's city map. No account needed. Company facts only at the coarse public pin: no member data, founders, view counts or exact addresses. Hidden startups and startups with no area are left out; an unknown city gives an empty list. Hiring first, then by name, at most 500. Cached for 5 minutes. Rate limited per address.",
+        "operationId": "apps_startups_public_api_public_startups",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "city",
+            "required": true,
+            "schema": {
+              "maxLength": 80,
+              "minLength": 1,
+              "title": "City",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PublicStartupOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "A city's startups, for the public map",
+        "tags": [
+          "public"
         ]
       }
     },

@@ -1,6 +1,6 @@
 # Circuit — Frontend handoff
 
-**API version:** 1.5.0 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
+**API version:** 1.6.0 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
 
 What the app's data layer (`apps/app/src/data`) can rely on from the backend. One section per screen: the hook that serves it, the
 endpoints it calls, what comes back, which errors to draw, the Realtime channels and the rate limits.
@@ -97,7 +97,7 @@ A missed event is harmless: refetch on reconnect and on a slow poll. Row-level p
 | `POST /api/conversations` (new) | 10 / day | `POST .../messages` | 300 / day |
 | `POST /api/connections/requests` | 20 / day | `POST /api/reports` | 10 / day |
 | `POST /api/beta/redeem` | 10 / hour (30 / hour per address) | `POST /api/waitlist` | 5 / hour per address |
-| `POST /api/join/visit` | 120 / hour per address | | |
+| `POST /api/join/visit` | 120 / hour per address | `GET /api/public/startups` | 120 / hour per address |
 | `POST /api/me/export` | 3 / day | `POST /api/support` | 5 / day |
 
 ---
@@ -320,6 +320,17 @@ Not modelled yet (listed so nobody builds against a guess): *Highlights* (pinned
 `GET /api/organisations/mine` (the admin also gets `join_code`), `GET /api/organisations/mine/members` (only members who opted in).
 **Fixtures:** `partner_dashboard/{default,not_a_partner}.json`.
 
+### `public` — the landing site's city map (no sign-in)
+**Hooks:** `useCityStartups` (in `apps/landing/src/lib/cityStartups.ts`; the app never calls this endpoint).
+| Call | Returns / errors |
+|---|---|
+| `GET /api/public/startups?city=Chennai` (public) | `PublicStartupOut[]`: `id, name, sector, area?, hiring, open_roles, claimed, logo?, website_domain?, lat, lng`. Hiring first, then by name, at most 500. `logo` is a signed link for **claimed** startups only; `website_domain` is set for **unclaimed** ones only (their logo is drawn from it, Phase 12). `lat` / `lng` are the coarse public pin. An unknown city gives `[]`; a missing or over-long `city` gives `422`; `429` after 120 an hour per address |
+
+Notes: nothing about members, founders, view counts, match scores, distances, careers links or exact addresses is ever in it. Hidden startups
+and startups with no neighbourhood are left out. Cached for 5 minutes (`Cache-Control: public, max-age=300`). Hiring and `open_roles` show for
+unverified startups too (public company facts); the under-18 rule lives in the app.
+**Fixtures:** `public/city_map.json`.
+
 ### `errors` — the envelope in each situation
 Fixtures `errors/{signed_out,default,rate_limited,beta_required}.json` show 401, 404, 422, 429 (with `retry_after`) and 403 `beta_required` exactly as they arrive.
 
@@ -336,6 +347,8 @@ Fixtures `errors/{signed_out,default,rate_limited,beta_required}.json` show 401,
 | Profile highlights, GitHub summary | not scheduled | |
 
 ## 3. What changed in the API in B7 (for switching hooks from mocks)
+
+API 1.6.0 (public city map, v5 phase 11): new public `GET /api/public/startups?city=` (see `public`), for the landing site's `/<city>/` page. No change to any existing endpoint.
 
 Frontend, v5 phase 6: the Startup page now reads `StartupOut.founders` (each with `via`, `connected`, `is_me`), `team_size` and `build_logs`; `StartupTile.area` comes from `PinOut.area`. `useEvent` has no endpoint (Stage 4g) and works in mock mode only.
 

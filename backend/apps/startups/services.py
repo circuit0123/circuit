@@ -34,6 +34,8 @@ log = structlog.get_logger("startups")
 
 CLAIM_TTL = timedelta(hours=24)
 MAX_PINS = 500
+PUBLIC_MAX = 500  # most startups the public city map returns
+PUBLIC_TTL = 300  # seconds the public list is kept (Redis); also its Cache-Control max-age
 MAX_BBOX_DEGREES = 2.0  # about 220 km: a city and its surroundings, not the country
 MAX_RADIUS_KM = 100
 EDITABLE = {"description", "stage", "hiring", "address", "tech_stack", "team_size"}
@@ -118,6 +120,36 @@ def _pins(member: Member, startups: Sequence[Startup]) -> list[dict]:
     roles, pcts = _open_roles(ids), student_match_pcts(member, ids)
     media.prime_logos(startups)
     return [_pin(s, roles, pcts, member.is_minor) for s in startups]
+
+
+def public_city(city: str) -> list[dict]:
+    """The pilot city's startups for the public map (landing site, no sign-in): company facts only, at the coarse public pin.
+    No member data, founders, view counts, match scores, distances, careers links or exact points. Hiring and open roles show
+    for every startup (they are public company facts); the under-18 rule applies inside the app, where age is known."""
+    key = f"public:startups:{city.casefold()}"
+    cache = get_cache()
+    cached = cache.get_json(key)
+    if cached is not None:
+        return cast(list[dict], cached)
+    rows = list(
+        Startup.objects.filter(public_location__isnull=False, hidden_at__isnull=True, neighbourhood__city__iexact=city)
+        .select_related("neighbourhood")
+        .order_by("-hiring", "name", "id")[:PUBLIC_MAX]
+    )
+    roles = _open_roles([s.pk for s in rows])
+    media.prime_logos([s for s in rows if s.claimed_by_id is not None])
+    out = []
+    for s in rows:
+        claimed = s.claimed_by_id is not None
+        loc = cast(Point, s.public_location)  # the query only returns startups that have one
+        out.append({
+            "id": s.pk, "name": s.name, "sector": s.sector, "area": s.neighbourhood.name if s.neighbourhood else None,
+            "hiring": s.hiring, "open_roles": roles.get(s.pk, 0), "claimed": claimed,
+            "logo": media.logo_of(s) if claimed else None, "website_domain": None if claimed else s.website_domain,
+            "lat": loc.y, "lng": loc.x,
+        })  # fmt: skip
+    cache.set_json(key, out, ttl=PUBLIC_TTL)
+    return out
 
 
 def default_centre(member: Member) -> tuple[float, float]:

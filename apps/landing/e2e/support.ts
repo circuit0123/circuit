@@ -11,6 +11,9 @@ export const OFF = "http://localhost:3102";
 export const WAIT = "http://localhost:3103";
 /** NEXT_PUBLIC_LAUNCH_MODE=waitlist: every call to action opens FORM with role and src. */
 export const PRELAUNCH = "http://localhost:3104";
+/** ui_v2 on with the pilot city "Chennai" (the city map at /chennai/), and the same with ui_v2 `preview` and no join screen. */
+export const CITY = "http://localhost:3105";
+export const CITY_PREVIEW = "http://localhost:3106";
 export const FORM = "https://forms.test/circuit";
 /** Home plus every audience page that has shipped. */
 export const PATHS = ["/", ...PAGES.map((p) => `/${p.slug}/`)];

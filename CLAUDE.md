@@ -49,7 +49,10 @@ F12 Account basics: sign-up/onboarding, settings, export, delete, notifications
 F13 Admin: Django admin for super admins (verify members, moderate reports, review
     crawled startups, takedowns, run circuit round, metrics), every action audit-logged.
 F14 Landing site: separate public marketing site (own domain), never calls private
-    APIs except the public waitlist endpoint. One home page plus five audience pages:
+    APIs. The only API calls are the public waitlist endpoint and the public startups
+    endpoint (`GET /api/public/startups?city=`: company facts at the coarse pin, never
+    member data), which feeds the pilot city's public map at `/<city>/` (city from
+    `NEXT_PUBLIC_PILOT_CITY`; call to action `APP_URL/join?src=landing-<city>`). One home page plus five audience pages:
     /students, /founders, /mentors, /investors, /partners — each with its own one-line
     pitch, proof and call to action. Every call to action links into the app with the
     role pre-set (`APP_URL/join?role=student&src=landing-students`); partner and member

@@ -22,7 +22,8 @@ const VARIANT: Record<ButtonVariant, string> = {
   ghost: "bg-transparent text-text-secondary",
 };
 
-function classes(variant: ButtonVariant, size: ButtonSize, extra?: string) {
+/** The classes of a button, for a link or other element that must look like one but has its own behaviour (the landing site's call to action). */
+export function buttonClasses(variant: ButtonVariant, size: ButtonSize, extra?: string) {
   return cx(
     "tap duration-fast hit-44 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold",
     size === "small" ? "h-9 px-4 text-callout" : cx("h-13 px-6", variant === "primary" ? "text-headline" : "text-callout"),
@@ -47,7 +48,7 @@ export function Button(p: AsButton | AsLink) {
     return (
       <a
         href={p.href}
-        className={classes(variant, size, p.className)}
+        className={buttonClasses(variant, size, p.className)}
         onClick={onNavigate ? (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); onNavigate(); } : undefined}
       >
         {inner}
@@ -56,7 +57,7 @@ export function Button(p: AsButton | AsLink) {
   }
   const why = p.disabled && p.reason ? p.reason : null;
   const button = (
-    <button type={p.type ?? "button"} onClick={p.onClick} disabled={p.disabled} aria-describedby={why ? id : undefined} className={classes(variant, size, why ? "w-full" : p.className)}>
+    <button type={p.type ?? "button"} onClick={p.onClick} disabled={p.disabled} aria-describedby={why ? id : undefined} className={buttonClasses(variant, size, why ? "w-full" : p.className)}>
       {inner}
     </button>
   );
