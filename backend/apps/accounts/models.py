@@ -82,7 +82,12 @@ class Member(models.Model):
                 name="member_verification_level_1_3",
             )
         ]
-        indexes = [models.Index(fields=["role"]), models.Index(fields=["city"]), models.Index(fields=["is_simulated"]), models.Index(fields=["is_bot"], name="accounts_me_is_bot_idx")]
+        indexes = [
+            models.Index(fields=["role"]),
+            models.Index(fields=["city"]),
+            models.Index(fields=["is_simulated"]),
+            models.Index(fields=["is_bot"], name="accounts_me_is_bot_idx"),
+        ]
 
     def save(self, *args, **kwargs):
         # Under-18 members are hidden by default (CLAUDE.md privacy rules).
