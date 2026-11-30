@@ -1,6 +1,6 @@
 # Circuit — Frontend handoff
 
-**API version:** 1.6.0 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
+**API version:** 1.7.0 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
 
 What the app's data layer (`apps/app/src/data`) can rely on from the backend. One section per screen: the hook that serves it, the
 endpoints it calls, what comes back, which errors to draw, the Realtime channels and the rate limits.
@@ -199,7 +199,7 @@ Realtime: `member:<id>` / `notification`. **Fixtures:** `notifications/{default,
 | Call | Returns |
 |---|---|
 | `GET /api/matches?bridge=&role=&verified=&capability=&within_km=&limit=&offset=` | `Page<MatchOut>` `{candidate_id, display_name, role, verification_level, city, sector?, strength?, reason, is_bridge, photo?, headline, capabilities[]}`. `role` = student|founder|mentor|investor; `verified=true` = level 2+; `capability` = a slug they offer; `within_km` = 5, 10, 25 or 50 (else 422). No distance is returned |
-| `GET /api/startups/nearby?lat=&lng=&radius_km=&hiring=&capability=&limit=` | `PinOut[]` `{id, name, lat, lng, hiring, sector, claimed, open_roles, match_pct?, distance_km?, logo?, careers_url?}` (`careers_url`: the startup's own careers page from the import, or null; null for under-18s on an unverified startup) |
+| `GET /api/startups/nearby?lat=&lng=&radius_km=&hiring=&capability=&limit=` | `PinOut[]` `{id, name, lat, lng, hiring, sector, claimed, open_roles, match_pct?, distance_km?, logo?, website_domain?, careers_url?}` (`careers_url`: the startup's own careers page from the import, or null; null for under-18s on an unverified startup) |
 | `GET /api/startups/map?min_lng=&min_lat=&max_lng=&max_lat=&hiring=&capability=` | `PinOut[]` (the box may be about 2° wide; 500 pins) |
 | `GET /api/jobs?kind=&capability=&startup_id=&max_distance_km=&min_stipend=&limit=&offset=` | `Page<JobOut>` (see `job`). Students: best skill match first |
 | `GET /api/jobs/skills-in-demand?within_km=10` | `[{slug, name, open_roles}]` top 3. Role counts only |
@@ -347,6 +347,8 @@ Fixtures `errors/{signed_out,default,rate_limited,beta_required}.json` show 401,
 | Profile highlights, GitHub summary | not scheduled | |
 
 ## 3. What changed in the API in B7 (for switching hooks from mocks)
+
+API 1.7.0 (startup logos, v5 phase 12): `PinOut` (nearby, map, search) gains `website_domain` (string, **listed startups only**, null once claimed), so the app can draw a listed startup's logo from Brandfetch. Additive; nothing else changed.
 
 API 1.6.0 (public city map, v5 phase 11): new public `GET /api/public/startups?city=` (see `public`), for the landing site's `/<city>/` page. No change to any existing endpoint.
 

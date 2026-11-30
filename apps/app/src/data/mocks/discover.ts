@@ -94,7 +94,7 @@ function startupOut(s: Startup, sc: Scenario): Schemas["StartupOut"] {
 }
 
 const pinOut = (s: Startup, sc: Scenario): Schemas["PinOut"] => ({
-  id: s.id, name: s.name, sector: s.sector, lat: s.lat, lng: s.lng, area: areaOf(s), hiring: hiring(s) && !hidden(s, sc), open_roles: hidden(s, sc) ? 0 : openJobs(s.id).length, careers_url: hidden(s, sc) ? null : s.careers_url ?? null,
+  id: s.id, name: s.name, sector: s.sector, website_domain: s.claimed ? null : s.website_domain, lat: s.lat, lng: s.lng, area: areaOf(s), hiring: hiring(s) && !hidden(s, sc), open_roles: hidden(s, sc) ? 0 : openJobs(s.id).length, careers_url: hidden(s, sc) ? null : s.careers_url ?? null,
   claimed: s.claimed || claimedNow.has(s.id), distance_km: km(HOME, s), match_pct: s.match_pct,
 });
 const hasCapability = (s: Startup, slug: string | null) => !slug || openJobs(s.id).some((j) => j.capabilities.some((c) => c.slug === slug));

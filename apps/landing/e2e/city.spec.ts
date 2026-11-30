@@ -146,11 +146,30 @@ test.describe("city map", () => {
     await expect(alert(limited, "Too many tries")).toBeVisible();
   });
 
+  test("a listed startup draws its Brandfetch logo, a claimed one never asks; an unknown logo falls back to the lettermark", async ({ page }) => {
+    const asked: string[] = [];
+    await page.context().route(/cdn\.brandfetch\.io/, (r) => {
+      asked.push(r.request().url());
+      const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+      return r.request().url().includes("/domain/aerocart.test/") ? r.fulfill({ status: 200, contentType: "image/png", body: png }) : r.fulfill({ status: 404 });
+    });
+    await stub(page);
+    await open(page);
+    await expect(pin(page, "Brightloom")).toBeVisible();
+    const aero = list(page).getByRole("button", { name: /Aerocart/ });
+    const img = aero.locator("img");
+    await expect(img).toHaveAttribute("src", /^https:\/\/cdn\.brandfetch\.io\/domain\/aerocart\.test\/w\/128\/h\/128\/fallback\/404\/icon\?c=test-client$/);
+    await expect(img).toHaveAttribute("referrerpolicy", "strict-origin");
+    await expect(list(page).getByRole("button", { name: /Dunepath/ }).locator("img")).toHaveCount(0); // 404: lettermark
+    await expect(list(page).getByRole("button", { name: /Dunepath/ }).locator("[data-initial='D']")).toBeVisible();
+    expect(asked.filter((u) => /brightloom|cobaltworks|emberfield/.test(u))).toEqual([]);
+  });
+
   test("it talks only to its own origin, the API and the tile server", async ({ page }) => {
     const seen = await stub(page);
     await open(page);
     await expect(pin(page, "Brightloom")).toBeVisible();
-    expect([...seen.hosts].filter((h) => !["localhost:3105", "127.0.0.1:3201", "tiles.openfreemap.org"].includes(h))).toEqual([]);
+    expect([...seen.hosts].filter((h) => !["localhost:3105", "127.0.0.1:3201", "tiles.openfreemap.org", "cdn.brandfetch.io"].includes(h))).toEqual([]);
   });
 
   test("tap targets, no sideways scroll, axe", async ({ page }) => {

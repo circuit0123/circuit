@@ -9,7 +9,7 @@
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "test:boundary": "node --test tests/boundary.test.mjs",
+    "test:boundary": "node --test tests/boundary.test.mjs tests/brandfetch.test.mjs",
     "test:mock": "playwright test -c playwright.mock.config.ts",
     "test:v2": "playwright test -c playwright.v2.config.ts"
   },

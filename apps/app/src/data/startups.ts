@@ -11,6 +11,7 @@ import { useMe } from "./me";
 import { STARTUP_EXTRAS, type StartupFounder, type StartupLog } from "./missing";
 
 export type { StartupFounder, StartupLog };
+import { logoFor } from "@/lib/brandfetch";
 import { MOCK } from "./mocks/config";
 
 function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
@@ -72,7 +73,7 @@ export function useStartup(id: number) {
   const data: StartupPage | undefined = s && {
     id: s.id,
     name: s.name,
-    logo: s.logo ?? null,
+    logo: logoFor({ logo: s.logo, domain: s.website_domain, claimed: s.claimed }),
     sector: sectorLabel(s.sector),
     stage: stageLabel(s.stage),
     place: s.area ?? s.address ?? "",

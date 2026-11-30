@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { startupLogoSrc } from "@circuit/ui/v5";
 import { API_URL } from "./env";
+
+const BRANDFETCH_CLIENT_ID = process.env.NEXT_PUBLIC_BRANDFETCH_CLIENT_ID ?? "";
 
 /** One startup on the public city map (GET /api/public/startups; backend/apps/startups/public_api.py). Company facts only, at the coarse pin. */
 export type CityStartup = {
@@ -12,7 +15,7 @@ export type CityStartup = {
   hiring: boolean;
   open_roles: number;
   claimed: boolean;
-  logo: string | null; // claimed startups only
+  logo: string | null; // claimed startups only; the browser fills in a Brandfetch link for a listed one
   website_domain: string | null; // listed (unclaimed) startups only
   lat: number;
   lng: number;
@@ -33,7 +36,8 @@ async function load(city: string, retry = true): Promise<CityState> {
     const res = await fetch(`${API_URL}/api/public/startups?city=${encodeURIComponent(city)}`, { signal: ctl.signal });
     if (res.ok) {
       const body: unknown = await res.json();
-      if (Array.isArray(body)) return { status: "ready", startups: body as CityStartup[] };
+      // A listed startup's logo comes from Brandfetch (its domain), a claimed one keeps its upload; the rows and the card just draw `logo`.
+      if (Array.isArray(body)) return { status: "ready", startups: (body as CityStartup[]).map((s) => ({ ...s, logo: startupLogoSrc({ logo: s.logo, domain: s.website_domain, claimed: s.claimed }, BRANDFETCH_CLIENT_ID) })) };
       return { status: "error", limited: false };
     }
     if (res.status === 429) return { status: "error", limited: true };

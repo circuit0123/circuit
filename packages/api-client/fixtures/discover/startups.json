@@ -20,7 +20,8 @@
           "match_pct": null,
           "name": "Manthanlabs",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "manthanlabs.in"
         },
         {
           "area": "Adyar",
@@ -35,7 +36,8 @@
           "match_pct": 0,
           "name": "Cyberforge",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "cyberforge.in"
         },
         {
           "area": "Adyar",
@@ -50,7 +52,8 @@
           "match_pct": null,
           "name": "Cyberware",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "cyberware.in"
         },
         {
           "area": "Adyar",
@@ -65,7 +68,8 @@
           "match_pct": 0,
           "name": "Aeroforge",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -80,7 +84,8 @@
           "match_pct": null,
           "name": "Quantalabs",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "quantalabsx.in"
         },
         {
           "area": "Adyar",
@@ -95,7 +100,8 @@
           "match_pct": null,
           "name": "Terracart",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -110,7 +116,8 @@
           "match_pct": null,
           "name": "Vedaloop",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vedaloop.in"
         },
         {
           "area": "Adyar",
@@ -125,7 +132,8 @@
           "match_pct": null,
           "name": "Manthanbridge",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "manthanbridge.in"
         },
         {
           "area": "Adyar",
@@ -140,7 +148,8 @@
           "match_pct": 0,
           "name": "Tatvastack",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "tatvastack.in"
         },
         {
           "area": "Adyar",
@@ -155,7 +164,8 @@
           "match_pct": null,
           "name": "Setunest",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "setunest.in"
         },
         {
           "area": "Adyar",
@@ -170,7 +180,8 @@
           "match_pct": 80,
           "name": "Pixellabs",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "pixellabs.in"
         },
         {
           "area": "Adyar",
@@ -185,7 +196,8 @@
           "match_pct": null,
           "name": "Aqualytics",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -200,7 +212,8 @@
           "match_pct": null,
           "name": "Pravahcraft",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "pravahcraft.in"
         },
         {
           "area": "Adyar",
@@ -215,7 +228,8 @@
           "match_pct": 0,
           "name": "Pranaloop",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -230,7 +244,8 @@
           "match_pct": null,
           "name": "Aeroloop",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "aeroloop.in"
         },
         {
           "area": "Adyar",
@@ -245,7 +260,8 @@
           "match_pct": 10,
           "name": "Ojasworks",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "ojasworks.in"
         },
         {
           "area": "Adyar",
@@ -260,7 +276,8 @@
           "match_pct": null,
           "name": "Tatvacart",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "tatvacart.in"
         },
         {
           "area": "Adyar",
@@ -275,7 +292,8 @@
           "match_pct": null,
           "name": "Setugrid",
           "open_roles": 0,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "setugrid.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -290,7 +308,8 @@
           "match_pct": 0,
           "name": "Hexacraft",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "hexacraft.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -305,7 +324,8 @@
           "match_pct": 0,
           "name": "Kalpalabs",
           "open_roles": 1,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "kalpalabsx.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -320,7 +340,8 @@
           "match_pct": null,
           "name": "Terranest",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -335,7 +356,8 @@
           "match_pct": null,
           "name": "Anulabs",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "anulabs.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -350,7 +372,8 @@
           "match_pct": null,
           "name": "Zetaworks",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "zetaworks.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -365,7 +388,8 @@
           "match_pct": 0,
           "name": "Vayulabs",
           "open_roles": 1,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -380,7 +404,8 @@
           "match_pct": null,
           "name": "Indrawave",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -395,7 +420,8 @@
           "match_pct": 0,
           "name": "Quantabridge",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "quantabridge.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -410,7 +436,8 @@
           "match_pct": 80,
           "name": "Cyberwave",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -425,7 +452,8 @@
           "match_pct": null,
           "name": "Quantanest",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "quantanestx.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -440,7 +468,8 @@
           "match_pct": null,
           "name": "Manthanmint",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "manthanmint.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -455,7 +484,8 @@
           "match_pct": 0,
           "name": "Vedabridge",
           "open_roles": 1,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vedabridge.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -470,7 +500,8 @@
           "match_pct": 10,
           "name": "Sutraware",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "sutraware.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -485,7 +516,8 @@
           "match_pct": null,
           "name": "Zetaforge",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "zetaforge.in"
         },
         {
           "area": "Velachery",
@@ -500,7 +532,8 @@
           "match_pct": null,
           "name": "Vayubridge",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "vayubridge.in"
         },
         {
           "area": "Velachery",
@@ -515,7 +548,8 @@
           "match_pct": null,
           "name": "Quantapulse",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "quantapulse.in"
         },
         {
           "area": "Velachery",
@@ -530,7 +564,8 @@
           "match_pct": 0,
           "name": "Kavisense",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "kavisense.in"
         },
         {
           "area": "Velachery",
@@ -545,7 +580,8 @@
           "match_pct": 0,
           "name": "Kalpastack",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "kalpastack.in"
         },
         {
           "area": "Velachery",
@@ -560,7 +596,8 @@
           "match_pct": null,
           "name": "Kalpacart",
           "open_roles": 0,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "kalpacart.in"
         },
         {
           "area": "Velachery",
@@ -575,7 +612,8 @@
           "match_pct": 10,
           "name": "Aerocart",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "aerocart.in"
         },
         {
           "area": "Velachery",
@@ -590,7 +628,8 @@
           "match_pct": null,
           "name": "Aerowave",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "aerowave.in"
         },
         {
           "area": "Velachery",
@@ -605,7 +644,8 @@
           "match_pct": 0,
           "name": "Cyberworks",
           "open_roles": 1,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "cyberworks.in"
         }
       ],
       "status": 200
@@ -630,7 +670,8 @@
           "match_pct": 96,
           "name": "Pixelwave Labs",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -645,7 +686,8 @@
           "match_pct": 0,
           "name": "Aeroforge",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": null
         },
         {
           "area": "Anna Nagar",
@@ -660,7 +702,8 @@
           "match_pct": 10,
           "name": "Kaviloop",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": null
         },
         {
           "area": "T. Nagar",
@@ -675,7 +718,8 @@
           "match_pct": 80,
           "name": "Tatvabridge",
           "open_roles": 1,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": null
         },
         {
           "area": "Porur",
@@ -690,7 +734,8 @@
           "match_pct": 0,
           "name": "Tatvaworks",
           "open_roles": 1,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": null
         },
         {
           "area": "Guindy",
@@ -705,7 +750,8 @@
           "match_pct": 0,
           "name": "Quantaworks",
           "open_roles": 1,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -720,7 +766,8 @@
           "match_pct": 80,
           "name": "Cyberwave",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": null
         },
         {
           "area": "Anna Nagar",
@@ -735,7 +782,8 @@
           "match_pct": 0,
           "name": "Pixelloop",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": null
         },
         {
           "area": "Guindy",
@@ -750,7 +798,8 @@
           "match_pct": 0,
           "name": "Hexaloop",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -765,7 +814,8 @@
           "match_pct": 0,
           "name": "Pranaloop",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": null
         },
         {
           "area": "Nungambakkam",
@@ -780,7 +830,8 @@
           "match_pct": 80,
           "name": "Aeroworks",
           "open_roles": 1,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": null
         },
         {
           "area": "Velachery",
@@ -795,7 +846,8 @@
           "match_pct": 0,
           "name": "Tatvaworks",
           "open_roles": 1,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": null
         },
         {
           "area": "OMR, Sholinganallur",
@@ -810,7 +862,8 @@
           "match_pct": 0,
           "name": "Zetacraft",
           "open_roles": 1,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": null
         },
         {
           "area": "Porur",
@@ -825,7 +878,8 @@
           "match_pct": 0,
           "name": "Pranabridge",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -840,7 +894,8 @@
           "match_pct": 0,
           "name": "Vayulabs",
           "open_roles": 1,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": null
         },
         {
           "area": "Porur",
@@ -855,7 +910,8 @@
           "match_pct": 0,
           "name": "Agriloop",
           "open_roles": 1,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": null
         },
         {
           "area": "Nungambakkam",
@@ -870,7 +926,8 @@
           "match_pct": 80,
           "name": "Zetapulse",
           "open_roles": 1,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "zetapulse.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -885,7 +942,8 @@
           "match_pct": 0,
           "name": "Vedabridge",
           "open_roles": 1,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vedabridge.in"
         },
         {
           "area": "Anna Nagar",
@@ -900,7 +958,8 @@
           "match_pct": 80,
           "name": "Indralabs",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "indralabs.in"
         },
         {
           "area": "Nungambakkam",
@@ -915,7 +974,8 @@
           "match_pct": 0,
           "name": "Terraware",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "terraware.in"
         },
         {
           "area": "Porur",
@@ -930,7 +990,8 @@
           "match_pct": 0,
           "name": "Pixelstack",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "pixelstack.in"
         },
         {
           "area": "Guindy",
@@ -945,7 +1006,8 @@
           "match_pct": 10,
           "name": "Anumint",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "anumint.in"
         },
         {
           "area": "Nungambakkam",
@@ -960,7 +1022,8 @@
           "match_pct": 80,
           "name": "Tatvagrid",
           "open_roles": 1,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "tatvagrid.in"
         },
         {
           "area": "Nungambakkam",
@@ -975,7 +1038,8 @@
           "match_pct": 80,
           "name": "Vayunest",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "vayunest.in"
         },
         {
           "area": "Anna Nagar",
@@ -990,7 +1054,8 @@
           "match_pct": 0,
           "name": "Vedastack",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "vedastack.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -1005,7 +1070,8 @@
           "match_pct": 0,
           "name": "Hexamint",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "hexamint.in"
         },
         {
           "area": "Ambattur",
@@ -1020,7 +1086,8 @@
           "match_pct": 0,
           "name": "Setumint",
           "open_roles": 1,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "setumint.in"
         },
         {
           "area": "Velachery",
@@ -1035,7 +1102,8 @@
           "match_pct": 10,
           "name": "Aerocart",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "aerocart.in"
         },
         {
           "area": "Guindy",
@@ -1050,7 +1118,8 @@
           "match_pct": 80,
           "name": "Ojasbridge",
           "open_roles": 1,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "ojasbridge.in"
         },
         {
           "area": "Porur",
@@ -1065,7 +1134,8 @@
           "match_pct": 0,
           "name": "Setucraft",
           "open_roles": 1,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "setucraft.in"
         },
         {
           "area": "T. Nagar",
@@ -1080,7 +1150,8 @@
           "match_pct": 0,
           "name": "Setulabs",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "setulabs.in"
         },
         {
           "area": "Velachery",
@@ -1095,7 +1166,8 @@
           "match_pct": 0,
           "name": "Lumisense",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "lumisense.in"
         },
         {
           "area": "Ambattur",
@@ -1110,7 +1182,8 @@
           "match_pct": 10,
           "name": "Ojascraft",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "ojascraft.in"
         },
         {
           "area": "T. Nagar",
@@ -1125,7 +1198,8 @@
           "match_pct": 0,
           "name": "Vedaforge",
           "open_roles": 1,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vedaforge.in"
         },
         {
           "area": "Velachery",
@@ -1140,7 +1214,8 @@
           "match_pct": 0,
           "name": "Kalpastack",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "kalpastack.in"
         },
         {
           "area": "Ambattur",
@@ -1155,7 +1230,8 @@
           "match_pct": 0,
           "name": "Indracart",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "indracart.in"
         },
         {
           "area": "Porur",
@@ -1170,7 +1246,8 @@
           "match_pct": 0,
           "name": "Indraware",
           "open_roles": 1,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "indraware.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -1185,7 +1262,8 @@
           "match_pct": 10,
           "name": "Sutraware",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "sutraware.in"
         },
         {
           "area": "Adyar",
@@ -1200,7 +1278,8 @@
           "match_pct": 80,
           "name": "Pixellabs",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "pixellabs.in"
         },
         {
           "area": "Porur",
@@ -1215,7 +1294,8 @@
           "match_pct": 0,
           "name": "Indranest",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "indranest.in"
         },
         {
           "area": "Velachery",
@@ -1230,7 +1310,8 @@
           "match_pct": 0,
           "name": "Kavisense",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "kavisense.in"
         },
         {
           "area": "Adyar",
@@ -1245,7 +1326,8 @@
           "match_pct": 0,
           "name": "Tatvastack",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "tatvastack.in"
         },
         {
           "area": "Porur",
@@ -1260,7 +1342,8 @@
           "match_pct": 0,
           "name": "Quantacraft",
           "open_roles": 1,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "quantacraft.in"
         },
         {
           "area": "Ambattur",
@@ -1275,7 +1358,8 @@
           "match_pct": 10,
           "name": "Sutragrid",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "sutragridx.in"
         },
         {
           "area": "Nungambakkam",
@@ -1290,7 +1374,8 @@
           "match_pct": 0,
           "name": "Vedanest",
           "open_roles": 1,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "vedanest.in"
         },
         {
           "area": "Nungambakkam",
@@ -1305,7 +1390,8 @@
           "match_pct": 0,
           "name": "Quantalabs",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "quantalabs.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -1320,7 +1406,8 @@
           "match_pct": 80,
           "name": "Indracraft",
           "open_roles": 1,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "indracraft.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -1335,7 +1422,8 @@
           "match_pct": 0,
           "name": "Kalpalabs",
           "open_roles": 1,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "kalpalabsx.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -1350,7 +1438,8 @@
           "match_pct": 0,
           "name": "Vedamint",
           "open_roles": 1,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vedamint.in"
         },
         {
           "area": "Nungambakkam",
@@ -1365,7 +1454,8 @@
           "match_pct": 80,
           "name": "Anucart",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "anucartx.in"
         },
         {
           "area": "Anna Nagar",
@@ -1380,7 +1470,8 @@
           "match_pct": 0,
           "name": "Pranagrid",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "pranagrid.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -1395,7 +1486,8 @@
           "match_pct": 0,
           "name": "Quantabridge",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "quantabridge.in"
         },
         {
           "area": "Velachery",
@@ -1410,7 +1502,8 @@
           "match_pct": 0,
           "name": "Cyberworks",
           "open_roles": 1,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "cyberworks.in"
         },
         {
           "area": "Porur",
@@ -1425,7 +1518,8 @@
           "match_pct": 0,
           "name": "Quantastack",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "quantastack.in"
         },
         {
           "area": "Guindy",
@@ -1440,7 +1534,8 @@
           "match_pct": 0,
           "name": "Pixelware",
           "open_roles": 1,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "pixelware.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -1455,7 +1550,8 @@
           "match_pct": 80,
           "name": "Pranaloop",
           "open_roles": 1,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "pranaloopx.in"
         },
         {
           "area": "Nungambakkam",
@@ -1470,7 +1566,8 @@
           "match_pct": 80,
           "name": "Manthancraft",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "manthancraft.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -1485,7 +1582,8 @@
           "match_pct": 0,
           "name": "Hexacraft",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "hexacraft.in"
         },
         {
           "area": "T. Nagar",
@@ -1500,7 +1598,8 @@
           "match_pct": 80,
           "name": "Indrawave",
           "open_roles": 1,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "indrawavex.in"
         },
         {
           "area": "Adyar",
@@ -1515,7 +1614,8 @@
           "match_pct": 0,
           "name": "Cyberforge",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "cyberforge.in"
         },
         {
           "area": "Anna Nagar",
@@ -1530,7 +1630,8 @@
           "match_pct": 0,
           "name": "Agriloop",
           "open_roles": 1,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "agriloopx.in"
         },
         {
           "area": "Anna Nagar",
@@ -1545,7 +1646,8 @@
           "match_pct": 80,
           "name": "Ojasware",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "ojasware.in"
         },
         {
           "area": "Guindy",
@@ -1560,7 +1662,8 @@
           "match_pct": 0,
           "name": "Setusense",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "setusensex.in"
         },
         {
           "area": "Velachery",
@@ -1575,7 +1678,8 @@
           "match_pct": 0,
           "name": "Zetagrid",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "zetagrid.in"
         },
         {
           "area": "Guindy",
@@ -1590,7 +1694,8 @@
           "match_pct": 0,
           "name": "Quantacart",
           "open_roles": 1,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "quantacart.in"
         },
         {
           "area": "Adyar",
@@ -1605,7 +1710,8 @@
           "match_pct": 10,
           "name": "Ojasworks",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "ojasworks.in"
         },
         {
           "area": "Nungambakkam",
@@ -1620,7 +1726,8 @@
           "match_pct": null,
           "name": "Vitrix Biosciences",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": null
         },
         {
           "area": "Ambattur",
@@ -1635,7 +1742,8 @@
           "match_pct": null,
           "name": "Quantora Systems",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": null
         },
         {
           "area": "OMR, Sholinganallur",
@@ -1650,7 +1758,8 @@
           "match_pct": null,
           "name": "Kaapi Kart",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": null
         },
         {
           "area": "Anna Nagar",
@@ -1665,7 +1774,8 @@
           "match_pct": null,
           "name": "Medha Health",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": null
         },
         {
           "area": "Porur",
@@ -1680,7 +1790,8 @@
           "match_pct": null,
           "name": "Suvidha Logistics",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -1695,7 +1806,8 @@
           "match_pct": null,
           "name": "Aqualytics",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": null
         },
         {
           "area": "Guindy",
@@ -1710,7 +1822,8 @@
           "match_pct": null,
           "name": "Anuwave",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -1725,7 +1838,8 @@
           "match_pct": null,
           "name": "Terranest",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -1740,7 +1854,8 @@
           "match_pct": null,
           "name": "Indrawave",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": null
         },
         {
           "area": "T. Nagar",
@@ -1755,7 +1870,8 @@
           "match_pct": null,
           "name": "Tatvacraft",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -1770,7 +1886,8 @@
           "match_pct": null,
           "name": "Terracart",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": null
         },
         {
           "area": "T. Nagar",
@@ -1785,7 +1902,8 @@
           "match_pct": null,
           "name": "Kalpasense",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": null
         },
         {
           "area": "Guindy",
@@ -1800,7 +1918,8 @@
           "match_pct": null,
           "name": "Neomint",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": null
         },
         {
           "area": "Nungambakkam",
@@ -1815,7 +1934,8 @@
           "match_pct": null,
           "name": "Cybergrid",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": null
         },
         {
           "area": "Ambattur",
@@ -1830,7 +1950,8 @@
           "match_pct": null,
           "name": "Sutraforge",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "sutraforge.in"
         },
         {
           "area": "Porur",
@@ -1845,7 +1966,8 @@
           "match_pct": null,
           "name": "Novalabs",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "novalabs.in"
         },
         {
           "area": "Porur",
@@ -1860,7 +1982,8 @@
           "match_pct": null,
           "name": "Pravahpulse",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "pravahpulse.in"
         },
         {
           "area": "T. Nagar",
@@ -1875,7 +1998,8 @@
           "match_pct": null,
           "name": "Anupulse",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "anupulse.in"
         },
         {
           "area": "Nungambakkam",
@@ -1890,7 +2014,8 @@
           "match_pct": null,
           "name": "Tatvamint",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "tatvamint.in"
         },
         {
           "area": "Guindy",
@@ -1905,7 +2030,8 @@
           "match_pct": null,
           "name": "Lumicraft",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "lumicraft.in"
         },
         {
           "area": "Velachery",
@@ -1920,7 +2046,8 @@
           "match_pct": null,
           "name": "Manthanware",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "manthanware.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -1935,7 +2062,8 @@
           "match_pct": null,
           "name": "Manthanloop",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "manthanloop.in"
         },
         {
           "area": "Adyar",
@@ -1950,7 +2078,8 @@
           "match_pct": null,
           "name": "Vedaloop",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vedaloop.in"
         },
         {
           "area": "Ambattur",
@@ -1965,7 +2094,8 @@
           "match_pct": null,
           "name": "Terracart",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "terracartx.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -1980,7 +2110,8 @@
           "match_pct": null,
           "name": "Anulabs",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "anulabs.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -1995,7 +2126,8 @@
           "match_pct": null,
           "name": "Zetaforge",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "zetaforge.in"
         },
         {
           "area": "Anna Nagar",
@@ -2010,7 +2142,8 @@
           "match_pct": null,
           "name": "Lumibridge",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "lumibridge.in"
         },
         {
           "area": "Nungambakkam",
@@ -2025,7 +2158,8 @@
           "match_pct": null,
           "name": "Vedaloop",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "vedaloopx.in"
         },
         {
           "area": "Velachery",
@@ -2040,7 +2174,8 @@
           "match_pct": null,
           "name": "Quantapulse",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "quantapulse.in"
         },
         {
           "area": "Nungambakkam",
@@ -2055,7 +2190,8 @@
           "match_pct": null,
           "name": "Sutragrid",
           "open_roles": 0,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "sutragrid.in"
         },
         {
           "area": "Adyar",
@@ -2070,7 +2206,8 @@
           "match_pct": null,
           "name": "Manthanbridge",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "manthanbridge.in"
         },
         {
           "area": "T. Nagar",
@@ -2085,7 +2222,8 @@
           "match_pct": null,
           "name": "Tatvaforge",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "tatvaforge.in"
         },
         {
           "area": "Guindy",
@@ -2100,7 +2238,8 @@
           "match_pct": null,
           "name": "Agricart",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "agricart.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2115,7 +2254,8 @@
           "match_pct": null,
           "name": "Pixelcart",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "pixelcart.in"
         },
         {
           "area": "Ambattur",
@@ -2130,7 +2270,8 @@
           "match_pct": null,
           "name": "Quantanest",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "quantanest.in"
         },
         {
           "area": "Ambattur",
@@ -2145,7 +2286,8 @@
           "match_pct": null,
           "name": "Biogrid",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "biogrid.in"
         },
         {
           "area": "Porur",
@@ -2160,7 +2302,8 @@
           "match_pct": null,
           "name": "Setusense",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "setusense.in"
         },
         {
           "area": "Guindy",
@@ -2175,7 +2318,8 @@
           "match_pct": null,
           "name": "Pixelnest",
           "open_roles": 0,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "pixelnest.in"
         },
         {
           "area": "Velachery",
@@ -2190,7 +2334,8 @@
           "match_pct": null,
           "name": "Pixelgrid",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "pixelgrid.in"
         },
         {
           "area": "Porur",
@@ -2205,7 +2350,8 @@
           "match_pct": null,
           "name": "Terrapulse",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "terrapulse.in"
         },
         {
           "area": "Porur",
@@ -2220,7 +2366,8 @@
           "match_pct": null,
           "name": "Manthanbridge",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "manthanbridgex.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2235,7 +2382,8 @@
           "match_pct": null,
           "name": "Ojaslabs",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "ojaslabs.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -2250,7 +2398,8 @@
           "match_pct": null,
           "name": "Quantanest",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "quantanestx.in"
         },
         {
           "area": "Anna Nagar",
@@ -2265,7 +2414,8 @@
           "match_pct": null,
           "name": "Sutracraft",
           "open_roles": 0,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "sutracraft.in"
         },
         {
           "area": "Velachery",
@@ -2280,7 +2430,8 @@
           "match_pct": null,
           "name": "Vayubridge",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "vayubridge.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2295,7 +2446,8 @@
           "match_pct": null,
           "name": "Vedaloop",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vedaloopxx.in"
         },
         {
           "area": "Guindy",
@@ -2310,7 +2462,8 @@
           "match_pct": null,
           "name": "Terracart",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "terracartxx.in"
         },
         {
           "area": "Adyar",
@@ -2325,7 +2478,8 @@
           "match_pct": null,
           "name": "Cyberware",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "cyberware.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2340,7 +2494,8 @@
           "match_pct": null,
           "name": "Anucart",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "anucart.in"
         },
         {
           "area": "Ambattur",
@@ -2355,7 +2510,8 @@
           "match_pct": null,
           "name": "Lumiwave",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "lumiwave.in"
         },
         {
           "area": "Adyar",
@@ -2370,7 +2526,8 @@
           "match_pct": null,
           "name": "Aeroloop",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "aeroloop.in"
         },
         {
           "area": "Guindy",
@@ -2385,7 +2542,8 @@
           "match_pct": null,
           "name": "Agripulse",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "agripulse.in"
         },
         {
           "area": "Velachery",
@@ -2400,7 +2558,8 @@
           "match_pct": null,
           "name": "Kalpacart",
           "open_roles": 0,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "kalpacart.in"
         },
         {
           "area": "Nungambakkam",
@@ -2415,7 +2574,8 @@
           "match_pct": null,
           "name": "Vedawave",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "vedawave.in"
         },
         {
           "area": "Porur",
@@ -2430,7 +2590,8 @@
           "match_pct": null,
           "name": "Vayuware",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vayuware.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2445,7 +2606,8 @@
           "match_pct": null,
           "name": "Agriwave",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "agriwave.in"
         },
         {
           "area": "Anna Nagar",
@@ -2460,7 +2622,8 @@
           "match_pct": null,
           "name": "Pravahnest",
           "open_roles": 0,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "pravahnest.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2475,7 +2638,8 @@
           "match_pct": null,
           "name": "Vedaloop",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vedaloopxxx.in"
         },
         {
           "area": "T. Nagar",
@@ -2490,7 +2654,8 @@
           "match_pct": null,
           "name": "Hexabridge",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "hexabridge.in"
         },
         {
           "area": "Ambattur",
@@ -2505,7 +2670,8 @@
           "match_pct": null,
           "name": "Kalpalabs",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "kalpalabs.in"
         },
         {
           "area": "Porur",
@@ -2520,7 +2686,8 @@
           "match_pct": null,
           "name": "Aerosense",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "aerosense.in"
         },
         {
           "area": "Ambattur",
@@ -2535,7 +2702,8 @@
           "match_pct": null,
           "name": "Pixelbridge",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "pixelbridge.in"
         },
         {
           "area": "Nungambakkam",
@@ -2550,7 +2718,8 @@
           "match_pct": null,
           "name": "Tatvamint",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "tatvamintx.in"
         },
         {
           "area": "Velachery",
@@ -2565,7 +2734,8 @@
           "match_pct": null,
           "name": "Aerowave",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "aerowave.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2580,7 +2750,8 @@
           "match_pct": null,
           "name": "Neosense",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "neosense.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -2595,7 +2766,8 @@
           "match_pct": null,
           "name": "Manthanmint",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "manthanmint.in"
         },
         {
           "area": "Anna Nagar",
@@ -2610,7 +2782,8 @@
           "match_pct": null,
           "name": "Biosense",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "biosense.in"
         },
         {
           "area": "Adyar",
@@ -2625,7 +2798,8 @@
           "match_pct": null,
           "name": "Tatvacart",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "tatvacart.in"
         },
         {
           "area": "Anna Nagar",
@@ -2640,7 +2814,8 @@
           "match_pct": null,
           "name": "Kavigrid",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "kavigrid.in"
         },
         {
           "area": "Adyar",
@@ -2655,7 +2830,8 @@
           "match_pct": null,
           "name": "Pravahcraft",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "pravahcraft.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2670,7 +2846,8 @@
           "match_pct": null,
           "name": "Manthanware",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "manthanwarex.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -2685,7 +2862,8 @@
           "match_pct": null,
           "name": "Zetaworks",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "zetaworks.in"
         },
         {
           "area": "Velachery",
@@ -2700,7 +2878,8 @@
           "match_pct": null,
           "name": "Terraware",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "terrawarex.in"
         },
         {
           "area": "Anna Nagar",
@@ -2715,7 +2894,8 @@
           "match_pct": null,
           "name": "Lumisense",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "lumisensex.in"
         },
         {
           "area": "Guindy",
@@ -2730,7 +2910,8 @@
           "match_pct": null,
           "name": "Kavimint",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "kavimint.in"
         },
         {
           "area": "Adyar",
@@ -2745,7 +2926,8 @@
           "match_pct": null,
           "name": "Quantalabs",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "quantalabsx.in"
         },
         {
           "area": "Guindy",
@@ -2760,7 +2942,8 @@
           "match_pct": null,
           "name": "Cyberlabs",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "cyberlabs.in"
         },
         {
           "area": "Adyar",
@@ -2775,7 +2958,8 @@
           "match_pct": null,
           "name": "Setunest",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "setunest.in"
         },
         {
           "area": "Porur",
@@ -2790,7 +2974,8 @@
           "match_pct": null,
           "name": "Lumiforge",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "lumiforge.in"
         },
         {
           "area": "Porur",
@@ -2805,7 +2990,8 @@
           "match_pct": null,
           "name": "Sutrapulse",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "sutrapulse.in"
         },
         {
           "area": "Adyar",
@@ -2820,7 +3006,8 @@
           "match_pct": null,
           "name": "Setugrid",
           "open_roles": 0,
-          "sector": "edtech"
+          "sector": "edtech",
+          "website_domain": "setugrid.in"
         },
         {
           "area": "Porur",
@@ -2835,7 +3022,8 @@
           "match_pct": null,
           "name": "Tatvaloop",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "tatvaloop.in"
         },
         {
           "area": "OMR, Sholinganallur",
@@ -2850,7 +3038,8 @@
           "match_pct": null,
           "name": "Kalpabridge",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "kalpabridge.in"
         },
         {
           "area": "Adyar",
@@ -2865,7 +3054,8 @@
           "match_pct": null,
           "name": "Manthanlabs",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "manthanlabs.in"
         }
       ],
       "status": 200
@@ -2890,7 +3080,8 @@
           "match_pct": 0,
           "name": "Cyberforge",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "cyberforge.in"
         },
         {
           "area": "Adyar",
@@ -2905,7 +3096,8 @@
           "match_pct": 0,
           "name": "Aeroforge",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -2920,7 +3112,8 @@
           "match_pct": 0,
           "name": "Tatvastack",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "tatvastack.in"
         },
         {
           "area": "Adyar",
@@ -2935,7 +3128,8 @@
           "match_pct": 80,
           "name": "Pixellabs",
           "open_roles": 1,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "pixellabs.in"
         },
         {
           "area": "Adyar",
@@ -2950,7 +3144,8 @@
           "match_pct": 0,
           "name": "Pranaloop",
           "open_roles": 1,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": null
         },
         {
           "area": "Adyar",
@@ -2965,7 +3160,8 @@
           "match_pct": 10,
           "name": "Ojasworks",
           "open_roles": 1,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "ojasworks.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -2980,7 +3176,8 @@
           "match_pct": 0,
           "name": "Hexacraft",
           "open_roles": 1,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "hexacraft.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -2995,7 +3192,8 @@
           "match_pct": 0,
           "name": "Kalpalabs",
           "open_roles": 1,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "kalpalabsx.in"
         },
         {
           "area": "Tidel Park, Taramani",
@@ -3010,7 +3208,8 @@
           "match_pct": 0,
           "name": "Vayulabs",
           "open_roles": 1,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": null
         },
         {
           "area": "Tidel Park, Taramani",
@@ -3025,7 +3224,8 @@
           "match_pct": 0,
           "name": "Quantabridge",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "quantabridge.in"
         }
       ],
       "status": 200

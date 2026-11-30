@@ -9,7 +9,7 @@ const PORT = 3200;
 export default defineConfig({
   testDir: "tests",
   testMatch: ["**/*.spec.ts"],
-  testIgnore: ["**/ui-v2.spec.ts", "**/v5-atoms.spec.ts", "**/v5-intros.spec.ts", "**/v5-discover.spec.ts", "**/v5-inbox.spec.ts", "**/v5-you.spec.ts", "**/v5-onboarding.spec.ts", "**/v5-map.spec.ts"], // these run on their own config with the flag on: playwright.v2.config.ts
+  testIgnore: ["**/ui-v2.spec.ts", "**/v5-atoms.spec.ts", "**/v5-intros.spec.ts", "**/v5-discover.spec.ts", "**/v5-inbox.spec.ts", "**/v5-you.spec.ts", "**/v5-onboarding.spec.ts", "**/v5-map.spec.ts", "**/v5-logos.spec.ts"], // these run on their own config with the flag on: playwright.v2.config.ts
   timeout: 60_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,

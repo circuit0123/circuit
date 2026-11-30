@@ -9,6 +9,7 @@ export * from "./Chip";
 export * from "./Tag";
 export * from "./AvatarStack";
 export * from "./StartupLogo";
+export * from "./brandfetch";
 export * from "./List";
 export * from "./Switch";
 export * from "./Stepper";

@@ -869,7 +869,8 @@
           "match_pct": null,
           "name": "Sutrapulse",
           "open_roles": 0,
-          "sector": "fintech"
+          "sector": "fintech",
+          "website_domain": "sutrapulse.in"
         },
         {
           "area": "Porur",
@@ -884,7 +885,8 @@
           "match_pct": null,
           "name": "Indraware",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "indraware.in"
         },
         {
           "area": "Porur",
@@ -899,7 +901,8 @@
           "match_pct": null,
           "name": "Lumiforge",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "lumiforge.in"
         },
         {
           "area": "Porur",
@@ -914,7 +917,8 @@
           "match_pct": null,
           "name": "Setusense",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "setusense.in"
         },
         {
           "area": "Porur",
@@ -929,7 +933,8 @@
           "match_pct": null,
           "name": "Pixelstack",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "pixelstack.in"
         },
         {
           "area": "Porur",
@@ -944,7 +949,8 @@
           "match_pct": 0,
           "name": "Agriloop",
           "open_roles": 1,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": null
         },
         {
           "area": "Porur",
@@ -959,7 +965,8 @@
           "match_pct": null,
           "name": "Aerosense",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "aerosense.in"
         },
         {
           "area": "Porur",
@@ -974,7 +981,8 @@
           "match_pct": null,
           "name": "Indranest",
           "open_roles": 0,
-          "sector": "d2c"
+          "sector": "d2c",
+          "website_domain": "indranest.in"
         },
         {
           "area": "Porur",
@@ -989,7 +997,8 @@
           "match_pct": null,
           "name": "Manthanbridge",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "manthanbridgex.in"
         },
         {
           "area": "Porur",
@@ -1004,7 +1013,8 @@
           "match_pct": 0,
           "name": "Tatvaworks",
           "open_roles": 1,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": null
         },
         {
           "area": "Porur",
@@ -1019,7 +1029,8 @@
           "match_pct": null,
           "name": "Quantastack",
           "open_roles": 0,
-          "sector": "biotech"
+          "sector": "biotech",
+          "website_domain": "quantastack.in"
         },
         {
           "area": "Porur",
@@ -1034,7 +1045,8 @@
           "match_pct": null,
           "name": "Tatvaloop",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "tatvaloop.in"
         },
         {
           "area": "Porur",
@@ -1049,7 +1061,8 @@
           "match_pct": null,
           "name": "Pravahpulse",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": "pravahpulse.in"
         },
         {
           "area": "Porur",
@@ -1064,7 +1077,8 @@
           "match_pct": null,
           "name": "Novalabs",
           "open_roles": 0,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": "novalabs.in"
         },
         {
           "area": "Porur",
@@ -1079,7 +1093,8 @@
           "match_pct": 0,
           "name": "Pranabridge",
           "open_roles": 1,
-          "sector": "cleantech"
+          "sector": "cleantech",
+          "website_domain": null
         },
         {
           "area": "Porur",
@@ -1094,7 +1109,8 @@
           "match_pct": null,
           "name": "Vayuware",
           "open_roles": 0,
-          "sector": "healthtech"
+          "sector": "healthtech",
+          "website_domain": "vayuware.in"
         },
         {
           "area": "Porur",
@@ -1109,7 +1125,8 @@
           "match_pct": null,
           "name": "Setucraft",
           "open_roles": 0,
-          "sector": "agritech"
+          "sector": "agritech",
+          "website_domain": "setucraft.in"
         },
         {
           "area": "Porur",
@@ -1124,7 +1141,8 @@
           "match_pct": null,
           "name": "Suvidha Logistics",
           "open_roles": 0,
-          "sector": "logistics"
+          "sector": "logistics",
+          "website_domain": null
         },
         {
           "area": "Porur",
@@ -1139,7 +1157,8 @@
           "match_pct": null,
           "name": "Quantacraft",
           "open_roles": 0,
-          "sector": "deeptech"
+          "sector": "deeptech",
+          "website_domain": "quantacraft.in"
         },
         {
           "area": "Porur",
@@ -1154,7 +1173,8 @@
           "match_pct": null,
           "name": "Terrapulse",
           "open_roles": 0,
-          "sector": "saas"
+          "sector": "saas",
+          "website_domain": "terrapulse.in"
         }
       ],
       "status": 200
@@ -1610,7 +1630,8 @@
             "match_pct": null,
             "name": "Anucart",
             "open_roles": 0,
-            "sector": "cleantech"
+            "sector": "cleantech",
+            "website_domain": "anucart.in"
           },
           {
             "area": "Nungambakkam",
@@ -1625,7 +1646,8 @@
             "match_pct": null,
             "name": "Anucart",
             "open_roles": 0,
-            "sector": "saas"
+            "sector": "saas",
+            "website_domain": "anucartx.in"
           },
           {
             "area": "Tidel Park, Taramani",
@@ -1640,7 +1662,8 @@
             "match_pct": null,
             "name": "Anulabs",
             "open_roles": 0,
-            "sector": "d2c"
+            "sector": "d2c",
+            "website_domain": "anulabs.in"
           },
           {
             "area": "Guindy",
@@ -1655,7 +1678,8 @@
             "match_pct": null,
             "name": "Anumint",
             "open_roles": 0,
-            "sector": "fintech"
+            "sector": "fintech",
+            "website_domain": "anumint.in"
           },
           {
             "area": "T. Nagar",
@@ -1670,7 +1694,8 @@
             "match_pct": null,
             "name": "Anupulse",
             "open_roles": 0,
-            "sector": "deeptech"
+            "sector": "deeptech",
+            "website_domain": "anupulse.in"
           },
           {
             "area": "Guindy",
@@ -1685,7 +1710,8 @@
             "match_pct": null,
             "name": "Anuwave",
             "open_roles": 0,
-            "sector": "deeptech"
+            "sector": "deeptech",
+            "website_domain": null
           },
           {
             "area": "Adyar",
@@ -1700,7 +1726,8 @@
             "match_pct": null,
             "name": "Aqualytics",
             "open_roles": 0,
-            "sector": "cleantech"
+            "sector": "cleantech",
+            "website_domain": null
           },
           {
             "area": "Guindy",
@@ -1715,7 +1742,8 @@
             "match_pct": null,
             "name": "Cyberlabs",
             "open_roles": 0,
-            "sector": "cleantech"
+            "sector": "cleantech",
+            "website_domain": "cyberlabs.in"
           },
           {
             "area": "Guindy",
@@ -1730,7 +1758,8 @@
             "match_pct": 0,
             "name": "Hexaloop",
             "open_roles": 1,
-            "sector": "cleantech"
+            "sector": "cleantech",
+            "website_domain": null
           },
           {
             "area": "OMR, Sholinganallur",
@@ -1745,7 +1774,8 @@
             "match_pct": null,
             "name": "Hexamint",
             "open_roles": 0,
-            "sector": "cleantech"
+            "sector": "cleantech",
+            "website_domain": "hexamint.in"
           }
         ]
       },

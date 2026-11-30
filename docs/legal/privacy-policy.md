@@ -61,6 +61,7 @@ We use the services below. Each receives only what it needs to do its job.
 | **Sentry** | Error monitoring for the API and the app | Technical error details and request ids. Personal data is scrubbed before it is sent |
 | **Upstash** (Redis) | Temporary cache and rate limits | Member ids, hashed IP addresses, cached match lists and feature settings. Disposable: it can be wiped any time |
 | **Razorpay** | Payments for promoted startups and roles (when switched on) | The payer's details as entered at Razorpay Checkout, payment id, status and amount. We never see card or UPI details |
+| **Brandfetch** | Logos of startups listed from public sources (not yet claimed) | When such a logo is shown, **your browser** asks Brandfetch's image server for it: it receives your IP address, browser details and the address of our site (not the page you are on), plus the startup's website domain. No member data and no account details |
 
 **[LAWYER]** Confirm each processor's contract (DPA), the regions used (for example Supabase region, Cloud Run `asia-south1`),
 and whether any transfer outside India needs wording or notice under the DPDP Act and its Rules.

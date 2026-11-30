@@ -9,6 +9,7 @@ import { useFeatures } from "./features";
 import { useKey } from "./keys";
 import { useMe, type Me } from "./me";
 import { PROMOTED_STAND_IN, PROMOTED_STARTUP_STAND_IN, type MissingJobFields } from "./missing";
+import { logoFor } from "@/lib/brandfetch";
 import { MOCK } from "./mocks/config";
 import { useCities } from "./where";
 
@@ -90,7 +91,7 @@ export function hiringState(t: { hiring: boolean; openRoles: number; careersUrl:
 export const toStartupTile = (p: Schemas["PinOut"]): StartupTile => ({
   id: p.id,
   name: p.name,
-  logo: p.logo ?? null,
+  logo: logoFor({ logo: p.logo, domain: p.website_domain, claimed: p.claimed }),
   sector: sectorLabel(p.sector),
   area: p.area ?? null,
   km: p.distance_km ?? null,

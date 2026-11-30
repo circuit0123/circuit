@@ -26,6 +26,7 @@ class PinOut(Schema):
     match_pct: int | None = None  # students only; None when the startup has no open role
     distance_km: float | None = None
     logo: str | None = None  # signed link, or null (draw the circuit-pattern square)
+    website_domain: str | None = None  # listed (unclaimed) startups only; the app draws their logo from it
     careers_url: str | None = None  # the startup's own careers page; null when unknown or hidden from an under-18
 
 

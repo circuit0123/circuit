@@ -3746,6 +3746,8 @@ export interface components {
             open_roles: number;
             /** Sector */
             sector: string;
+            /** Website Domain */
+            website_domain?: string | null;
         };
         /** PostIn */
         PostIn: {

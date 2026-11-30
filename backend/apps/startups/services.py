@@ -112,6 +112,7 @@ def _pin(s: Startup, roles: dict[int, int], pcts: dict[int, int], minor: bool = 
         "area": s.neighbourhood.name if s.neighbourhood else None, "hiring": s.hiring and not hide, "sector": s.sector,
         "claimed": s.claimed_by_id is not None, "open_roles": 0 if hide else roles.get(s.pk, 0),
         "match_pct": None if hide else pcts.get(s.pk), "logo": media.logo_of(s), "careers_url": careers_url(s, hide),
+        "website_domain": None if s.claimed_by_id is not None else s.website_domain,
     }  # fmt: skip
 
 
