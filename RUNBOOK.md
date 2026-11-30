@@ -350,7 +350,8 @@ Production never deploys by itself. Actions → **deploy production** → Run wo
 1. The commit is on `main` and the `ci` check is green (the run itself refuses otherwise).
 2. The staging deploy of the same commit passed `make smoke` and you clicked through sign-in, Home and an apply on staging.
 3. The pull request lists a migration? Read it: it must only add (new table, new nullable column, new index). A rename or a drop needs a two-step release.
-4. Nothing is on fire: no open alert (Sentry, uptime), and it is not the middle of a payment or circuit round (circuits run Mondays; payments are off in the beta).
+4. After the deploy that first contains the neighbourhoods migration (phase 5), run `make assign-neighbourhoods ENV=production` once, or existing startups have no public map pin. Safe to run again.
+5. Nothing is on fire: no open alert (Sentry, uptime), and it is not the middle of a payment or circuit round (circuits run Mondays; payments are off in the beta).
 After approving, watch the run to its last lines (`OK: 0 failed`, `Done.`). If the live smoke test fails, traffic goes back by itself; then read "When a deploy fails".
 Not sure? Do not approve. A deploy can wait; a bad one cannot be un-seen.
 
