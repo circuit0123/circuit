@@ -83,6 +83,7 @@ def visible_member(viewer: Member, member_id: int) -> Member:
         target.suspended_at is not None
         or target.deleted_at is not None
         or target.is_minor
+        or target.is_bot
         or target.profile_visibility == Member.Visibility.HIDDEN
         or target.role in (Role.SUPER_ADMIN, Role.PARTNER_ADMIN)
         or Block.objects.filter(blocker=viewer, blocked=target).exists()

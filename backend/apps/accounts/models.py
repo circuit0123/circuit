@@ -69,6 +69,9 @@ class Member(models.Model):
     is_simulated = models.BooleanField(
         default=False, db_default=False
     )  # synthetic member from `simulate_network`; never matched with real people
+    is_bot = models.BooleanField(
+        default=False, db_default=False
+    )  # a Circuit-run account (pip, the news bot); posts to Pulse, never matched, messaged or introduced
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -79,7 +82,7 @@ class Member(models.Model):
                 name="member_verification_level_1_3",
             )
         ]
-        indexes = [models.Index(fields=["role"]), models.Index(fields=["city"]), models.Index(fields=["is_simulated"])]
+        indexes = [models.Index(fields=["role"]), models.Index(fields=["city"]), models.Index(fields=["is_simulated"]), models.Index(fields=["is_bot"], name="accounts_me_is_bot_idx")]
 
     def save(self, *args, **kwargs):
         # Under-18 members are hidden by default (CLAUDE.md privacy rules).

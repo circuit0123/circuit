@@ -119,6 +119,7 @@ class PostOut(Schema):
     capabilities: list[CapabilityTagOut]
     media: list[PostMediaOut]
     my_reactions: list[Literal["helpful", "intro_me", "lets_talk"]]
+    source: str | None = None  # the news feed a pip post came from; null on every member's post
     private_stats: PrivateStatsOut | None = None  # the author's own totals; always None for everyone else
 
 

@@ -13,7 +13,7 @@ const swatch = (fill: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`
 const MOCK_PHOTOS: Record<number, string> = { 2: swatch("#c2410c"), 3: swatch("#0f766e"), 4: swatch("#4338ca"), 7: swatch("#a16207") };
 
 export const author = (id: number, display_name: string, role: string, headline: string, city = "Chennai", verification_level = 1) =>
-  ({ id, display_name, role, headline, city, verification_level, photo: MOCK_PHOTOS[id] ?? null }) satisfies Schemas["AuthorOut"];
+  ({ id, display_name, role, headline, city, verification_level, is_bot: false, photo: MOCK_PHOTOS[id] ?? null }) satisfies Schemas["AuthorOut"];
 
 export const PEOPLE = {
   me: author(1, "Ravi Kumar", "student", "Frontend developer, third year", "Chennai", 1),
@@ -116,6 +116,21 @@ const POST_TEXT = {
   visibility: "everyone",
 } satisfies Schemas["PostOut"];
 
+/** pip, the news bot: a headline, its link and the source name. No profile, no intros, no messages. */
+export const PIP_POST = {
+  id: 103,
+  author: { id: 90, display_name: "pip", role: "mentor", headline: "", city: "", verification_level: 3, is_bot: true, photo: null },
+  body: "A headline from a source",
+  capabilities: [],
+  created_at: minutes(60 * 3),
+  link: "https://news.example.org/a-headline",
+  media: [],
+  my_reactions: [],
+  source: "The Wire",
+  status: "visible",
+  visibility: "everyone",
+} satisfies Schemas["PostOut"];
+
 export const JOB = {
   id: 301,
   title: "Frontend intern",
@@ -148,6 +163,7 @@ export const PULSE = {
   next_cursor: null,
   items: [
     { key: "post-101", kind: "post", created_at: POST.created_at, seen: false, post: POST },
+    { key: "post-103", kind: "post", created_at: PIP_POST.created_at, seen: false, post: PIP_POST },
     { key: "role-301", kind: "role", created_at: JOB.created_at, seen: false, role: JOB },
     { key: "activity-1", kind: "activity", created_at: minutes(60 * 26), seen: false, activity: { type: "circuit_completed", circuit_id: 12 } },
     { key: "post-102", kind: "post", created_at: POST_TEXT.created_at, seen: false, post: POST_TEXT },

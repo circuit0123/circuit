@@ -27,6 +27,7 @@ def people(member: Member, text: str) -> list[dict]:
         deleted_at__isnull=True,
         is_minor=False,
         is_simulated=member.is_simulated,
+        is_bot=False,
         role__in=[Role.STUDENT, Role.FOUNDER, Role.MENTOR, Role.INVESTOR],
     ).exclude(Q(profile_visibility=Member.Visibility.HIDDEN) | Q(pk=member.pk) | Q(pk__in=blocked_ids(member.pk)))
     if member.is_minor:

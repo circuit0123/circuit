@@ -394,6 +394,11 @@
             "title": "Id",
             "type": "integer"
           },
+          "is_bot": {
+            "default": false,
+            "title": "Is Bot",
+            "type": "boolean"
+          },
           "photo": {
             "anyOf": [
               {
@@ -4749,6 +4754,17 @@
               }
             ]
           },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
           "status": {
             "title": "Status",
             "type": "string"
@@ -6900,7 +6916,7 @@
   "info": {
     "description": "Circuit backend. Errors always use {error: {code, message, details}}; lists use {items, count, next_offset}.",
     "title": "Circuit API",
-    "version": "1.7.0"
+    "version": "1.8.0"
   },
   "openapi": "3.1.0",
   "paths": {

@@ -911,6 +911,7 @@
             "display_name": "Aarav Murugan",
             "headline": "",
             "id": 266,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -920,6 +921,7 @@
             "display_name": "Abdul Chandrasekar",
             "headline": "",
             "id": 208,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -929,6 +931,7 @@
             "display_name": "Abdul Fernandes",
             "headline": "",
             "id": 170,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -938,6 +941,7 @@
             "display_name": "Abdul Khan",
             "headline": "",
             "id": 41,
+            "is_bot": false,
             "photo": null,
             "role": "mentor",
             "verification_level": 3
@@ -947,6 +951,7 @@
             "display_name": "Abdul Krishnan",
             "headline": "",
             "id": 171,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -956,6 +961,7 @@
             "display_name": "Abdul Murugan",
             "headline": "",
             "id": 128,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -965,6 +971,7 @@
             "display_name": "Aditi Annamalai",
             "headline": "",
             "id": 116,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -974,6 +981,7 @@
             "display_name": "Aditi Raghavan",
             "headline": "",
             "id": 236,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -983,6 +991,7 @@
             "display_name": "Aditya Annamalai",
             "headline": "",
             "id": 82,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -992,6 +1001,7 @@
             "display_name": "Aditya Balasubramanian",
             "headline": "",
             "id": 102,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1

@@ -26,6 +26,7 @@
             "display_name": "Arjun Mehta",
             "headline": "",
             "id": 3,
+            "is_bot": false,
             "photo": null,
             "role": "founder",
             "verification_level": 2
@@ -70,6 +71,7 @@
           "display_name": "Balaji Iyer",
           "headline": "",
           "id": 274,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -79,6 +81,7 @@
           "display_name": "Bhavna Venkatesh",
           "headline": "",
           "id": 32,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 3
@@ -88,6 +91,7 @@
           "display_name": "Gokul Khan",
           "headline": "",
           "id": 253,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -97,6 +101,7 @@
           "display_name": "Imran Joseph",
           "headline": "",
           "id": 19,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2
@@ -106,6 +111,7 @@
           "display_name": "Rahul Murugan",
           "headline": "",
           "id": 228,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1

@@ -1,7 +1,7 @@
 "use client";
 
 import { ClampedText, MediaPager, type PostView, type ReactionKind } from "@circuit/ui";
-import { HeartIcon, IntroIcon, MoreIcon, Post, PostAction, ReplyIcon, Tag } from "@circuit/ui/v5";
+import { CircuitTile, HeartIcon, IntroIcon, MoreIcon, Post, PostAction, ReplyIcon, Tag } from "@circuit/ui/v5";
 import { ExternalLink } from "lucide-react";
 
 type Props = {
@@ -26,14 +26,18 @@ export function PostFeedItem({ post, onReact, onMore, onOpenAuthor, hideReaction
   const a = post.author;
   let host = "";
   try { host = post.link ? new URL(post.link).hostname.replace(/^www\./, "") : ""; } catch { host = post.link ?? ""; }
+  const bot = !!a.bot;
+  const reactions = bot ? REACTIONS.filter((r) => r.kind === "helpful") : REACTIONS;
   const hasAttachment = post.media.length > 0 || post.tags.length > 0 || !!post.link;
   return (
     <Post
       author={{ id: a.id, name: a.name, photo: a.photo }}
+      avatar={bot ? <CircuitTile size={36} /> : undefined}
+      bot={bot}
       vouched={a.level >= 2}
       badgeLabel="Verified"
-      meta={`${[a.headline || a.role, a.place].filter(Boolean).join(", ")} · ${post.when}`}
-      onOpenAuthor={onOpenAuthor}
+      meta={bot ? `News${post.source ? ` · ${post.source}` : ""} · ${post.when}` : `${[a.headline || a.role, a.place].filter(Boolean).join(", ")} · ${post.when}`}
+      onOpenAuthor={bot ? undefined : onOpenAuthor}
       menu={<button type="button" aria-label="More options" onClick={onMore} className="tap duration-fast hit-44 flex size-11 items-center justify-center text-text-secondary"><MoreIcon size={20} /></button>}
       attachment={hasAttachment ? (
         <div className="flex flex-col gap-3">
@@ -47,7 +51,7 @@ export function PostFeedItem({ post, onReact, onMore, onOpenAuthor, hideReaction
           )}
         </div>
       ) : undefined}
-      actions={post.mine ? undefined : REACTIONS.filter((r) => !hideReactions?.includes(r.kind)).map((r) => {
+      actions={post.mine ? undefined : reactions.filter((r) => !hideReactions?.includes(r.kind)).map((r) => {
         const on = post.reactions.includes(r.kind);
         return <PostAction key={r.kind} label={r.label} icon={r.icon} active={on} onClick={() => onReact(r.kind, !on)} />;
       })}

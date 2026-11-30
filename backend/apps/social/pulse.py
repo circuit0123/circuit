@@ -56,6 +56,9 @@ def author_circle(member: Member, startups: list[Startup] | None = None) -> set[
     ids = connected_ids(member.pk) | org_mate_ids(member)
     for s in startups if startups is not None else followed_startups(member):
         ids.update(team_member_ids(s))
+    ids.update(
+        Member.objects.filter(is_bot=True, suspended_at__isnull=True).values_list("pk", flat=True)
+    )  # pip is in everyone's circle
     return ids - blocked_ids(member.pk) - {member.pk}
 
 

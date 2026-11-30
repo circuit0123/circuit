@@ -113,13 +113,16 @@ def post_rows(viewer: Member, posts) -> list[dict]:
         "post_id", "capability__slug", "capability__name"
     ):
         caps.setdefault(post_id, []).append({"slug": slug, "name": name})
+    from apps.news.models import NewsItem
+
+    sources = dict(NewsItem.objects.filter(post_id__in=ids).values_list("post_id", "feed__name"))
     rows = []
     for p in posts:
         row = {
             "id": p.pk, "author": author(p.author), "body": p.body, "link": p.link, "visibility": p.visibility,
             "status": p.status, "created_at": p.created_at, "capabilities": caps.get(p.pk, []),
             "media": [{"alt_text": pm.alt_text, **urls[pm.upload_id]} for pm in sorted(media_by_post.get(p.pk, []), key=lambda x: x.order)],
-            "my_reactions": sorted(mine.get(p.pk, [])),
+            "my_reactions": sorted(mine.get(p.pk, [])), "source": sources.get(p.pk),
         }  # fmt: skip
         if p.author_id == viewer.pk:
             row["private_stats"] = {"reactions": totals.get(p.pk, {}), "replies": reply_counts.get(p.pk, 0)}
@@ -155,6 +158,8 @@ def member_posts(viewer: Member, member_id: int, cursor: str | None = None, limi
 # -- reactions ------------------------------------------------------------------------------------------
 def react(member: Member, post_id: int, kind: str) -> None:
     post = get_post(member, post_id)
+    if post.author.is_bot and kind != Reaction.Kind.HELPFUL:
+        raise ApiError(422, "not_allowed", "pip is a news bot: you can mark its posts Helpful, nothing else")
     check_rate(member.pk, "reaction")
     try:
         with transaction.atomic():

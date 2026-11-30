@@ -29,11 +29,11 @@ export function PostCard({ post, onReact, onMore, onOpenAuthor, priority, hideRe
   return (
     <article className={cx("flex flex-col gap-3", className)}>
       <header className="flex items-center gap-4 px-4 lg:px-0">
-        <button onClick={onOpenAuthor} disabled={!onOpenAuthor} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+        <button onClick={onOpenAuthor} disabled={!onOpenAuthor || a.bot} className="flex min-w-0 flex-1 items-center gap-3 text-left">
           <Avatar id={a.id} name={a.name} src={a.photo} size={40} />
           <span className="min-w-0">
-            <span className="t-body block font-semibold">{a.name} <VerifiedBadge level={a.level} /></span>
-            <span className="t-subhead block text-text-muted">{[a.headline || a.role, a.place].filter(Boolean).join(", ")} · {post.when}</span>
+            <span className="t-body block font-semibold">{a.name} {a.bot ? <span className="t-subhead font-normal text-text-muted">Bot</span> : <VerifiedBadge level={a.level} />}</span>
+            <span className="t-subhead block text-text-muted">{a.bot ? `News${post.source ? ` · ${post.source}` : ""}` : [a.headline || a.role, a.place].filter(Boolean).join(", ")} · {post.when}</span>
           </span>
         </button>
         <button onClick={onMore} aria-label="More options" className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-text-muted lg:mr-0">
@@ -54,7 +54,7 @@ export function PostCard({ post, onReact, onMore, onOpenAuthor, priority, hideRe
           </a>
         )}
       </div>
-      {!post.mine && <div className="order-4 px-4 lg:px-0"><ReactionBar active={post.reactions} onToggle={onReact} hide={hideReactions} /></div>}
+      {!post.mine && <div className="order-4 px-4 lg:px-0"><ReactionBar active={post.reactions} onToggle={onReact} hide={a.bot ? ["intro_me", "lets_talk"] : hideReactions} /></div>}
     </article>
   );
 }

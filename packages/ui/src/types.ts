@@ -9,6 +9,8 @@ export type Person = {
   level: number;
   /** Signed picture link, or null (no photo, or the member chose none). */
   photo: string | null;
+  /** A Circuit-run account (pip, the news bot): no profile, no intros, no messages. */
+  bot?: boolean;
 };
 
 export type MediaItem = { src: string; srcSmall: string; alt: string; width: number | null; height: number | null };
@@ -24,6 +26,8 @@ export type PostView = {
   when: string;
   mine: boolean;
   reactions: Array<"helpful" | "intro_me" | "lets_talk">;
+  /** The news feed a pip post came from, e.g. "The Wire". Null on a member's post. */
+  source?: string | null;
 };
 
 export type RoleView = {

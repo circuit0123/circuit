@@ -26,6 +26,7 @@
             "display_name": "Divya Menon",
             "headline": "",
             "id": 6,
+            "is_bot": false,
             "photo": null,
             "role": "founder",
             "verification_level": 2
@@ -62,6 +63,7 @@
           "display_name": "Divya Menon",
           "headline": "",
           "id": 6,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2

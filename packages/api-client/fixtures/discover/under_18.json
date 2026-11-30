@@ -1602,6 +1602,7 @@
             "display_name": "Arjun Khan",
             "headline": "",
             "id": 195,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -1611,6 +1612,7 @@
             "display_name": "Dinesh Balasubramanian",
             "headline": "",
             "id": 158,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1

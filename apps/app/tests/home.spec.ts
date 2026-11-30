@@ -162,6 +162,18 @@ test.describe("Update view", () => {
 });
 
 test.describe("Home: Pulse", () => {
+  test("a pip post (the news bot) says Bot and News, and can only be marked Helpful", async ({ page }) => {
+    await open(page);
+    const post = page.getByRole("region", { name: "Pulse" }).locator("article").filter({ hasText: "A headline from a source" });
+    await expect(post).toContainText("pip");
+    await expect(post).toContainText("Bot");
+    await expect(post).toContainText("News · The Wire");
+    await expect(post.getByRole("button", { name: "Helpful" })).toBeVisible();
+    await expect(post.getByRole("button", { name: "Intro me" })).toHaveCount(0);
+    await expect(post.getByRole("button", { name: "Let's talk" })).toHaveCount(0);
+    await expect(post.getByRole("button", { name: /pip/ })).toBeDisabled();
+  });
+
   test("has a visible header, text reactions, ends with \"You're caught up.\", and promoted slots are labelled and never first", async ({ page }) => {
     await open(page);
     const pulse = page.getByRole("region", { name: "Pulse" });

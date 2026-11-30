@@ -100,6 +100,7 @@ def build_first_drops(now: datetime | None = None) -> dict:
         m
         for m in Member.objects.filter(
             role__in=SOCIAL_ROLES, is_minor=False, suspended_at__isnull=True, deleted_at__isnull=True, is_simulated=False,
+            is_bot=False,
             updated_at__gte=since,
         ).order_by("pk")[:500]
         if first_drop_waiting(m, now)
@@ -133,7 +134,9 @@ def build_all(now: datetime | None = None) -> dict:
     now = now or timezone.now()
     day = drop_day(now)
     built = skipped = 0
-    for member in Member.objects.filter(role__in=SOCIAL_ROLES, is_minor=False, suspended_at__isnull=True).order_by("pk"):
+    for member in Member.objects.filter(role__in=SOCIAL_ROLES, is_minor=False, suspended_at__isnull=True, is_bot=False).order_by(
+        "pk"
+    ):
         with transaction.atomic():
             ok = build_for(member, day)
         built += ok

@@ -2425,6 +2425,11 @@ export interface components {
             headline: string;
             /** Id */
             id: number;
+            /**
+             * Is Bot
+             * @default false
+             */
+            is_bot: boolean;
             /** Photo */
             photo?: string | null;
             /** Role */
@@ -3808,6 +3813,8 @@ export interface components {
             /** My Reactions */
             my_reactions: ("helpful" | "intro_me" | "lets_talk")[];
             private_stats?: components["schemas"]["PrivateStatsOut"] | null;
+            /** Source */
+            source?: string | null;
             /** Status */
             status: string;
             /** Visibility */

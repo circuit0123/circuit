@@ -84,6 +84,7 @@ Defaults per environment and when to switch each on: PRODUCTION.md §2b.
 | `make jobs` | List every scheduled job, when it runs (India time) and the command it runs. Read from `deploy/gcp/app.toml`, the same file the deploy uses, so it is always what is deployed |
 | `make daily` | Run the 08:00 set: compute_matches, then the Daily Drop (investor picks join in Stage 4f) |
 | `make circuit-round` | Run an exchange circuit round now |
+| `make fetch-news` | pip, the news bot: read every active news feed (Django admin → News → News feeds) and post up to `NEWS_MAX_PER_DAY` new headlines to Pulse. Does nothing with the `pulse` flag off. Scheduled hourly in the cloud |
 | `make job NAME=send_emails` | Send queued emails that are due (invite emails retry here when the provider was down). Runs every 5 minutes in the cloud, inside the `every-5-min` job |
 | `make job NAME=build_exports` | Build the data exports members asked for and email their download links (24-hour link). Scheduled every 5 minutes in the cloud |
 | `make job NAME=delete_accounts` | Finish the account deletions members asked for (sign-in, files, profile and personal data removed; posts and messages show "Deleted member"). Scheduled every 5 minutes in the cloud |

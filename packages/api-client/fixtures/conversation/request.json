@@ -26,6 +26,7 @@
             "display_name": "Ravi Kumar",
             "headline": "",
             "id": 10,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -74,6 +75,7 @@
           "display_name": "Ravi Kumar",
           "headline": "",
           "id": 10,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -109,6 +111,7 @@
           "display_name": "Ravi Kumar",
           "headline": "",
           "id": 10,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1

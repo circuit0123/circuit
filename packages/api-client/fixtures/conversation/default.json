@@ -25,6 +25,7 @@
           "display_name": "Arjun Mehta",
           "headline": "",
           "id": 3,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2

@@ -137,6 +137,9 @@ daily: ## The 08:00 set: matches, then the Daily Drop (investor picks arrive wit
 	$(MANAGE) compute_matches
 	$(MANAGE) build_daily_drops
 
+fetch-news: ## pip, the news bot: read the news feeds and post new headlines to Pulse now (feeds are added in Django admin)
+	$(MANAGE) fetch_news
+
 circuit-round: ## Run an exchange circuit round now
 	$(MANAGE) run_circuit_round
 

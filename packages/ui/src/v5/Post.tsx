@@ -10,6 +10,8 @@ import { Tag } from "./Tag";
  */
 type Props = {
   author: { id: number | string; name: string; photo?: string | null };
+  /** Replaces the author's avatar, e.g. the Circuit tile for pip. */
+  avatar?: React.ReactNode;
   /** The author is verified. */
   vouched?: boolean;
   /** An account run by Circuit (pip): shows a Bot tag instead. */
@@ -27,10 +29,10 @@ type Props = {
   className?: string;
 };
 
-export function Post({ author, vouched, bot, meta, badgeLabel = "Vouched", onOpenAuthor, menu, children, attachment, actions, className }: Props) {
+export function Post({ author, avatar, vouched, bot, meta, badgeLabel = "Vouched", onOpenAuthor, menu, children, attachment, actions, className }: Props) {
   return (
     <article className={cx("flex gap-3 border-b border-border px-4 py-3", className)}>
-      <Avatar id={author.id} name={author.name} src={author.photo ?? null} size={36} />
+      {avatar ?? <Avatar id={author.id} name={author.name} src={author.photo ?? null} size={36} />}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1 text-body">
           {onOpenAuthor ? <button type="button" onClick={onOpenAuthor} className="hit-44 shrink-0 text-left font-semibold">{author.name}</button> : <span className="shrink-0 font-semibold">{author.name}</span>}

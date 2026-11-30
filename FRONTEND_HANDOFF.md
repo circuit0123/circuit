@@ -1,6 +1,6 @@
 # Circuit — Frontend handoff
 
-**API version:** 1.7.0 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
+**API version:** 1.8.0 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
 
 What the app's data layer (`apps/app/src/data`) can rely on from the backend. One section per screen: the hook that serves it, the
 endpoints it calls, what comes back, which errors to draw, the Realtime channels and the rate limits.
@@ -347,6 +347,8 @@ Fixtures `errors/{signed_out,default,rate_limited,beta_required}.json` show 401,
 | Profile highlights, GitHub summary | not scheduled | |
 
 ## 3. What changed in the API in B7 (for switching hooks from mocks)
+
+API 1.8.0 (pip, the news bot, v5 phase 13): `AuthorOut` gains `is_bot` (bool; true only for pip) and `PostOut` gains `source` (string, the news feed's name on a pip post, otherwise null). pip posts are ordinary posts in `GET /api/pulse` for every member, under-18s included. On a pip post the reactions call accepts only `helpful` (the other kinds return 422 `not_allowed`); replies and reports work as usual. pip's profile page is a 404, and pip cannot be sent an intro, connection request or message. Additive; nothing else changed.
 
 API 1.7.0 (startup logos, v5 phase 12): `PinOut` (nearby, map, search) gains `website_domain` (string, **listed startups only**, null once claimed), so the app can draw a listed startup's logo from Brandfetch. Additive; nothing else changed.
 

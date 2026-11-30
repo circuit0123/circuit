@@ -12,6 +12,7 @@
           "display_name": "Asha Raman",
           "headline": "",
           "id": 1,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2
@@ -43,6 +44,7 @@
           },
           "replies": 2
         },
+        "source": null,
         "status": "visible",
         "visibility": "everyone"
       },
@@ -61,6 +63,7 @@
             "display_name": "Uma Iyer",
             "headline": "",
             "id": 104,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -75,6 +78,7 @@
                 "display_name": "Asha Raman",
                 "headline": "",
                 "id": 1,
+                "is_bot": false,
                 "photo": null,
                 "role": "founder",
                 "verification_level": 2
@@ -104,6 +108,7 @@
           "display_name": "Asha Raman",
           "headline": "",
           "id": 1,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2
@@ -129,6 +134,7 @@
               "display_name": "Asha Raman",
               "headline": "",
               "id": 1,
+              "is_bot": false,
               "photo": null,
               "role": "founder",
               "verification_level": 2
@@ -160,6 +166,7 @@
               },
               "replies": 3
             },
+            "source": null,
             "status": "visible",
             "visibility": "everyone"
           }
@@ -186,6 +193,7 @@
           "display_name": "Asha Raman",
           "headline": "",
           "id": 1,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2
@@ -201,6 +209,7 @@
           "reactions": {},
           "replies": 0
         },
+        "source": null,
         "status": "visible",
         "visibility": "everyone"
       },
