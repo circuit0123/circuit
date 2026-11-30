@@ -351,7 +351,7 @@ def test_every_scheduled_or_bundled_job_gets_an_interval_for_job_health(prod):
         prod.jobs["every-5-min"].args
     )
     assert set(intervals) == watched
-    assert set(job_commands()) - {"reset_demo"} <= set(intervals), "a JobCommand that nothing watches"
+    assert set(job_commands()) - {"reset_demo", "assign_neighbourhoods"} <= set(intervals), "a JobCommand that nothing watches"
     assert intervals["expire_items"] == 5 and intervals["check_jobs"] == 5
     assert intervals["compute_matches"] == 1440 and intervals["run_circuit_round"] == 10080
 

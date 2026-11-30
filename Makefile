@@ -92,8 +92,12 @@ else
 	@echo "reset-demo refuses to run on ENV=$(ENV)."; exit 1
 endif
 
-assign-neighbourhoods: ## Load neighbourhood centres and give every startup its area and public map pin (safe to run again)
+assign-neighbourhoods: ## Load neighbourhood centres and give every startup its area and public map pin (safe to run again); ENV=production runs it in the cloud
+ifeq ($(ENV),local)
 	$(MANAGE) assign_neighbourhoods
+else
+	$(GCP) jobs-run --env $(ENV) --job assign_neighbourhoods
+endif
 
 load-startups: ## Load startups from a CSV as unclaimed profiles: make load-startups FILE=backend/data/startups_2026-10.csv [ENV=local|staging|production] [DRY=1]
 	@test -f "$(FILE)" || { echo "usage: make load-startups FILE=backend/data/startups_2026-10.csv [ENV=local|staging|production] [DRY=1]"; exit 1; }

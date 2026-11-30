@@ -65,6 +65,10 @@ manual = true                 # `make deploy` runs it and waits for it BEFORE th
 timeout_seconds = 900
 max_retries = 0               # a half-failed migration is read by a human, not retried
 
+[jobs.assign-neighbourhoods]
+command = "assign_neighbourhoods"
+manual = true                 # once after the Phase 5 migration (`make assign-neighbourhoods ENV=production`); safe to run again
+
 [jobs.compute-matches]
 command = "compute_matches"
 schedule = "30 7 * * *"       # before the Daily Drop

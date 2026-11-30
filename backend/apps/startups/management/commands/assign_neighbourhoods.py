@@ -4,16 +4,17 @@ from pathlib import Path
 
 from django.conf import settings
 from django.contrib.gis.geos import Point
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import CommandError
 from django.utils.text import slugify
 
 from apps.startups import areas
 from apps.startups.models import Neighbourhood, Startup
+from core.jobs import JobCommand
 
 DEFAULT_FILE = Path(settings.BASE_DIR) / "data" / "neighbourhoods.csv"
 
 
-class Command(BaseCommand):
+class Command(JobCommand):
     help = (
         "Load neighbourhood centres (city,name,lat,lng; OpenStreetMap, ODbL) and give every startup its area and public pin. "
         "Safe to run again."
@@ -22,7 +23,12 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--file", type=Path, default=DEFAULT_FILE)
 
-    def handle(self, *args, file, **opts):
+    def handle(self, *args, **options):
+        self.file = options["file"]
+        super().handle(*args, **options)
+
+    def run(self) -> dict:
+        file = self.file
         if file.exists():
             with open(file, encoding="utf-8-sig", newline="") as f:
                 for r in csv.DictReader(f):
@@ -43,9 +49,12 @@ class Command(BaseCommand):
             hint, city = d.get("neighbourhood", ""), str(d.get("city", "")).lower()
             ok = areas.place(s, hint, rows=by_city.get(city, everything))
             (pinned if ok else unpinned)[city or "unknown city"] += 1
-        w = self.stdout.write
-        w(
-            f"{Neighbourhood.objects.count()} neighbourhoods. Startups with a public pin: {sum(pinned.values())}, without: {sum(unpinned.values())}"
-        )
-        for c in sorted(set(pinned) | set(unpinned)):
-            w(f"  {c}: pinned {pinned[c]}, no pin {unpinned[c]}")
+        self.by_city = {c: (pinned[c], unpinned[c]) for c in sorted(set(pinned) | set(unpinned))}
+        return {"neighbourhoods": Neighbourhood.objects.count(), "pinned": sum(pinned.values()), "no_pin": sum(unpinned.values())}
+
+    def summary(self, result: dict) -> str:
+        lines = [
+            f"{result['neighbourhoods']} neighbourhoods. Startups with a public pin: {result['pinned']}, without: {result['no_pin']}"
+        ]
+        lines += [f"  {c}: pinned {p}, no pin {n}" for c, (p, n) in self.by_city.items()]
+        return "\n".join(lines)
