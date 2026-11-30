@@ -46,7 +46,7 @@ export function Home() {
   const body = (
     <>
       {!home.ready && <Section><Skeleton className="h-40" /></Section>}
-      {home.ready && home.pulse && <Section className="pt-2"><LiveWireSection pill={v2} /></Section>}
+      {home.ready && home.pulse && <Section className="pt-2"><LiveWireSection /></Section>}
       {home.ready && dropHere && <Section><DropSection /></Section>}
       {home.ready && home.pulse && <Pulse />}
       {home.ready && home.empty && (

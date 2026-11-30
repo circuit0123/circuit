@@ -11,7 +11,6 @@
     "./Button": "./src/Button.tsx",
     "./Logo": "./src/Logo.tsx",
     "./cx": "./src/cx.ts",
-    "./v2": "./src/v2/index.tsx",
     "./v5": "./src/v5/index.ts",
     "./v5/tokens.css": "./src/v5/tokens.css"
   },

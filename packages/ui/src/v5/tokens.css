@@ -79,19 +79,6 @@
   --warning: #ffb340;
   --danger: #ff453a;
   --shadow-lift: 0 12px 40px rgba(0, 0, 0, 0.6);
-
-  /* Temporary: the PM tokens, aliased so the PM screens keep working until Phases 2-9 replace them (removed in Phase 14). */
-  --c-bg: var(--bg);
-  --c-card: var(--surface);
-  --c-border: var(--border);
-  --c-hero: var(--surface-raised);
-  --c-hero-text: var(--text);
-  --c-hero-muted: var(--text-secondary);
-  --c-text: var(--text);
-  --c-muted: var(--text-secondary);
-  --c-brand: var(--brand);
-  --c-bright: var(--accent);
-  --c-bright-bg: var(--accent-soft);
 }
 
 /* The old Logo ships an on-dark and an on-light file; v5 is always dark. */

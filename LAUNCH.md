@@ -296,7 +296,7 @@ Design kit: `design-kit/` (README.md, COMPONENTS.md). Everything stays behind `N
 - [x] 11 Public city map at `/<city>/` on the landing site (city from `NEXT_PUBLIC_PILOT_CITY`) + public startups endpoint (API 1.6.0: `GET /api/public/startups`)
 - [x] 12 Startup logos (Brandfetch for listed startups, lettermark fallback; API 1.7.0: `PinOut.website_domain`)
 - [x] 13 pip, the news bot (RSS headlines, admin-managed feeds; API 1.8.0: `AuthorOut.is_bot`, `PostOut.source`)
-- [ ] 14 Cleanup: delete the PM code and its aliases
+- [x] 14 Cleanup: delete the PM code and its aliases (the flag and the classic UI stay as the rollback; removing them is a later stage)
 
 ## Stage 12 — Go live
 - [ ] [YOU] Buy domain; follow PRODUCTION.md §2a switch checklist
