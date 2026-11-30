@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Step, TextArea } from "@circuit/ui";
+import { Button, TextArea } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import { useState } from "react";
 import { type Flow, useMe } from "@/data";
 

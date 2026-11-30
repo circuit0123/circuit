@@ -30,7 +30,7 @@ EVENT_TYPES = frozenset(
         # notifications
         "notification.read", "notification.read_all",
         # social: build logs, Pulse, Today, Daily Drop, follows, connections (F15-F17)
-        "media.uploaded", "post.created", "post.deleted", "reaction.added", "reaction.removed", "reply.created", "reply.deleted",
+        "media.uploaded", "news.posted", "post.created", "post.deleted", "reaction.added", "reaction.removed", "reply.created", "reply.deleted",
         "follow.added", "follow.removed", "pulse.seen", "livewire.viewed", "drop.built", "drop.first_attempted", "drop.swiped",
         "connection.requested", "connection.responded", "connection.removed",
         # messaging and reports

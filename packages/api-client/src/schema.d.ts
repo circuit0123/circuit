@@ -1896,6 +1896,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/startups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A city's startups, for the public map
+         * @description Public, for the landing site's city map. No account needed. Company facts only at the coarse public pin: no member data, founders, view counts or exact addresses. Hidden startups and startups with no area are left out; an unknown city gives an empty list. Hiring first, then by name, at most 500. Cached for 5 minutes. Rate limited per address.
+         */
+        get: operations["apps_startups_public_api_public_startups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/pulse": {
         parameters: {
             query?: never;
@@ -2405,6 +2425,11 @@ export interface components {
             headline: string;
             /** Id */
             id: number;
+            /**
+             * Is Bot
+             * @default false
+             */
+            is_bot: boolean;
             /** Photo */
             photo?: string | null;
             /** Role */
@@ -2636,6 +2661,7 @@ export interface components {
         ConversationOut: {
             /** Id */
             id: number;
+            intro: components["schemas"]["IntroOriginOut"] | null;
             last_message: components["schemas"]["MessageOut"] | null;
             /** Last Message At */
             last_message_at: string | null;
@@ -2885,6 +2911,15 @@ export interface components {
             message: string;
             /** Target Id */
             target_id: number;
+        };
+        /** IntroOriginOut */
+        IntroOriginOut: {
+            /**
+             * Accepted At
+             * Format: date-time
+             */
+            accepted_at: string;
+            via: components["schemas"]["AuthorOut"] | null;
         };
         /** IntroOut */
         IntroOut: {
@@ -3690,6 +3725,8 @@ export interface components {
         };
         /** PinOut */
         PinOut: {
+            /** Area */
+            area: string | null;
             /** Careers Url */
             careers_url?: string | null;
             /** Claimed */
@@ -3701,9 +3738,9 @@ export interface components {
             /** Id */
             id: number;
             /** Lat */
-            lat: number;
+            lat: number | null;
             /** Lng */
-            lng: number;
+            lng: number | null;
             /** Logo */
             logo?: string | null;
             /** Match Pct */
@@ -3714,6 +3751,8 @@ export interface components {
             open_roles: number;
             /** Sector */
             sector: string;
+            /** Website Domain */
+            website_domain?: string | null;
         };
         /** PostIn */
         PostIn: {
@@ -3774,6 +3813,8 @@ export interface components {
             /** My Reactions */
             my_reactions: ("helpful" | "intro_me" | "lets_talk")[];
             private_stats?: components["schemas"]["PrivateStatsOut"] | null;
+            /** Source */
+            source?: string | null;
             /** Status */
             status: string;
             /** Visibility */
@@ -3893,6 +3934,36 @@ export interface components {
             role: string;
             /** Verification Level */
             verification_level: number;
+        };
+        /** PublicStartupOut */
+        PublicStartupOut: {
+            /** Area */
+            area: string | null;
+            /** Claimed */
+            claimed: boolean;
+            /** Hiring */
+            hiring: boolean;
+            /** Id */
+            id: number;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** Logo */
+            logo: string | null;
+            /** Name */
+            name: string;
+            /** Open Roles */
+            open_roles: number;
+            /** Sector */
+            sector: string;
+            /** Website Domain */
+            website_domain: string | null;
+        };
+        /** PublicStartupsParams */
+        PublicStartupsParams: {
+            /** City */
+            city: string;
         };
         /** PulseItemOut */
         PulseItemOut: {
@@ -4135,7 +4206,9 @@ export interface components {
         /** StartupOut */
         StartupOut: {
             /** Address */
-            address: string;
+            address: string | null;
+            /** Area */
+            area: string | null;
             /** Build Logs */
             build_logs: components["schemas"]["BuildLogTileOut"][];
             /** Careers Url */
@@ -6928,6 +7001,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReplyOut"];
+                };
+            };
+        };
+    };
+    apps_startups_public_api_public_startups: {
+        parameters: {
+            query: {
+                city: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicStartupOut"][];
                 };
             };
         };

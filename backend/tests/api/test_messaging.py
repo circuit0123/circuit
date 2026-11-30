@@ -241,3 +241,78 @@ def test_the_channel_membership_function_lets_in_exactly_the_two_people(make_mem
     assert allowed(a) and allowed(b) and not allowed(outsider)
     client_for(b).post(f"/api/conversations/{cid}/block")
     assert not allowed(a) and not allowed(b)  # a blocked conversation closes its channel
+
+
+# --- where a conversation came from (API 1.5.0) ---
+
+
+def _intro(requester, target, via=None, status="accepted"):
+    from django.utils import timezone
+
+    from apps.intros.models import IntroRequest
+
+    return IntroRequest.objects.create(
+        requester=requester,
+        target=target,
+        via=via,
+        status=status,
+        stage="done",
+        expires_at=timezone.now() + timezone.timedelta(days=7),
+        responded_at=timezone.now(),
+    )
+
+
+def test_a_plain_chat_has_no_intro_origin(make_member, connect, client_for):
+    a, b = make_member("student"), make_member("founder")
+    connect(a, b)
+    start(client_for(a), b)
+    assert client_for(b).get("/api/conversations").json()[0]["intro"] is None
+
+
+def test_a_chat_after_an_accepted_intro_says_who_passed_it_on(make_member, connect, client_for):
+    a, b, m = make_member("student"), make_member("founder"), make_member("mentor", display_name="Meera")
+    connect(a, b)
+    start(client_for(a), b)
+    _intro(a, b, via=m)
+    for who in (a, b):  # either side sees it
+        intro = client_for(who).get("/api/conversations").json()[0]["intro"]
+        assert intro["via"]["display_name"] == "Meera" and intro["accepted_at"]
+
+
+def test_a_direct_intro_has_no_via(make_member, connect, client_for):
+    a, b = make_member("student"), make_member("founder")
+    connect(a, b)
+    start(client_for(a), b)
+    _intro(a, b)
+    intro = client_for(b).get("/api/conversations").json()[0]["intro"]
+    assert intro is not None and intro["via"] is None
+
+
+@pytest.mark.parametrize("status", ["declined", "expired", "pending"])
+def test_an_intro_that_did_not_happen_is_not_an_origin(make_member, connect, client_for, status):
+    a, b = make_member("student"), make_member("founder")
+    connect(a, b)
+    start(client_for(a), b)
+    _intro(a, b, status=status)
+    assert client_for(b).get("/api/conversations").json()[0]["intro"] is None
+
+
+def test_a_blocked_broker_is_not_named(make_member, connect, client_for, block):
+    a, b, m = make_member("student"), make_member("founder"), make_member("mentor")
+    connect(a, b)
+    start(client_for(a), b)
+    _intro(a, b, via=m)
+    block(b, m)  # the other person blocked the broker, not the viewer
+    intro = client_for(a).get("/api/conversations").json()[0]["intro"]
+    assert intro is not None and intro["via"] is None
+
+
+def test_intro_origins_cost_the_same_for_many_conversations(make_member, connect, client_for, django_assert_max_num_queries):
+    me = make_member("student")
+    for _ in range(20):
+        o, m = make_member("founder"), make_member("mentor")
+        connect(me, o)
+        start(client_for(o), me)
+        _intro(me, o, via=m)
+    with django_assert_max_num_queries(25):
+        assert len(client_for(me).get("/api/conversations").json()) == 20

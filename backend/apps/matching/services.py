@@ -82,7 +82,7 @@ def load_world(now, simulated: bool = False) -> World:
     """Everyone who can be matched. Simulated members (Stage 4c) live in a world of their own: never mixed with real ones."""
     members = {
         m.pk: m
-        for m in Member.objects.filter(suspended_at__isnull=True, is_simulated=simulated)
+        for m in Member.objects.filter(suspended_at__isnull=True, is_simulated=simulated, is_bot=False)
         .exclude(role__in=NOT_MATCHED_ROLES)
         .select_related(None)
     }
@@ -147,7 +147,7 @@ def candidate_ids(mid: int, side: Side, offered_by: dict, needed_by: dict, simul
         for vec in mine.values():
             if vec:
                 near_rows = (
-                    model.objects.filter(is_active=True, member__is_simulated=simulated)
+                    model.objects.filter(is_active=True, member__is_simulated=simulated, member__is_bot=False)
                     .alias(dist=CosineDistance("embedding", vec))
                     .filter(dist__lte=limit)
                     .order_by("dist")

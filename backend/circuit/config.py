@@ -94,6 +94,7 @@ class Config(BaseSettings):
     # Resend free plan: 100 a day, 3,000 a month. The BUDGETS stop optional notification emails a little before the LIMITS, which are the
     # provider's own ceilings (core/email.py). 0 = no limit: set all four to 0 on a paid plan.
     email_daily_budget: int = Field(90, ge=0)
+    news_max_per_day: int = Field(5, ge=0)  # pip, the news bot: most headlines it posts in one day
     email_monthly_budget: int = Field(2800, ge=0)
     email_daily_limit: int = Field(100, ge=0)
     email_monthly_limit: int = Field(3000, ge=0)

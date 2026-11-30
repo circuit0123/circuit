@@ -11,6 +11,7 @@ import { useMe } from "./me";
 import { STARTUP_EXTRAS, type StartupFounder, type StartupLog } from "./missing";
 
 export type { StartupFounder, StartupLog };
+import { logoFor } from "@/lib/brandfetch";
 import { MOCK } from "./mocks/config";
 
 function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
@@ -27,6 +28,8 @@ export type StartupPage = {
   sector: string;
   stage: string;
   place: string;
+  /** The neighbourhood, or null when the startup has none yet. */
+  area: string | null;
   km: number | null;
   website: string;
   about: string;
@@ -70,10 +73,11 @@ export function useStartup(id: number) {
   const data: StartupPage | undefined = s && {
     id: s.id,
     name: s.name,
-    logo: s.logo ?? null,
+    logo: logoFor({ logo: s.logo, domain: s.website_domain, claimed: s.claimed }),
     sector: sectorLabel(s.sector),
     stage: stageLabel(s.stage),
-    place: s.address,
+    place: s.area ?? s.address ?? "",
+    area: s.area ?? null,
     km: s.lat != null && s.lng != null ? km(here, { lat: s.lat, lng: s.lng }) : null,
     website: s.website_domain,
     about: s.description,
@@ -89,9 +93,14 @@ export function useStartup(id: number) {
     canClaim: !s.claimed && me?.role === "founder",
     canShowInterest: me?.role === "student",
     interested: s.interested,
-    teamSize: extras?.teamSize ?? null,
-    founders: extras?.founders ?? [],
-    logs: features.on("pulse") ? extras?.logs ?? [] : [],
+    teamSize: s.team_size ?? extras?.teamSize ?? null,
+    founders: s.founders.length > 0
+      ? s.founders.map((f) => ({
+          id: f.person.id, name: f.person.display_name, photo: f.person.photo ?? null, role: f.role, level: f.person.verification_level,
+          via: f.via ? { id: f.via.id, name: f.via.display_name, role: f.via.role } : null, connected: f.connected, isMe: f.is_me,
+        }))
+      : extras?.founders ?? [],
+    logs: !features.on("pulse") ? [] : s.build_logs.length > 0 ? s.build_logs.map((b) => ({ id: b.post_id, src: b.image.w480, alt: b.image.alt_text })) : extras?.logs ?? [],
   };
   return { ...q, data, notFound: q.error instanceof ApiError && q.error.status === 404 };
 }
@@ -192,7 +201,7 @@ export function useMapPins(bounds: Bounds | null, filters: DiscoverFilters) {
     } } })),
   });
   const pins: Array<StartupTile & { lat: number; lng: number }> = (q.data ?? [])
-    .map((p) => ({ ...toStartupTile(p), lat: p.lat, lng: p.lng }))
+    .flatMap((p) => (p.lat != null && p.lng != null ? [{ ...toStartupTile(p), lat: p.lat, lng: p.lng }] : [])) // no area, no pin
     .filter((p) => filters.distanceKm === null || (p.km !== null && p.km <= filters.distanceKm));
   const tooWide = q.error instanceof ApiError && q.error.code === "bbox_too_large"; // the server only serves a city-sized area
   return { pins, isPending: q.isPending && !!b, isError: q.isError && !tooWide, tooWide, refetch: q.refetch };

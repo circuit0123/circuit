@@ -49,7 +49,10 @@ F12 Account basics: sign-up/onboarding, settings, export, delete, notifications
 F13 Admin: Django admin for super admins (verify members, moderate reports, review
     crawled startups, takedowns, run circuit round, metrics), every action audit-logged.
 F14 Landing site: separate public marketing site (own domain), never calls private
-    APIs except the public waitlist endpoint. One home page plus five audience pages:
+    APIs. The only API calls are the public waitlist endpoint and the public startups
+    endpoint (`GET /api/public/startups?city=`: company facts at the coarse pin, never
+    member data), which feeds the pilot city's public map at `/<city>/` (city from
+    `NEXT_PUBLIC_PILOT_CITY`; call to action `APP_URL/join?src=landing-<city>`). One home page plus five audience pages:
     /students, /founders, /mentors, /investors, /partners — each with its own one-line
     pitch, proof and call to action. Every call to action links into the app with the
     role pre-set (`APP_URL/join?role=student&src=landing-students`); partner and member
@@ -61,7 +64,10 @@ F15 Build logs + Pulse: members post up to 4 images + 500 chars + up to 3 capabi
     feed (chronological, last 7 days, ends with "You're caught up") mixes build logs,
     nearby matching roles and system activity. Reactions Helpful / Intro me / Let's
     talk (no public counts); one-level replies. Every post reportable; moderated in
-    Django admin.
+    Django admin. pip, a Circuit-run bot account, posts RSS headlines (title + link +
+    source name, never article text) from feeds super admins add in Django admin, at most
+    NEWS_MAX_PER_DAY a day; members can only mark them Helpful, reply or report; pip is
+    never matched, introduced, messaged, searched or counted.
 F16 Daily Drop + Live wire: 3 matches per day at 08:00 local time as a swipeable
     stack (reason-first cards, match strength in words); Live wire of the most relevant
     updates (shipped, hiring, needs, joined, closed a circuit) from the last 24h.
@@ -252,7 +258,8 @@ Code for every feature can be merged and deployed; flags decide what members see
   replies and messages point at),
   onboarding (json: current_step, completed_at, saved answers), signup_source (src; first
   touch wins), is_simulated (synthetic members from `simulate_network`, never matched with
-  real ones), created_at, updated_at
+  real ones), is_bot (pip, the news bot: posts to Pulse, never matched or contacted),
+  created_at, updated_at
 - organisations: id, name, kind (college | incubator | accelerator | coworking |
   government_program | corporate_program), city, website, logo, about, email_domains,
   join_code, verified_at, created_by. A member belongs to at most one organisation. Super admins
@@ -293,6 +300,8 @@ Code for every feature can be merged and deployed; flags decide what members see
   removed), post_media (storage path, width, height, alt_text, order),
   reactions (post, member, kind; unique per member+post+kind), replies (post, author,
   body, parent nullable one level)
+- news_feeds (url https only, name, active, added_by, last_fetched_at, last_error),
+  news_items (feed, link unique, title, published_at, post: one per pip post)
 - follows (member → startup); connections (above) for people; daily_drops (member,
   date, candidate list); update_views (viewer, update, date)
 - conversations (two members, status: request | active | blocked), messages

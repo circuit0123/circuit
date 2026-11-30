@@ -20,6 +20,8 @@ export type Me = {
   policyVersion: string;
   appearance: Appearance;
   allowRequests: boolean;
+  /** How many intro requests people can send you in a week (0 = none). */
+  introSlots: number;
   location: { lat: number; lng: number } | null;
   /** The profile photo's address, or null for the circuit-pattern avatar. */
   photo: string | null;
@@ -48,6 +50,7 @@ export function useMe() {
         policyVersion: m.policy_version,
         appearance: { theme: m.appearance.theme, accent: m.appearance.accent, swipeTabs: m.appearance.swipe_tabs },
         allowRequests: m.allow_requests,
+        introSlots: m.open_intro_slots,
         photo: m.photo ?? null,
         location: m.lat != null && m.lng != null ? { lat: m.lat, lng: m.lng } : null,
       };

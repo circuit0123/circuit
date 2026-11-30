@@ -1,6 +1,6 @@
 "use client";
 
-import { Step } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import type { Flow } from "@/data";
 import { ChoiceRow } from "./ChoiceRow";
 

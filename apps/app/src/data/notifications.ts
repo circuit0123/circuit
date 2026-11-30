@@ -19,6 +19,8 @@ export type NotificationRow = {
   actor: { id: number; name: string; photo: string | null } | null;
   /** "9:41 am", IST. */
   time: string;
+  /** When it happened, in ms (the v5 list says "8 min ago" from it). */
+  at: number;
   unread: boolean;
   /** Where a tap goes (data/links.ts). */
   href: string;
@@ -28,6 +30,16 @@ export type NotificationGroup = { day: string; items: NotificationRow[] };
 const IST = "Asia/Kolkata";
 const dayKey = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: IST }).format(d); // YYYY-MM-DD
 const timeOf = (d: Date) => new Intl.DateTimeFormat("en-IN", { timeZone: IST, hour: "numeric", minute: "2-digit", hour12: true }).format(d).replace(/\s?([ap])m/i, (_, x: string) => ` ${x.toLowerCase()}m`);
+
+/** "Just now", "8 min ago", "3 h ago" for today; "Yesterday", "Mon" or "12 Oct" after that (Notifications.dc.html). */
+export function agoLabel(at: number, now = new Date()): string {
+  const d = new Date(at);
+  const mins = Math.floor((now.getTime() - at) / 60_000);
+  if (dayKey(d) === dayKey(now)) return mins < 1 ? "Just now" : mins < 60 ? `${mins} min ago` : `${Math.floor(mins / 60)} h ago`;
+  if (dayKey(d) === dayKey(new Date(now.getTime() - 86_400_000))) return "Yesterday";
+  if (now.getTime() - at < 7 * 86_400_000) return new Intl.DateTimeFormat("en-IN", { timeZone: IST, weekday: "short" }).format(d);
+  return new Intl.DateTimeFormat("en-IN", { timeZone: IST, day: "numeric", month: "short" }).format(d);
+}
 
 /** "Today", "Yesterday", the weekday for the rest of the week, then "12 October". Days are IST days. */
 export function dayLabel(d: Date, now = new Date()): string {
@@ -51,6 +63,7 @@ export function groupByDay(items: Schemas["NotificationOut"][], now = new Date()
       text: n.text,
       actor: n.actor ? { id: n.actor.id, name: n.actor.display_name, photo: n.actor.photo ?? null } : null,
       time: timeOf(at),
+      at: at.getTime(),
       unread: !n.read,
       href: notificationHref(n.target),
     };

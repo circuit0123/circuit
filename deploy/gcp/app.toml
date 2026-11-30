@@ -113,6 +113,10 @@ command = "reset_demo"
 schedule = "30 3 * * *"       # nightly demo reset
 envs = ["demo"]
 
+[jobs.fetch-news]
+command = "fetch_news"
+schedule = "15 * * * *"       # hourly: pip posts new headlines from the news feeds (flag: pulse)
+
 [jobs.reconcile-payments]
 command = "reconcile_payments"
 schedule = "*/10 * * * *"

@@ -1,6 +1,7 @@
 "use client";
 
-import { Avatar, Button, Step } from "@circuit/ui";
+import { Avatar, Button } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import { Camera } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { type Flow, photoProblem, useMe } from "@/data";

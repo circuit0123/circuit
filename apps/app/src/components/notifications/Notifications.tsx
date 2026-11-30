@@ -3,10 +3,16 @@
 import { Avatar, Button, EmptyState, PushScreen, Skeleton } from "@circuit/ui";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useUiV2 } from "@/lib/uiV2";
+import { NotificationsV5 } from "../v5/NotificationsV5";
 import { loadFailed, useMarkAllRead, useMarkRead, useNotifications, type NotificationRow } from "@/data";
 
 /** Notifications (Notifications.dc.html, DESIGN.md §4): grouped by day, an unread dot, a tap opens what it is about. */
 export function Notifications() {
+  return useUiV2() ? <NotificationsV5 /> : <NotificationsClassic />;
+}
+
+function NotificationsClassic() {
   const router = useRouter();
   const list = useNotifications();
   const read = useMarkRead();

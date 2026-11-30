@@ -31,6 +31,11 @@ class MessageOut(Schema):
     read_at: datetime | None  # my own messages only, and only when both of us switched read receipts on (else null)
 
 
+class IntroOriginOut(Schema):
+    via: AuthorOut | None  # the mutual connection who passed the intro on; null for a direct intro
+    accepted_at: datetime
+
+
 class ConversationOut(Schema):
     id: int
     status: Literal["request", "active"]
@@ -39,6 +44,7 @@ class ConversationOut(Schema):
     last_message_at: datetime | None
     unread: int  # only I see this
     last_message: MessageOut | None
+    intro: IntroOriginOut | None  # set when the two of us met through an accepted intro
 
 
 class FolderParams(Schema):

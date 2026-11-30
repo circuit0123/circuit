@@ -10,6 +10,8 @@ import {
 import { useMotionValue } from "motion/react";
 import Link from "next/link";
 import { createContext, useContext, useState } from "react";
+import { V5Atoms } from "../v5/Atoms";
+import { V5Foundations } from "../v5/Foundations";
 
 const PHOTO = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#6b8f7f"/><circle cx="64" cy="50" r="22" fill="#d9c7b0"/><path d="M20 128c4-30 24-44 44-44s40 14 44 44z" fill="#2c4a3d"/></svg>')}`;
 
@@ -267,6 +269,8 @@ export function Gallery() {
         </div>
         <Link href="/" className="t-body underline">Back to the app</Link>
       </header>
+      <V5Foundations />
+      <V5Atoms />
       <div className="grid lg:grid-cols-2">
         <Panel theme="dark" accent={accent} />
         <Panel theme="light" accent={accent} />

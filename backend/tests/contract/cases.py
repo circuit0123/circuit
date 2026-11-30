@@ -220,6 +220,7 @@ def url(fmt: str, *getters):
 
 CASES: list[Case] = [
     # -- bootstrap: who am I, what is switched on (useFeatures, useMe, useAppearance, useGate) ---------------------------
+    Case("public", "city_map", None, [Call("useCityStartups", G, "/api/public/startups?city=Chennai")]),
     Case("bootstrap", "signed_out", None, [Call("useFeatures", G, "/api/config")]),
     Case(
         "bootstrap",

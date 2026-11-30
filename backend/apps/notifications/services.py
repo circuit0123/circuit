@@ -53,7 +53,12 @@ def visible(member: Member):
 
 # -- sending ---------------------------------------------------------------------------------------
 def _reachable(recipient: Member) -> bool:
-    return recipient.suspended_at is None and recipient.deletion_requested_at is None and recipient.deleted_at is None
+    return (
+        recipient.suspended_at is None
+        and recipient.deletion_requested_at is None
+        and recipient.deleted_at is None
+        and not recipient.is_bot
+    )
 
 
 def _flag_on(kind: str, recipient: Member) -> bool:

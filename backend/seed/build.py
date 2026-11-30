@@ -7,6 +7,7 @@ from django.conf import settings
 from django.contrib.gis.geos import Point
 from django.db import connection, transaction
 from django.utils import timezone
+from django.utils.text import slugify
 
 from apps.accounts.models import Connection, ConnectionRequest, Consent, Member
 from apps.beta.models import BetaAccess
@@ -17,7 +18,8 @@ from apps.matching.models import Capability, MemberSkill, MemberTrait, Need, Off
 from apps.messaging.models import Conversation, Message
 from apps.organisations.models import Organisation
 from apps.social.models import Follow, MediaUpload, Post, PostMedia, Reaction, Reply
-from apps.startups.models import Startup, StartupMember, StartupTrait
+from apps.startups import areas
+from apps.startups.models import Neighbourhood, Startup, StartupMember, StartupTrait
 from core.embeddings import get_embedder
 from core.storage import get_storage
 from seed import data, mockups
@@ -40,7 +42,11 @@ APP_LABELS = [
     "messaging",
     "beta",
 ]
-KEEP_TABLES = {"matching_capability", "matching_trait"}  # fixed lists survive a reset
+KEEP_TABLES = {
+    "matching_capability",
+    "matching_trait",
+    "startups_neighbourhood",
+}  # fixed lists and OSM neighbourhoods survive a reset
 
 
 def reset_tables() -> None:
@@ -228,6 +234,7 @@ class Seeder:
             self.startups[key].claimed_at = timezone.now() - timedelta(days=30)
         # Pixelwave must be near the partner college (story 3): put it in Guindy.
         self.startups["pixelwave"].location = self.point(0)
+        self.startups["pixelwave"].address = f"{data.AREAS[0][0]}, {self.city['name']}"  # the area follows the pin
         extra = {}
         claim_pool = list(self.bulk_founders)
         for i in range(N_STARTUPS - len(story)):
@@ -241,6 +248,7 @@ class Seeder:
         self.startups.update(extra)
         created = Startup.objects.bulk_create(list(self.startups.values()))
         self.startups = dict(zip(self.startups, created))
+        self.place_startups(created)
         st_members, st_traits, jobs = [], [], []
         for key, s in self.startups.items():
             traits, job_caps, _ = data.SECTORS[s.sector]
@@ -267,6 +275,19 @@ class Seeder:
         StartupMember.objects.bulk_create(st_members)
         StartupTrait.objects.bulk_create(st_traits)
         self._save_jobs(jobs)
+
+    def place_startups(self, startups: list[Startup]) -> None:
+        """Public pins for the demo: each seed area becomes a neighbourhood if the city doesn't have one by that name already."""
+        city = self.city["name"]
+        for name, dlat, dlng in data.AREAS:
+            Neighbourhood.objects.get_or_create(
+                city=city, slug=slugify(name),
+                defaults={"name": name, "centre": Point(self.city["lng"] + dlng, self.city["lat"] + dlat, srid=4326)},
+            )  # fmt: skip
+        rows = list(Neighbourhood.objects.filter(city__iexact=city))
+        for s in startups:
+            hint = next((n for n, _, _ in data.AREAS if s.address.startswith(n)), "")
+            areas.place(s, hint, rows=rows)
 
     def _save_jobs(self, jobs: list[tuple[Job, list[str]]]) -> None:
         saved = Job.objects.bulk_create([j for j, _ in jobs])

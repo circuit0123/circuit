@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, DropCardFace, Logo, Skeleton, Step } from "@circuit/ui";
+import { Button, DropCardFace, Logo, Skeleton } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import { motion, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { type Flow, useDailyDrop } from "@/data";

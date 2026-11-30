@@ -148,6 +148,7 @@
               "display_name": "Asha Raman",
               "headline": "",
               "id": 1,
+              "is_bot": false,
               "photo": null,
               "role": "founder",
               "verification_level": 2
@@ -173,6 +174,7 @@
             ],
             "my_reactions": [],
             "private_stats": null,
+            "source": null,
             "status": "visible",
             "visibility": "everyone"
           }

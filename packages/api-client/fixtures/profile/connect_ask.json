@@ -19,6 +19,7 @@
           "display_name": "Arjun Mehta",
           "headline": "",
           "id": 3,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2
@@ -28,6 +29,7 @@
           "display_name": "Ravi Kumar",
           "headline": "",
           "id": 10,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -52,6 +54,7 @@
             "display_name": "Arjun Mehta",
             "headline": "",
             "id": 3,
+            "is_bot": false,
             "photo": null,
             "role": "founder",
             "verification_level": 2
@@ -61,6 +64,7 @@
             "display_name": "Ravi Kumar",
             "headline": "",
             "id": 10,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -76,6 +80,7 @@
             "display_name": "Dr. Lakshmi Narayanan",
             "headline": "",
             "id": 8,
+            "is_bot": false,
             "photo": null,
             "role": "mentor",
             "verification_level": 3
@@ -85,6 +90,7 @@
             "display_name": "Ravi Kumar",
             "headline": "",
             "id": 10,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1

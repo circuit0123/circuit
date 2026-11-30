@@ -200,7 +200,7 @@ Aggregates hide counts under 5. Heatmaps use neighbourhood-sized cells.
   is for `make smoke` and uptime monitors. `/api/health` and `/api/health/deps` (adds the Supabase
   JWKS) stay for the app and for a deeper manual check.
 - Logs are JSON with `severity` and `message` (Cloud Logging fields), plus the Cloud Trace link.
-- Timeouts + retries + fallbacks on every external call.
+- Timeouts + retries + fallbacks on every external call. The hourly `fetch_news` job makes outbound HTTPS calls to the feed hosts super admins add (10 s timeout, 3 tries, 1 MB cap, https only, redirects to http refused); a dead feed is skipped and its error shown in Django admin.
 - Jobs idempotent, retry-limited, alert on failure.
 - Expiry: `expire_items` job every 5 min, and reads treat past-deadline items as expired.
 - Supabase pooler; Django CONN_MAX_AGE and pool size × max instances under the limit.

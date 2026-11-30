@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { composeHref, useHome, useUnreadCount } from "@/data";
 import { useDesktop } from "@/hooks/useDesktop";
 import { useUiV2 } from "@/lib/uiV2";
-import { ScreenV2 } from "../v2/ScreenV2";
+import { HomeV5 } from "../v5/HomeV5";
 import { DropSection } from "./DropSection";
 import { LiveWireSection } from "./LiveWireSection";
 import { Pulse } from "./Pulse";
@@ -46,7 +46,7 @@ export function Home() {
   const body = (
     <>
       {!home.ready && <Section><Skeleton className="h-40" /></Section>}
-      {home.ready && home.pulse && <Section className="pt-2"><LiveWireSection pill={v2} /></Section>}
+      {home.ready && home.pulse && <Section className="pt-2"><LiveWireSection /></Section>}
       {home.ready && dropHere && <Section><DropSection /></Section>}
       {home.ready && home.pulse && <Pulse />}
       {home.ready && home.empty && (
@@ -56,7 +56,7 @@ export function Home() {
       )}
     </>
   );
-  if (v2) return <ScreenV2 first="Today" second="on Circuit.">{body}</ScreenV2>;
+  if (v2) return <HomeV5 />;
   return (
     <Screen title="Today" left={home.pulse ? <NewBuildLog /> : undefined} right={<NotificationsBell />}>
       {body}

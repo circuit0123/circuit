@@ -54,7 +54,7 @@ const EDGE = 24;
 const COMMIT = 72;
 
 /** Swiping right from the left edge goes back, as on every pushed screen (DESIGN.md §4). Touch only; never while a field has focus or motion is reduced. */
-function useEdgeSwipeBack(onBack?: () => void) {
+export function useEdgeSwipeBack(onBack?: () => void) {
   const ref = useRef<HTMLElement>(null);
   const back = useRef(onBack);
   useEffect(() => { back.current = onBack; }, [onBack]);

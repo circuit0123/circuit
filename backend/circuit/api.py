@@ -19,6 +19,7 @@ from apps.notifications.unsubscribe_api import router as unsubscribe_router
 from apps.organisations.api import router as organisations_router
 from apps.social.api import router as social_router
 from apps.startups.api import router as startups_router
+from apps.startups.public_api import router as public_router
 from apps.startups.search_api import router as search_router
 from core.auth import SupabaseAuth
 from core.cities import router as cities_router
@@ -29,7 +30,7 @@ from core.health import router as health_router
 
 api = NinjaAPI(
     title="Circuit API",
-    version="1.3.1",
+    version="1.8.0",
     description="Circuit backend. Errors always use {error: {code, message, details}}; lists use {items, count, next_offset}.",
     openapi_url=None if settings.ENV == "production" else "/openapi.json",  # no public API map in production
     docs_url=None if settings.ENV == "production" else "/docs",
@@ -47,6 +48,7 @@ api.add_router("", onboarding_router, tags=["accounts"])
 api.add_router("", privacy_router, tags=["privacy"])
 api.add_router("/organisations", organisations_router, tags=["organisations"])
 api.add_router("/startups", startups_router, tags=["startups"])
+api.add_router("/public", public_router, tags=["public"])
 api.add_router("/search", search_router, tags=["startups"])
 api.add_router("", jobs_router, tags=["jobs"])
 api.add_router("/notifications", notifications_router, tags=["notifications"])

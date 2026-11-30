@@ -34,7 +34,11 @@ export type ConversationHead = {
   other: { id: number; name: string; photo: string | null; line: string };
   /** `received`: a request to the viewer, waiting for Accept. `sent`: the viewer's own request, waiting for the other person. */
   request: "received" | "sent" | null;
+  /** Set when the two met through an accepted intro: who passed it on (null for a direct intro) and the day it was accepted ("2 Nov", IST). */
+  intro: { via: { id: number; name: string } | null; on: string } | null;
 };
+
+const introDay = (iso: string) => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" }).format(new Date(iso));
 
 /** Types and size the API takes for message images (UploadIn), checked before anything is sent. */
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
@@ -203,6 +207,7 @@ export function useConversation(id: number) {
     id: c.id,
     other: { id: c.other.id, name: c.other.display_name, photo: c.other.photo ?? null, line: [roleLabel(c.other.role), c.other.city].filter(Boolean).join(" · ") },
     request: c.status === "request" ? (c.started_by_me ? "sent" : "received") : null,
+    intro: c.intro ? { via: c.intro.via ? { id: c.intro.via.id, name: c.intro.via.display_name } : null, on: introDay(c.intro.accepted_at) } : null,
   };
   const all = (msgs.data?.pages ?? []).flatMap((pg) => pg.items).slice().reverse();
   const days = groupBubbles(all, pending, head?.other.name ?? "");

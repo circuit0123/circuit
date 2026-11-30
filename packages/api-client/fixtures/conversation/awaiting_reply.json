@@ -9,6 +9,7 @@
       "response": [
         {
           "id": 3,
+          "intro": null,
           "last_message": {
             "body": "Hi, I am applying to the frontend internship. Happy to share my portfolio.",
             "conversation_id": 3,
@@ -25,6 +26,7 @@
             "display_name": "Divya Menon",
             "headline": "",
             "id": 6,
+            "is_bot": false,
             "photo": null,
             "role": "founder",
             "verification_level": 2
@@ -44,6 +46,7 @@
       },
       "response": {
         "id": 3,
+        "intro": null,
         "last_message": {
           "body": "Hi, I am applying to the frontend internship. Happy to share my portfolio.",
           "conversation_id": 3,
@@ -60,6 +63,7 @@
           "display_name": "Divya Menon",
           "headline": "",
           "id": 6,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2

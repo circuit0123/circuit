@@ -12,8 +12,10 @@ from django.utils import timezone
 
 from apps.accounts.models import Member
 from apps.events.services import record
+from apps.intros.models import IntroRequest
 from apps.messaging import realtime
 from apps.messaging.models import Conversation, Message
+from apps.moderation.models import Block
 from apps.notifications.models import Notification
 from apps.notifications.services import notify
 from apps.social import media
@@ -85,6 +87,7 @@ def conversation_rows(member: Member, convs: list[Conversation]) -> list[dict]:
     ):
         last[m.conversation_id] = m
     media.prime_photos(_other(c, member) for c in convs)  # one storage call for the whole list
+    origins = _intro_origins(member, convs)
     rows = []
     for c in convs:
         lm = last.get(c.pk)
@@ -93,9 +96,42 @@ def conversation_rows(member: Member, convs: list[Conversation]) -> list[dict]:
                 "id": c.pk, "status": c.status, "other": author(_other(c, member)), "started_by_me": c.started_by_id == member.pk,
                 "last_message_at": c.last_message_at, "unread": unread.get(c.pk, 0),
                 "last_message": _message_out(lm, member, receipts=_receipts(c, member)) if lm else None,
+                "intro": origins.get(_other(c, member).pk),
             }
         )  # fmt: skip
     return rows
+
+
+def _intro_origins(member: Member, convs: list[Conversation]) -> dict[int, dict]:
+    """Where each conversation came from: the newest accepted intro between me and the other person, in either direction.
+    `via` is the mutual connection who passed it on; it is None for a direct intro, or when that person is gone or blocked by
+    either of us. Two queries for the whole list."""
+    others = {_other(c, member).pk for c in convs}
+    if not others:
+        return {}
+    intros = (
+        IntroRequest.objects.filter(status__in=[IntroRequest.Status.ACCEPTED, IntroRequest.Status.COMPLETED])
+        .filter(Q(requester=member, target_id__in=others) | Q(target=member, requester_id__in=others))
+        .select_related("via")
+        .order_by("responded_at", "id")  # oldest first, so a newer intro overwrites below
+    )
+    picked: dict[int, IntroRequest] = {i.target_id if i.requester_id == member.pk else i.requester_id: i for i in intros}
+    via_ids = {i.via_id for i in picked.values() if i.via_id}
+    blocked: set[int] = set()
+    if via_ids:
+        pairs = Block.objects.filter(
+            Q(blocker_id__in=via_ids, blocked_id__in=others | {member.pk})
+            | Q(blocked_id__in=via_ids, blocker_id__in=others | {member.pk})
+        ).values_list("blocker_id", "blocked_id")
+        blocked = {x for pair in pairs for x in pair} & via_ids
+    media.prime_photos(i.via for i in picked.values() if i.via and i.via_id not in blocked)
+    return {
+        other: {
+            "via": author(i.via) if i.via and i.via_id not in blocked else None,
+            "accepted_at": i.responded_at or i.created_at,
+        }
+        for other, i in picked.items()
+    }
 
 
 def _visible(member: Member, status: str):

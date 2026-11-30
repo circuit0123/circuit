@@ -1,6 +1,6 @@
 # Circuit — Frontend handoff
 
-**API version:** 1.3.1 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
+**API version:** 1.8.0 (frozen). Any change to `packages/api-client/openapi.json` needs a higher version here and in `backend/circuit/api.py`, and an entry in section 3; `make api-freeze` (and CI) fails otherwise.
 
 What the app's data layer (`apps/app/src/data`) can rely on from the backend. One section per screen: the hook that serves it, the
 endpoints it calls, what comes back, which errors to draw, the Realtime channels and the rate limits.
@@ -97,7 +97,7 @@ A missed event is harmless: refetch on reconnect and on a slow poll. Row-level p
 | `POST /api/conversations` (new) | 10 / day | `POST .../messages` | 300 / day |
 | `POST /api/connections/requests` | 20 / day | `POST /api/reports` | 10 / day |
 | `POST /api/beta/redeem` | 10 / hour (30 / hour per address) | `POST /api/waitlist` | 5 / hour per address |
-| `POST /api/join/visit` | 120 / hour per address | | |
+| `POST /api/join/visit` | 120 / hour per address | `GET /api/public/startups` | 120 / hour per address |
 | `POST /api/me/export` | 3 / day | `POST /api/support` | 5 / day |
 
 ---
@@ -114,6 +114,7 @@ only the fields a screen draws are listed. `?` = may be `null`.
 | `GET /api/config` (public) | `ConfigOut` `{env, beta_mode, beta_access, features: {flag: bool}, llm_available}`. `llm_available: false` = skip the paste-your-bio box |
 | `GET /api/me` | `MeOut`: `id, role, display_name, bio, city, college, lat?, lng?, verification_level, organisation_id?, is_minor, profile_visibility, visible_to_org, circuits_opt_in, allow_requests, open_intro_slots, read_receipts, photo?, startup_id?, has_needs_and_offers, beta_access, needs_consent, policy_version, appearance {theme, accent, swipe_tabs}` |
 | `GET /api/me/settings` | `SettingsOut` (see `settings`) |
+| `PATCH /api/me` `{open_intro_slots}` | v5 Settings: "Allow intro requests" (off = 0) and "Max requests per week" (1 to 10) are this one number; hook `useIntroLimit` |
 
 Notes: the accent is `emerald | sky | indigo | rose | lime | mono`. `mint` is the old name of `emerald`: the server still accepts it on
 write but never sends it (drop the app's `mint` mapping). `role` is one of `student | founder | mentor | investor | partner_admin | super_admin`.
@@ -198,7 +199,7 @@ Realtime: `member:<id>` / `notification`. **Fixtures:** `notifications/{default,
 | Call | Returns |
 |---|---|
 | `GET /api/matches?bridge=&role=&verified=&capability=&within_km=&limit=&offset=` | `Page<MatchOut>` `{candidate_id, display_name, role, verification_level, city, sector?, strength?, reason, is_bridge, photo?, headline, capabilities[]}`. `role` = student|founder|mentor|investor; `verified=true` = level 2+; `capability` = a slug they offer; `within_km` = 5, 10, 25 or 50 (else 422). No distance is returned |
-| `GET /api/startups/nearby?lat=&lng=&radius_km=&hiring=&capability=&limit=` | `PinOut[]` `{id, name, lat, lng, hiring, sector, claimed, open_roles, match_pct?, distance_km?, logo?, careers_url?}` (`careers_url`: the startup's own careers page from the import, or null; null for under-18s on an unverified startup) |
+| `GET /api/startups/nearby?lat=&lng=&radius_km=&hiring=&capability=&limit=` | `PinOut[]` `{id, name, lat, lng, hiring, sector, claimed, open_roles, match_pct?, distance_km?, logo?, website_domain?, careers_url?}` (`careers_url`: the startup's own careers page from the import, or null; null for under-18s on an unverified startup) |
 | `GET /api/startups/map?min_lng=&min_lat=&max_lng=&max_lat=&hiring=&capability=` | `PinOut[]` (the box may be about 2° wide; 500 pins) |
 | `GET /api/jobs?kind=&capability=&startup_id=&max_distance_km=&min_stipend=&limit=&offset=` | `Page<JobOut>` (see `job`). Students: best skill match first |
 | `GET /api/jobs/skills-in-demand?within_km=10` | `[{slug, name, open_roles}]` top 3. Role counts only |
@@ -257,7 +258,7 @@ Realtime: `circuit:<id>` / `status` → refetch. `me.has_needs_and_offers` and `
 **Hooks:** `useInbox`, `useInboxDot`, `useConnections`, `useStartConversation`.
 | Call | Returns |
 |---|---|
-| `GET /api/conversations?folder=chats|requests` | `ConversationOut[]` (≤ 100, newest first) `{id, status: request|active, other (AuthorOut + photo), started_by_me, last_message_at?, unread, last_message?}` |
+| `GET /api/conversations?folder=chats|requests` | `ConversationOut[]` (≤ 100, newest first) `{id, status: request|active, other (AuthorOut + photo), started_by_me, last_message_at?, unread, last_message?, intro? {via? (AuthorOut), accepted_at}}`. `intro` is set when the two met through an accepted intro; `via` is the person who passed it on (null for a direct intro or if they are gone or blocked) |
 | `GET /api/conversations/unread-count` | `{chats, requests}`: conversations with something unread. `requests` is always 0 for under-18s |
 | `GET /api/connections` | `AuthorOut[]` |
 | `POST /api/conversations` `{member_id, body?, upload_id?}` | `201 {conversation, message}`; a stranger gets a request (one message until they answer) |
@@ -268,7 +269,7 @@ Realtime: **one** subscription is enough for the list: `member:<id>` / `conversa
 **Hooks:** `useConversation`, `useDraftConversation` (no call of its own: `GET /api/members/{id}` then `POST /api/conversations`), `useDeclineRequest` (new).
 | Call | Returns / errors |
 |---|---|
-| `GET /api/conversations/{id}` | `ConversationOut` (404 unless I'm one of the two) |
+| `GET /api/conversations/{id}` | `ConversationOut` incl. `intro` (404 unless I'm one of the two) |
 | `GET /api/conversations/{id}/messages?cursor=` | `{items: MessageOut[] (newest first), next_cursor?}`; `MessageOut` `{id, conversation_id, mine, body, image? {width, height, w1440, w480}, removed, created_at, read_at?}` |
 | `GET /api/conversations/{id}/messages/{message_id}` | one `MessageOut` (what to fetch after a Realtime nudge) |
 | `POST /api/conversations/{id}/messages` `{body?, upload_id?}` | `201 MessageOut`; `409 awaiting_reply` (a request allows one message until answered) |
@@ -319,6 +320,17 @@ Not modelled yet (listed so nobody builds against a guess): *Highlights* (pinned
 `GET /api/organisations/mine` (the admin also gets `join_code`), `GET /api/organisations/mine/members` (only members who opted in).
 **Fixtures:** `partner_dashboard/{default,not_a_partner}.json`.
 
+### `public` — the landing site's city map (no sign-in)
+**Hooks:** `useCityStartups` (in `apps/landing/src/lib/cityStartups.ts`; the app never calls this endpoint).
+| Call | Returns / errors |
+|---|---|
+| `GET /api/public/startups?city=Chennai` (public) | `PublicStartupOut[]`: `id, name, sector, area?, hiring, open_roles, claimed, logo?, website_domain?, lat, lng`. Hiring first, then by name, at most 500. `logo` is a signed link for **claimed** startups only; `website_domain` is set for **unclaimed** ones only (their logo is drawn from it, Phase 12). `lat` / `lng` are the coarse public pin. An unknown city gives `[]`; a missing or over-long `city` gives `422`; `429` after 120 an hour per address |
+
+Notes: nothing about members, founders, view counts, match scores, distances, careers links or exact addresses is ever in it. Hidden startups
+and startups with no neighbourhood are left out. Cached for 5 minutes (`Cache-Control: public, max-age=300`). Hiring and `open_roles` show for
+unverified startups too (public company facts); the under-18 rule lives in the app.
+**Fixtures:** `public/city_map.json`.
+
 ### `errors` — the envelope in each situation
 Fixtures `errors/{signed_out,default,rate_limited,beta_required}.json` show 401, 404, 422, 429 (with `retry_after`) and 403 `beta_required` exactly as they arrive.
 
@@ -335,6 +347,27 @@ Fixtures `errors/{signed_out,default,rate_limited,beta_required}.json` show 401,
 | Profile highlights, GitHub summary | not scheduled | |
 
 ## 3. What changed in the API in B7 (for switching hooks from mocks)
+
+API 1.8.0 (pip, the news bot, v5 phase 13): `AuthorOut` gains `is_bot` (bool; true only for pip) and `PostOut` gains `source` (string, the news feed's name on a pip post, otherwise null). pip posts are ordinary posts in `GET /api/pulse` for every member, under-18s included. On a pip post the reactions call accepts only `helpful` (the other kinds return 422 `not_allowed`); replies and reports work as usual. pip's profile page is a 404, and pip cannot be sent an intro, connection request or message. Additive; nothing else changed.
+
+API 1.7.0 (startup logos, v5 phase 12): `PinOut` (nearby, map, search) gains `website_domain` (string, **listed startups only**, null once claimed), so the app can draw a listed startup's logo from Brandfetch. Additive; nothing else changed.
+
+API 1.6.0 (public city map, v5 phase 11): new public `GET /api/public/startups?city=` (see `public`), for the landing site's `/<city>/` page. No change to any existing endpoint.
+
+Frontend, v5 phase 6: the Startup page now reads `StartupOut.founders` (each with `via`, `connected`, `is_me`), `team_size` and `build_logs`; `StartupTile.area` comes from `PinOut.area`. `useEvent` has no endpoint (Stage 4g) and works in mock mode only.
+
+API 1.5.0 (how two people met, v5 phase 7): `ConversationOut.intro` (on `GET /api/conversations`, `GET /api/conversations/{id}` and the `conversation`
+of `POST /api/conversations`) is `{via, accepted_at}` when the two met through an accepted (or completed) intro, else **null**. `via` is the mutual
+connection who passed it on (an `AuthorOut`), or null for a direct intro, or when that person is gone or blocked by either of you. Read only; computed
+from `intro_requests`, no migration. Frontend: Chat says "Introduced by <name>" and shows "<name> introduced you · 2 Nov"; the Inbox's intro cards
+answer with `POST /api/intros/{id}/respond` as before (no "Later": nothing to store).
+
+API 1.4.0 (neighbourhoods and coarse pins, v5 phase 5): `lat` / `lng` on `PinOut` (map, nearby, search), `StartupOut` and `JobOut` are now the
+public pin: the centre of the startup's neighbourhood plus a small fixed offset (at most 250 m), never the office. The exact point is used
+nowhere a member can see, and map boxes, `nearby` and job distance filters all work on the public pin too. `PinOut.lat` / `lng` can be
+**null** (a startup with no neighbourhood has no pin: it still shows in search and lists, not on the map). New `PinOut.area` and `StartupOut.area`
+(neighbourhood name or null). `StartupOut.address` is **null** for an unclaimed startup (show `area`; the team and members of a claimed
+startup see its address). `distance_km` is rounded to half a kilometre. Mock mode follows the same rules.
 
 API 1.3.1 (photos and logos): four responses gain a picture, so the app can draw it instead of the circuit pattern. `ApplicantOut` and
 `OrgMemberOut` gain `photo` (signed link or null; always null for under-18s). `WireStartupOut` and `FollowedStartupOut` gain `logo`, and

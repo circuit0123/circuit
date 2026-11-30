@@ -24,7 +24,7 @@ The landing site sets no cookies. The waitlist form sends your email address, ro
 
 ## Third parties
 Maps use OpenStreetMap tiles **[VERIFY]**, requested from the tile server when you open the map; the request carries your IP address
-as any web request does. Razorpay Checkout, when you pay for a promotion, is run by Razorpay and may set its own cookies on its own screens; see Razorpay's notice.
+as any web request does. Logos of startups listed from public sources are loaded from Brandfetch's image server (`cdn.brandfetch.io`), which receives your IP address and the address of our site **[VERIFY: whether Brandfetch sets cookies]**. Razorpay Checkout, when you pay for a promotion, is run by Razorpay and may set its own cookies on its own screens; see Razorpay's notice.
 
 ## Your choices
 You can clear storage and cookies in your browser at any time; you will be signed out. You can change appearance in Settings → Appearance.

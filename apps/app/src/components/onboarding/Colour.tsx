@@ -1,6 +1,7 @@
 "use client";
 
-import { AccentPicker, Button, Step } from "@circuit/ui";
+import { AccentPicker, Button } from "@circuit/ui";
+import { OnboardingStep as Step } from "./OnboardingStep";
 import type { Flow } from "@/data";
 
 /** Step 13 (optional). Trying a colour applies it at once, so the bar and the preview show what it will look like. Skip keeps what it was. */

@@ -17,7 +17,7 @@ endef
 
 .DEFAULT_GOAL := help
 .PHONY: landing-screens simulate train ranker-report help doctor setup dev api app landing mock up down logs shell dbshell migrate migrations \
-	reset-demo load-startups admin-user invite-codes flags flag job jobs daily circuit-round retention export delete-account eval test test-web test-web-v2 test-landing e2e lint fmt check \
+	reset-demo assign-neighbourhoods load-startups admin-user invite-codes flags flag job jobs daily circuit-round retention export delete-account eval test test-web test-web-v2 check-v5-tokens map-glyphs test-landing e2e lint fmt check \
 	smoke load-test funnel api-freeze api-client openapi contract-fixtures build build-api build-api-multiarch build-web run-prod-local deploy rollback gcp-setup secret jobs-run monitoring backup-now restore-drill usage-report job-health
 
 help: ## List every command
@@ -92,6 +92,9 @@ else
 	@echo "reset-demo refuses to run on ENV=$(ENV)."; exit 1
 endif
 
+assign-neighbourhoods: ## Load neighbourhood centres and give every startup its area and public map pin (safe to run again)
+	$(MANAGE) assign_neighbourhoods
+
 load-startups: ## Load startups from a CSV as unclaimed profiles: make load-startups FILE=backend/data/startups_2026-10.csv [ENV=local|staging|production] [DRY=1]
 	@test -f "$(FILE)" || { echo "usage: make load-startups FILE=backend/data/startups_2026-10.csv [ENV=local|staging|production] [DRY=1]"; exit 1; }
 ifeq ($(ENV),local)
@@ -133,6 +136,9 @@ jobs: ## List every scheduled job, when it runs (India time) and what it runs, r
 daily: ## The 08:00 set: matches, then the Daily Drop (investor picks arrive with Stage 4f)
 	$(MANAGE) compute_matches
 	$(MANAGE) build_daily_drops
+
+fetch-news: ## pip, the news bot: read the news feeds and post new headlines to Pulse now (feeds are added in Django admin)
+	$(MANAGE) fetch_news
 
 circuit-round: ## Run an exchange circuit round now
 	$(MANAGE) run_circuit_round
@@ -198,7 +204,13 @@ test-web: ## Frontend: type check, the "only src/data talks to the backend" rule
 	pnpm --filter @circuit/app test:boundary
 	pnpm --filter @circuit/app test:mock
 
-test-web-v2: ## Frontend ui_v2: Playwright on mock mode with NEXT_PUBLIC_UI_V2=on at 390px and 1440px (every rebuilt screen renders, axe). No backend needed
+check-v5-tokens: ## v5 components use the kit tokens only: fails on a raw hex, rgb(), pixel value or arbitrary duration in v5 files
+	node scripts/check-v5-tokens.mjs
+
+map-glyphs: ## Rebuild the v5 map's Geist Mono label glyphs into apps/app/public/map-fonts (dev-only; needs `cargo install build_pbf_glyphs`)
+	./scripts/build_map_glyphs.sh
+
+test-web-v2: check-v5-tokens ## Frontend ui_v2: Playwright on mock mode with NEXT_PUBLIC_UI_V2=on at 390px and 1440px (every rebuilt screen renders, axe). No backend needed
 	pnpm --filter @circuit/app test:v2
 
 test-landing: ## Landing site: build, serve and run Playwright (CTAs, waitlist, reduced motion, axe, premium rules). No backend needed

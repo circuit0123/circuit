@@ -1,11 +1,12 @@
 "use client";
 
-import { Button, CodeField, Logo, Step, StepTransition, TextField, Skeleton } from "@circuit/ui";
+import { Button, CodeField, Logo, StepTransition, TextField, Skeleton } from "@circuit/ui";
 import { useEffect, useRef, useState } from "react";
 import { problemOf, usePersonaSignIn, usePersonas, useSupabaseSignIn } from "@/data";
 import { SHOW_DEV_TOOLS } from "@/lib/env";
 import { useUiV2 } from "@/lib/uiV2";
-import { WelcomeV2 } from "./v2/SignInV2";
+import { OnboardingStep as Step } from "./onboarding/OnboardingStep";
+import { WelcomeV5 } from "./v5/onboarding/WelcomeV5";
 import { Legal } from "./Legal";
 
 type Screen = "welcome" | "email" | "code";
@@ -112,7 +113,7 @@ export function SignIn() {
 
   return (
     <StepTransition stepKey={screen} direction={direction}>
-      {screen === "welcome" && v2 && <WelcomeV2 pending={sb.google.isPending} googleError={googleError} onGoogle={google} onEmail={() => go("email")} personas={<Personas />} />}
+      {screen === "welcome" && v2 && <WelcomeV5 pending={sb.google.isPending} googleError={googleError} onGoogle={google} onEmail={() => go("email")} personas={<Personas />} />}
       {screen === "welcome" && !v2 && (
         <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-4">
           <div className="pointer-events-none -mx-4 mt-[env(safe-area-inset-top)] min-h-0 flex-1 basis-[28vh]"><Trace /></div>

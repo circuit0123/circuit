@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circuit · Photo and cover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D0C}
+a{color:#F4F6F5;text-decoration:none}
+button,input,textarea{font-family:inherit}
+input::placeholder,textarea::placeholder{color:#8A918D}
+:focus-visible{outline:2px solid #2FBF8A;outline-offset:2px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+.in{animation:in 410ms cubic-bezier(.25,1,.5,1) both}
+.d1{animation-delay:40ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:160ms}
+.sheet{animation:sheet 410ms cubic-bezier(.25,1,.5,1) both}.dim{animation:dim 300ms ease both}
+.tap{transition:transform 175ms cubic-bezier(.25,1,.5,1),opacity 175ms ease}
+.tap:active{transform:scale(.97);opacity:.85}
+.scroller{scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0B0D0C; color: #F4F6F5; font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; ">
+<header style="position: relative; height: 56px; padding: 6px 12px 0 12px; display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; align-items: center"><div style="display: flex"><a class="tap" href="Role.dc.html" aria-label="Back" style="position: relative; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #F4F6F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a></div><span></span><div style="display: flex; justify-content: flex-end; gap: 8px"></div></header>
+<div style="margin: 4px 16px 0 16px"><div role="progressbar" aria-label="Step 3 of 5" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px"><span style="height: 4px; border-radius: 2px; background: #2FBF8A"></span><span style="height: 4px; border-radius: 2px; background: #2FBF8A"></span><span style="height: 4px; border-radius: 2px; background: #2FBF8A"></span><span style="height: 4px; border-radius: 2px; background: #2A2F2C"></span><span style="height: 4px; border-radius: 2px; background: #2A2F2C"></span></div></div>
+<div class="in" style="margin: 32px 16px 0 16px">
+  <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.025em; ">Add a face and a cover</h1>
+  <p style="margin: 8px 0 0 0; font-size: 15px; line-height: 22px; font-weight: 400; color: #9AA19D; ">People say yes to intros when they can see who they're meeting.</p>
+  <div style="margin-top: 24px; position: relative; height: 164px; border-radius: 20px; overflow: hidden">
+    <img src="/_blob/3abde93ec8bedce0194966a2c5e1561d" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    <button class="tap" aria-label="Add profile photo" style="position: absolute; left: 16px; bottom: 16px; width: 72px; height: 72px; border-radius: 999px; border: 3px solid #0B0D0C; background: #1F2321; color: #F4F6F5; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><circle cx="12" cy="12.5" r="3.5"></circle></svg></button>
+  </div>
+  <h2 style="margin: 24px 0 8px 0; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D;  font-weight: 500">Pick a cover</h2>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><button class="tap" aria-pressed="true" aria-label="Cover 1" style="height: 72px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 2px #0B0D0C, 0 0 0 4px #2FBF8A; cursor: pointer"><img src="/_blob/3abde93ec8bedce0194966a2c5e1561d" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button><button class="tap" aria-pressed="false" aria-label="Cover 2" style="height: 72px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer"><img src="/_blob/704739b276c9863d856a6ac36c171eda" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button><button class="tap" aria-pressed="false" aria-label="Cover 3" style="height: 72px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer"><img src="/_blob/74e6d700babc2e3d76130d350d93affa" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button><button class="tap" aria-pressed="false" aria-label="Cover 4" style="height: 72px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer"><img src="/_blob/c924640e8b58512cd5c2e89fe2fccbbc" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button><button class="tap" aria-pressed="false" aria-label="Cover 5" style="height: 72px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer"><img src="/_blob/c5c681012d475cc8675e90505e4179c7" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button><button class="tap" aria-pressed="false" aria-label="Cover 6" style="height: 72px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer"><img src="/_blob/56acad8c91a9687a830919004e54caf3" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button></div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 34px 16px; background: rgba(11,13,12,0.94); border-top: 1px solid #2A2F2C; "><a class="tap" href="Offers.dc.html" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 0; border-radius: 12px; background: #2FBF8A; color: #06140E; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; cursor: pointer; ">Continue</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

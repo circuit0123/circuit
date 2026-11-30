@@ -20,6 +20,9 @@ export async function signInAs(ctx: BrowserContext, persona: string) {
 
 export const isPhone = (info: TestInfo) => info.project.name === "phone";
 
+/** Next's dev-only overlay (an "Insight" or "Issues" chip in the bottom-left corner) can sit over the first phone tab and swallow clicks. It is not part of the app. */
+export const hideDevOverlay = (page: Page) => page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
+
 /** No horizontal page scroll, and no axe violations. */
 export async function checkPage(page: Page, label: string, opts: { exclude?: string[] } = {}) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
@@ -27,7 +30,7 @@ export async function checkPage(page: Page, label: string, opts: { exclude?: str
   const builder = new AxeBuilder({ page });
   for (const sel of opts.exclude ?? []) builder.exclude(sel);
   const axe = await builder.analyze();
-  expect(axe.violations.map((v) => `${v.id} (${v.impact}) x${v.nodes.length}`), `${label}: axe`).toEqual([]);
+  expect(axe.violations.map((v) => `${v.id} (${v.impact}) x${v.nodes.length}${v.nodes[0] ? ` e.g. ${v.nodes[0].html.slice(0, 160)}` : ""}`), `${label}: axe`).toEqual([]);
 }
 
 /** Saves <screen>-<width>[-theme].png under screenshots/frontend-core/<screen>/. */

@@ -47,11 +47,11 @@ export function useHome() {
 }
 
 /** Today's three people, each with the reason first (DESIGN.md §4 Home). */
-export function useDailyDrop() {
+export function useDailyDrop(on = true) {
   const { key, enabled } = useKey("drop");
   return useQuery({
     queryKey: key,
-    enabled,
+    enabled: enabled && on,
     queryFn: async (): Promise<DailyDrop> => {
       const d = await unwrap(api.GET("/api/drop/today"));
       const cards: DropCard[] = d.cards.map((c) => {

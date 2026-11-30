@@ -281,6 +281,23 @@ Deployment (next session):
 - [x] RUNBOOK.md: deploy, rollback, restore, rotate secrets, outage, data request, takedown — completed in B7 part 2 ("Running the beta": deploy approval, invite codes, waitlist, flags, takedowns, staging load test, incident checklist, contacts, dated manual checks). The `<…>` placeholders are yours to fill
 - [ ] All tests and smoke green
 
+## Stage R — v5 redesign behind `ui_v2` (branch `redesign-v5`, one commit per phase; plan in PROGRESS.md)
+Design kit: `design-kit/` (README.md, COMPONENTS.md). Everything stays behind `NEXT_PUBLIC_UI_V2`; the old UI works with it off. Each phase: typecheck, lint, `make test-web` (flag off), `make test-web-v2`, `next build`.
+- [x] 1 Foundations: kit tokens scoped to `data-ui="v2"`, Tailwind names, icons, Logo, dark only, `make check-v5-tokens`, `/design` v5 section
+- [x] 2 Shell: four-tab bar (Home, Intros, Discover, Inbox) with real badges, nav header (lockup, +, avatar), back button; Profile and Circuits become pushed screens; bell on Profile
+- [x] 3 Core atoms (`packages/ui/src/v5`): button, chip, tag, avatar stack, startup logo, grouped list, row, switch, stepper, fields, segmented control, sheet, bottom bar, invite card, post (icon button and avatar came in Phase 2)
+- [x] 4 Screens A: Home, Intros, Intro detail ("Meet <person>"), Ask sheet (with an optional note); Live wire left off v5 Home (your choice)
+- [x] 5 Backend: neighbourhoods and coarse map pins (migration, local only); `neighbourhoods.csv` is hand-entered and approximate, see PROGRESS.md
+- [x] 6 Screens B: Discover, Startup, Event (Event is mock mode only until Stage 4g, a 404 in the real app)
+- [x] 7 Screens C: Inbox, Chat (API 1.5.0: `ConversationOut.intro`; intro cards answer here with Decline and "Accept and say hi"; the rating moved to Intros → Connected)
+- [x] 8 Screens D: Profile, Person, Notifications, Settings (incl. "Max requests per week", one number with "Allow intro requests": `open_intro_slots`, no backend change)
+- [x] 9 Screens E: onboarding (Welcome, Invite, Role, Photo, Offers; every other sign-up step wears the same v5 frame; Offers and needs are one screen, the Colour step is gone under v5)
+- [x] 10 In-app map (MapLibre + OpenFreeMap, kit colours, OSM credit; Geist Mono glyphs built once with `make map-glyphs`)
+- [x] 11 Public city map at `/<city>/` on the landing site (city from `NEXT_PUBLIC_PILOT_CITY`) + public startups endpoint (API 1.6.0: `GET /api/public/startups`)
+- [x] 12 Startup logos (Brandfetch for listed startups, lettermark fallback; API 1.7.0: `PinOut.website_domain`)
+- [x] 13 pip, the news bot (RSS headlines, admin-managed feeds; API 1.8.0: `AuthorOut.is_bot`, `PostOut.source`)
+- [x] 14 Cleanup: delete the PM code and its aliases (the flag and the classic UI stay as the rollback; removing them is a later stage)
+
 ## Stage 12 — Go live
 - [ ] [YOU] Buy domain; follow PRODUCTION.md §2a switch checklist
 - [ ] [YOU] Fresh-eyes test with 5 real students + 1 founder; fix what confused them

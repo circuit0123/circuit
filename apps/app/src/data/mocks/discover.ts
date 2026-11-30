@@ -25,7 +25,7 @@ function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
 }
 const HOME = { lat: ME.lat, lng: ME.lng };
 
-type Startup = Omit<Schemas["StartupOut"], "interested" | "is_team" | "match_pct" | "open_jobs" | "hiring" | "build_logs" | "founders" | "logo" | "team_size" | "verified"> & { lat: number; lng: number; match_pct: number | null; careers_url?: string; hiring?: boolean };
+type Startup = Omit<Schemas["StartupOut"], "interested" | "is_team" | "match_pct" | "open_jobs" | "hiring" | "build_logs" | "founders" | "logo" | "team_size" | "verified" | "area" | "address"> & { address: string } & { lat: number; lng: number; match_pct: number | null; careers_url?: string; hiring?: boolean };
 
 export const STARTUPS: Startup[] = [
   { id: 41, name: "Aravind Pathology", website_domain: "aravindpath.in", description: "Stock and reorder software for neighbourhood pharmacies and pathology labs in Adyar and Velachery. Pharmacists check it before they open.", sector: "healthtech", stage: "seed", address: "Gandhi Nagar, Adyar, Chennai", lat: 13.0067, lng: 80.2573, claimed: true, source: "user", tech_stack: ["React", "Django", "PostgreSQL"], view_count: 214, interest_count: 18, match_pct: 82 },
@@ -71,10 +71,14 @@ const openJobs = (id: number) => JOBS.filter((j) => j.startup_id === id);
 const hiring = (s: Startup) => s.hiring ?? openJobs(s.id).length > 0;
 /** Like the API: to an under-18 an unverified startup has no hiring, roles or careers page. */
 const hidden = (s: Startup, sc: Scenario) => sc === "under18" && !s.claimed;
+/** Like the API: the neighbourhood is the part of the address just before the city. A listed (unclaimed) startup shows no street address. */
+const areaOf = (s: Startup) => { const p = s.address.split(",").map((x) => x.trim()); return p.length > 1 ? p[p.length - 2] : null; };
 
 function startupOut(s: Startup, sc: Scenario): Schemas["StartupOut"] {
   return {
     ...s,
+    address: s.claimed ? s.address : null,
+    area: areaOf(s),
     claimed: s.claimed || claimedNow.has(s.id),
     hiring: hiring(s) && !hidden(s, sc),
     careers_url: hidden(s, sc) ? null : s.careers_url ?? null,
@@ -90,7 +94,7 @@ function startupOut(s: Startup, sc: Scenario): Schemas["StartupOut"] {
 }
 
 const pinOut = (s: Startup, sc: Scenario): Schemas["PinOut"] => ({
-  id: s.id, name: s.name, sector: s.sector, lat: s.lat, lng: s.lng, hiring: hiring(s) && !hidden(s, sc), open_roles: hidden(s, sc) ? 0 : openJobs(s.id).length, careers_url: hidden(s, sc) ? null : s.careers_url ?? null,
+  id: s.id, name: s.name, sector: s.sector, website_domain: s.claimed ? null : s.website_domain, lat: s.lat, lng: s.lng, area: areaOf(s), hiring: hiring(s) && !hidden(s, sc), open_roles: hidden(s, sc) ? 0 : openJobs(s.id).length, careers_url: hidden(s, sc) ? null : s.careers_url ?? null,
   claimed: s.claimed || claimedNow.has(s.id), distance_km: km(HOME, s), match_pct: s.match_pct,
 });
 const hasCapability = (s: Startup, slug: string | null) => !slug || openJobs(s.id).some((j) => j.capabilities.some((c) => c.slug === slug));

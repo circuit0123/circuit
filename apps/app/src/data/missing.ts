@@ -40,7 +40,13 @@ export const PROMOTED_STARTUP_STAND_IN = {
   why: "Promoted to people in Chennai interested in mobile apps.",
 } as const;
 
-export type StartupFounder = { id: number; name: string; photo: string | null; role: string; level: number };
+export type StartupFounder = {
+  id: number; name: string; photo: string | null; role: string; level: number;
+  /** From the API: who would introduce me (null = connected or no path). Absent in mock extras, which ask `useIntroPath` instead. */
+  via?: { id: number; name: string; role: string } | null;
+  connected?: boolean;
+  isMe?: boolean;
+};
 export type StartupLog = { id: number; src: string; alt: string };
 
 /** A believable screenshot for a build log tile (DESIGN.md §5 Imagery): a title and three rows of real-looking data. */

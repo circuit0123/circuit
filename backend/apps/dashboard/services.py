@@ -25,7 +25,7 @@ CACHE_PREFIX = "dash:"
 
 
 def org_members(org_id: int) -> QuerySet[Member]:
-    return Member.objects.filter(organisation_id=org_id, suspended_at__isnull=True, role__in=NETWORK_ROLES)
+    return Member.objects.filter(organisation_id=org_id, suspended_at__isnull=True, is_bot=False, role__in=NETWORK_ROLES)
 
 
 def _cached(org_id: int, name: str, build) -> Any:

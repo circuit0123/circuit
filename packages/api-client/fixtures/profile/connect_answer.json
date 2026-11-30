@@ -16,6 +16,7 @@
             "display_name": "Arjun Mehta",
             "headline": "",
             "id": 3,
+            "is_bot": false,
             "photo": null,
             "role": "founder",
             "verification_level": 2
@@ -25,6 +26,7 @@
             "display_name": "Ravi Kumar",
             "headline": "",
             "id": 10,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -52,6 +54,7 @@
           "display_name": "Arjun Mehta",
           "headline": "",
           "id": 3,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2
@@ -61,6 +64,7 @@
           "display_name": "Ravi Kumar",
           "headline": "",
           "id": 10,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -81,6 +85,7 @@
           "display_name": "Divya Menon",
           "headline": "",
           "id": 176,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -90,6 +95,7 @@
           "display_name": "Harini Sundaram",
           "headline": "",
           "id": 174,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -99,6 +105,7 @@
           "display_name": "Karthik Nair",
           "headline": "",
           "id": 143,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -108,6 +115,7 @@
           "display_name": "Rajesh Venkatesh",
           "headline": "",
           "id": 13,
+          "is_bot": false,
           "photo": null,
           "role": "founder",
           "verification_level": 2
@@ -117,6 +125,7 @@
           "display_name": "Ravi Kumar",
           "headline": "",
           "id": 10,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -126,6 +135,7 @@
           "display_name": "Shruti Patel",
           "headline": "",
           "id": 162,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -135,6 +145,7 @@
           "display_name": "Vignesh Natarajan",
           "headline": "",
           "id": 238,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1
@@ -144,6 +155,7 @@
           "display_name": "Zoya Thomas",
           "headline": "",
           "id": 108,
+          "is_bot": false,
           "photo": null,
           "role": "student",
           "verification_level": 1

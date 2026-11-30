@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "apps.social",
     "apps.messaging",
     "apps.beta",
+    "apps.news",
 ]
 
 MIDDLEWARE = [
@@ -225,6 +226,7 @@ RATE_LIMITS = {
     "redeem_ip": (30, 3600),  # per client address, so one network cannot grind through codes with many accounts
     "waitlist": (5, 3600),  # per client address; public endpoint
     "join_visit": (120, 3600),  # per client address; public endpoint (a college can share one address)
+    "public_startups": (120, 3600),  # per client address; public endpoint (the landing site's city map)
     "settings_write": (60, 3600),  # profile privacy, appearance and notification preferences
     "block": (30, 86400),
     "export": (3, 86400),
@@ -258,6 +260,13 @@ EMAIL_TIMEOUT_SECONDS = 5
 EMAIL_KEEP_DAYS = 30
 EMAIL_DAILY_BUDGET = cfg.email_daily_budget  # free-tier budget, see core/email.py
 EMAIL_MONTHLY_BUDGET = cfg.email_monthly_budget
+
+# pip, the news bot (apps/news)
+NEWS_MAX_PER_DAY = cfg.news_max_per_day
+NEWS_FETCH_TIMEOUT_SECONDS = 10
+NEWS_FETCH_ATTEMPTS = 3
+NEWS_MAX_BYTES = 1_000_000  # a feed bigger than this is refused
+NEWS_MAX_AGE_HOURS = 24  # older entries are not headlines any more
 EMAIL_DAILY_LIMIT = cfg.email_daily_limit
 EMAIL_MONTHLY_LIMIT = cfg.email_monthly_limit
 
@@ -317,6 +326,7 @@ DASHBOARD_CACHE_SECONDS = 300
 HEATMAP_CELL_DEGREES = 0.02  # about 2 km
 CIRCUIT_MIN_LEG_SCORE = 0.2  # a loop is only proposed if even its weakest handover is at least this good a match
 STUDENT_MAX_DISTANCE_KM = 25
+NEIGHBOURHOOD_MAX_KM = 3  # a startup further than this from every neighbourhood centre gets no public pin
 
 from core.logging import configure_logging  # noqa: E402
 from core.monitoring import init_sentry  # noqa: E402

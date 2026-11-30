@@ -11,8 +11,7 @@ import {
 } from "@/data";
 import { useAskIntro } from "../home/IntroSheet";
 import { useUiV2 } from "@/lib/uiV2";
-import { HeaderV2 } from "../v2/ScreenV2";
-import { SegmentTabsV2 } from "../v2/DiscoverV2";
+import { DiscoverV5 } from "../v5/DiscoverV5";
 import { FilterSheet } from "./FilterSheet";
 import { GridSkeleton, JobRowItem, PersonTileCard, PromotedSlot, RowsSkeleton, StartupTileCard, TileGrid } from "./parts";
 
@@ -27,14 +26,18 @@ const isSegment = (s: string | null): s is Segment => SEGMENTS.some((x) => x.id 
  * Jobs · Map. Filters live in a bottom sheet. Students start on Jobs (a role nearby is what they came for), everyone else on People;
  * `?s=` picks one, and the last choice is kept for the session.
  */
+/** Under v5 (the `ui_v2` flag) Discover is the kit screen; otherwise the layout below. */
 export function Discover() {
+  return useUiV2() ? <DiscoverV5 /> : <DiscoverClassic />;
+}
+
+function DiscoverClassic() {
   const me = useMe().data;
   const path = usePathname();
   const [picked, setPicked] = useState<Segment | null>(null);
   const [filters, setFilters] = useState<DiscoverFilters>(NO_FILTERS);
   const [query, setQuery] = useState("");
   const [sheet, setSheet] = useState(false);
-  const v2 = useUiV2();
 
   // On first load and whenever Discover comes back into view (`/discover?s=jobs` from another screen picks Jobs).
   useEffect(() => {
@@ -75,14 +78,6 @@ export function Discover() {
     <>
       {map ? (
         <h1 className="sr-only">Discover</h1>
-      ) : v2 ? (
-        <div className="bg-c-bg text-c-text">
-          <HeaderV2 />
-          <SegmentTabsV2 items={SEGMENTS} value={seg} onChange={pick} label="Discover sections" className="mt-5 px-5" />
-          <h1 className="m-0 mt-4 px-5 text-[72px] font-bold leading-[0.9] tracking-[-0.06em]">{SEGMENTS.find((x) => x.id === seg)?.label}<span className="text-c-bright">.</span></h1>
-          <div className="mt-4 px-4 lg:px-0"><SearchField placeholder="People, startups, roles" aria-label="Search people, startups and roles" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
-          <div className="mt-6">{content}</div>
-        </div>
       ) : (
         <Screen title="Discover">
           <div className="flex flex-col gap-4 px-4 lg:px-0">
@@ -92,7 +87,7 @@ export function Discover() {
           <div className="mt-section">{content}</div>
         </Screen>
       )}
-      {map && <MapView visible={here} filters={filters} onFilters={setFilters} onOpenFilters={() => setSheet(true)} segment={v2 ? <SegmentTabsV2 items={SEGMENTS} value={seg} onChange={pick} label="Discover sections" /> : <SegmentedControl stretch label="Discover sections" items={SEGMENTS} value={seg} onChange={pick} className="material" />} />}
+      {map && <MapView visible={here} filters={filters} onFilters={setFilters} onOpenFilters={() => setSheet(true)} segment={<SegmentedControl stretch label="Discover sections" items={SEGMENTS} value={seg} onChange={pick} className="material" />} />}
       <FilterSheet open={sheet} onClose={() => setSheet(false)} segment={seg} value={filters} onApply={setFilters} />
     </>
   );

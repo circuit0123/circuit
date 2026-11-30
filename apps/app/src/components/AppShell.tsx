@@ -1,7 +1,7 @@
 "use client";
 
 import { Bell, Plus } from "lucide-react";
-import { Logo, TabBar, TabPager, cx, memberTabs, useToast, type PagerTab } from "@circuit/ui";
+import { Logo, TabBar, TabPager, cx, memberTabs, useToast, type PagerTab, type TabItem } from "@circuit/ui";
 import { useMotionValue } from "motion/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -9,7 +9,9 @@ import { useEffect, useState } from "react";
 import { composeHref, useFeatures, useInboxDot, useMe, useNotificationNudges, useUnreadCount } from "@/data";
 import { useDesktop } from "@/hooks/useDesktop";
 import { useUiV2 } from "@/lib/uiV2";
-import { NavV2 } from "./v2/NavV2";
+import { Intros } from "./v5/Intros";
+import { TabBarV5 } from "./v5/TabBarV5";
+import { V5_TABS } from "./v5/tabs";
 import { Circuits } from "./circuits/Circuits";
 import { Discover } from "./discover/Discover";
 import { Home } from "./home/Home";
@@ -20,6 +22,7 @@ import { Profile } from "./profile/Profile";
 /** The screen behind each tab id. Circuits is only in the bar while its flag is on (the features hook decides). */
 const NODES: Record<string, React.ReactNode> = {
   home: <Home />,
+  intros: <Intros />, // v5 only
   discover: <Discover />,
   circuits: <Circuits />,
   inbox: <Inbox />,
@@ -39,15 +42,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   // Bar order and labels come from the shared preset. `features.on` is false for anything the server has off or the app has no screens for.
-  const tabs = memberTabs({ circuits: features.on("circuits"), inboxDot });
+  // v5 has four tabs; Profile (Home header) and Circuits (a row on Profile) are pushed screens, but the desktop rail still lists them.
+  const classic = memberTabs({ circuits: features.on("circuits"), inboxDot });
+  const tabs: TabItem[] = v2 ? V5_TABS.map((t) => ({ id: t.id, label: t.label, href: t.href, icon: <t.Icon size={24} />, dot: t.id === "inbox" ? inboxDot : undefined })) : classic;
+  const railTabs = v2 ? [...tabs, ...classic.filter((t) => t.id === "circuits" || t.id === "profile")] : tabs;
   const fromPath = tabs.find((t) => t.href === path)?.id ?? null;
   const [picked, setPicked] = useState<string | null>(fromPath);
   useEffect(() => { setPicked(fromPath); }, [fromPath]); // eslint-disable-line react-hooks/set-state-in-effect
   const active = fromPath === null ? null : picked;
+  const railActive = v2 && (path === "/profile" || path === "/circuits") ? path.slice(1) : active;
   const progress = useMotionValue(Math.max(0, tabs.findIndex((t) => t.id === active)));
 
   const select = (id: string) => {
-    const d = tabs.find((x) => x.id === id);
+    const d = railTabs.find((x) => x.id === id);
     if (!d) return;
     if (id === active) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     setPicked(id);
@@ -56,7 +63,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const panes: PagerTab[] = tabs.map((t) => ({ id: t.id, node: NODES[t.id] }));
   const pushed = active === null;
-  const newLog = features.on("pulse") ? composeHref : null;
 
   return (
     <div id="app-root" className="min-h-dvh">
@@ -64,14 +70,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col gap-1 border-r border-separator px-6 py-8 lg:flex" style={{ top: "var(--dev-bar, 0px)" }}>
         <Link href="/" aria-label="Circuit, Home" onClick={(e) => { e.preventDefault(); select("home"); }} className="mx-3 mb-8 flex items-center"><Logo kind="lockup" height={32} /></Link>
         <nav aria-label="Main" className="flex flex-col gap-1">
-          {tabs.map((t) => (
+          {railTabs.map((t) => (
             <Link
               key={t.id}
               href={t.href}
               scroll={false}
               onClick={(e) => { e.preventDefault(); select(t.id); }}
-              aria-current={t.id === active ? "page" : undefined}
-              className={cx("flex h-12 items-center gap-4 rounded-control px-3 t-body", t.id === active ? "bg-surface font-semibold text-text" : "text-text-muted")}
+              aria-current={t.id === railActive ? "page" : undefined}
+              className={cx("flex h-12 items-center gap-4 rounded-control px-3 t-body", t.id === railActive ? "bg-surface font-semibold text-text" : "text-text-muted")}
             >
               <span className="relative flex">{t.icon}{t.dot && <span className="absolute -right-0.5 top-0 h-2 w-2 rounded-full bg-live ring-2 ring-bg" aria-hidden />}</span>
               {t.label}
@@ -92,16 +98,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="lg:pl-60">
         <div className="mx-auto flex w-full max-w-[1092px] justify-center lg:gap-14 lg:px-12">
-          <main data-page-behind className="w-full min-w-0 overflow-x-clip pb-[calc(88px+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:max-w-[600px] lg:p-0 lg:pb-12">
+          <main data-page-behind className={cx("w-full min-w-0 overflow-x-clip pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:max-w-[600px] lg:p-0 lg:pb-12", v2 && pushed ? "pb-[env(safe-area-inset-bottom)]" : "pb-[calc(88px+env(safe-area-inset-bottom))]")}>
             <TabPager className={pushed ? undefined : "min-h-dvh overflow-x-clip"} tabs={panes} value={active} progress={progress} swipe={!!me?.appearance.swipeTabs && !desktop && !pushed} onSwipe={(id) => select(id)} />
             {pushed && children}
           </main>
-          {!pushed && desktop && active === "home" && <HomeRail />}
+          {!pushed && desktop && active === "home" && !v2 && <HomeRail />}
         </div>
       </div>
 
       {!pushed && (v2
-        ? <NavV2 tabs={tabs.filter((t) => t.id !== "circuits")} active={active} onSelect={select} onCompose={newLog ? () => router.push(newLog) : undefined} />
+        ? <TabBarV5 active={active} onSelect={select} />
         : <TabBar tabs={tabs} active={active} progress={progress} onSelect={select} />)}
     </div>
   );

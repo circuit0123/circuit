@@ -11,6 +11,7 @@
  * - Connections ("New message"): the five chat people plus Dr. Lakshmi Narayanan (7), who has no conversation yet.
  * - Uploads (shared with build logs, F6): each PUT takes about half a second; "Uploads fail once" (upload_fails) fails the first try of
  *   each picture.
+ * - Intros: Farhan's chat began with an intro through Meera (2 Nov), Ishaan's with a direct one (3 Nov); the others have none.
  * - Decline (POST …/decline) says no to a request without blocking; the sender is not told.
  */
 import { delay, http, HttpResponse, type HttpHandler } from "msw";
@@ -100,6 +101,11 @@ const REPLIES: Record<number, string> = {
 const visible = (s: Scenario) => (s === "empty" ? [] : s === "under18" ? store.filter((c) => c.status !== "request") : store);
 
 const msgOut = (c: Conv, x: Msg): Schemas["MessageOut"] => ({ id: x.id, conversation_id: c.id, mine: x.mine, body: x.body, image: x.image, removed: x.removed, created_at: x.created_at, read_at: x.read ? x.created_at : null });
+/** Chats that began with an accepted intro: Farhan through Meera, Ishaan directly. */
+const INTRO_ORIGINS: Record<number, Schemas["ConversationOut"]["intro"]> = {
+  502: { via: INBOX_PEOPLE.meera, accepted_at: "2026-11-02T09:30:00+05:30" },
+  505: { via: null, accepted_at: "2026-11-03T18:00:00+05:30" },
+};
 const convOut = (c: Conv): Schemas["ConversationOut"] => {
   const last = c.messages[c.messages.length - 1] ?? null;
   return {
@@ -107,6 +113,7 @@ const convOut = (c: Conv): Schemas["ConversationOut"] => {
     last_message_at: last?.created_at ?? null,
     unread: c.messages.filter((x) => !x.mine && !x.read).length,
     last_message: last ? msgOut(c, last) : null,
+    intro: INTRO_ORIGINS[c.id] ?? null,
   };
 };
 

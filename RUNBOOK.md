@@ -334,6 +334,14 @@ After changing a limit or a plan, run `make usage-report ENV=production` again a
 ### Turn on branch protection (one line)
 Settings → Branches → rule for `main` → Require status checks → **ci** (see step 7 of the one-time setup).
 
+## pip, the news bot
+
+### Add, pause or remove a news feed
+Django admin → News → **News feeds** → Add: a name members will see ("The Wire") and the feed address (RSS 2.0 or Atom, must start with `https://`).
+pip posts at most `NEWS_MAX_PER_DAY` (5) headlines a day, newest first, from the last 24 hours, on the hourly `fetch-news` job (`make fetch-news` runs it now).
+Untick **Active** to pause a feed; nothing already posted is touched. A feed that cannot be read shows its reason in **Last error** and the others carry on.
+To take one headline down, hide its post in Django admin → Social → Posts (or action a member's report). Switching the `pulse` flag off stops the job and hides pip's posts like all build logs.
+
 ## Running the beta
 
 ### Approve a production deploy

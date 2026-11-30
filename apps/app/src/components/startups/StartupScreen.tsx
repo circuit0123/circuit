@@ -10,6 +10,8 @@ import {
 import { JobRowItem, RowsSkeleton } from "../discover/parts";
 import { useAskIntro } from "../home/IntroSheet";
 import { goBack } from "../jobs/JobScreen";
+import { StartupV5 } from "../v5/StartupV5";
+import { useUiV2 } from "@/lib/uiV2";
 import { ClaimSheet } from "./ClaimSheet";
 
 /**
@@ -18,6 +20,10 @@ import { ClaimSheet } from "./ClaimSheet";
  * from and offer founders `Claim this startup`. No public counts; the team sees its own views and interest privately.
  */
 export function StartupScreen({ id }: { id: number }) {
+  return useUiV2() ? <StartupV5 id={id} /> : <StartupClassic id={id} />;
+}
+
+function StartupClassic({ id }: { id: number }) {
   const router = useRouter();
   const q = useStartup(id);
   const s = q.data;
@@ -168,7 +174,7 @@ function Founder({ f, minor, self }: { f: StartupFounder; minor: boolean; self: 
   );
 }
 
-function MoreSheet({ open, onClose, startup }: { open: boolean; onClose: () => void; startup: StartupPage }) {
+export function MoreSheet({ open, onClose, startup }: { open: boolean; onClose: () => void; startup: StartupPage }) {
   const report = useReport();
   const toast = useToast();
   return (

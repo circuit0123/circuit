@@ -108,11 +108,11 @@ def _open_jobs(member: Member, f: dict) -> tuple[list[Job], dict[int, int] | Non
         qs = qs.filter(Q(stipend_max__gte=f["min_stipend"]) | Q(stipend_max__isnull=True, stipend_min__gte=f["min_stipend"]))
     lat, lng = default_centre(member)
     centre = Point(lng, lat, srid=4326)
-    qs = qs.annotate(dist=Distance("startup__location", centre))
+    qs = qs.annotate(dist=Distance("startup__public_location", centre))
     if f.get("max_distance_km") is not None:
         from django.contrib.gis.measure import D
 
-        qs = qs.filter(startup__location__isnull=False, dist__lte=D(km=f["max_distance_km"]))
+        qs = qs.filter(startup__public_location__isnull=False, dist__lte=D(km=f["max_distance_km"]))
     jobs: list[Job] = list(qs.order_by("-created_at", "-id").distinct()[:MAX_LISTED_JOBS])
     skills = student_skills(member) if member.role == Role.STUDENT else None
     if skills is not None:
@@ -161,7 +161,7 @@ def _team_startups(member: Member) -> set[int]:
 def _job_row(job: Job, skills: dict[int, int] | None, applied: set[int] | None = None, team: set[int] | None = None) -> dict:
     dist = getattr(job, "dist", None)
     owner = job.startup.claimed_by
-    loc = cast(Point | None, job.startup.location)
+    loc = cast(Point | None, job.startup.public_location)
     return {
         "id": job.pk, "title": job.title, "kind": job.kind, "description": job.description, "stipend_min": job.stipend_min,
         "stipend_max": job.stipend_max, "location": job.location, "is_open": job.is_open, "created_at": job.created_at,
@@ -171,7 +171,7 @@ def _job_row(job: Job, skills: dict[int, int] | None, applied: set[int] | None =
         "contact": person(owner) if owner is not None and owner.deleted_at is None else None,
         "is_team": owner is not None and job.startup_id in (team or set()),
         "lat": loc.y if loc else None, "lng": loc.x if loc else None,
-        "distance_km": round(dist.km, 2) if dist is not None else None,
+        "distance_km": round(round(dist.km * 2) / 2, 1) if dist is not None else None,
         "capabilities": [{"slug": c.capability.slug, "name": c.capability.name, "required": c.required} for c in job.capabilities.all()],
         "skill_match": job_match(skills, job) if skills is not None else None,
         "applied": (job.pk in applied) if applied is not None and skills is not None else None,
@@ -202,7 +202,7 @@ def skills_in_demand(member: Member, within_km: float, since=None, limit: int = 
     qs = JobCapability.objects.filter(
         job__is_open=True,
         job__startup__hidden_at__isnull=True,
-        job__startup__location__distance_lte=(centre, D(km=within_km)),
+        job__startup__public_location__distance_lte=(centre, D(km=within_km)),
     )
     if since is not None:
         qs = qs.filter(job__created_at__gte=since)

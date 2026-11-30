@@ -9,6 +9,7 @@ import { useFeatures } from "./features";
 import { useKey } from "./keys";
 import { useMe, type Me } from "./me";
 import { PROMOTED_STAND_IN, PROMOTED_STARTUP_STAND_IN, type MissingJobFields } from "./missing";
+import { logoFor } from "@/lib/brandfetch";
 import { MOCK } from "./mocks/config";
 import { useCities } from "./where";
 
@@ -76,7 +77,7 @@ export function useDiscoverPeople(filters: DiscoverFilters, on = true) {
   return { items, isPending: q.isPending && on, isError: q.isError, refetch: q.refetch };
 }
 
-export type StartupTile = { id: number; name: string; logo: string | null; sector: string; km: number | null; hiring: boolean; openRoles: number; careersUrl: string | null; fit: string | null; verified: boolean };
+export type StartupTile = { id: number; name: string; logo: string | null; sector: string; /** The neighbourhood (never a street). */ area: string | null; km: number | null; hiring: boolean; openRoles: number; careersUrl: string | null; fit: string | null; verified: boolean };
 
 /**
  * What a startup says about hiring. `hiring` from the API is the only truth; roles and the careers page only decide what we can offer:
@@ -90,8 +91,9 @@ export function hiringState(t: { hiring: boolean; openRoles: number; careersUrl:
 export const toStartupTile = (p: Schemas["PinOut"]): StartupTile => ({
   id: p.id,
   name: p.name,
-  logo: p.logo ?? null,
+  logo: logoFor({ logo: p.logo, domain: p.website_domain, claimed: p.claimed }),
   sector: sectorLabel(p.sector),
+  area: p.area ?? null,
   km: p.distance_km ?? null,
   hiring: p.hiring,
   openRoles: p.open_roles,
@@ -232,6 +234,6 @@ export function usePromotion(seg: "startups" | "jobs"): Promotion | null {
   if (me?.isMinor && !s.verified) return null;
   return {
     key: s.key, why: s.why, label: s.name, kind: "startup",
-    startup: { id: s.id, name: s.name, logo: null, sector: sectorLabel(s.sector), km: 7.4, hiring: true, openRoles: 2, careersUrl: null, fit: null, verified: s.verified },
+    startup: { id: s.id, name: s.name, logo: null, sector: sectorLabel(s.sector), area: null, km: 7.4, hiring: true, openRoles: 2, careersUrl: null, fit: null, verified: s.verified },
   };
 }

@@ -192,7 +192,8 @@ def test_team_can_edit_claimed_startup(make_member, make_startup, client_for):
     r = client_for(owner).patch(
         f"/api/startups/{s.pk}", json.dumps({"description": "New", "hiring": True, "lat": 13.0, "lng": 80.0})
     )
-    assert r.status_code == 200 and r.json()["description"] == "New" and r.json()["hiring"] is True and r.json()["lat"] == 13.0
+    assert r.status_code == 200 and r.json()["description"] == "New" and r.json()["hiring"] is True
+    assert r.json()["lat"] is None and r.json()["area"] is None  # no neighbourhood there: the exact point is not shown instead
     assert Event.objects.filter(type="startup.updated", actor=owner).exists()
 
 
@@ -330,3 +331,17 @@ def test_careers_url_is_hidden_from_an_under_18_on_an_unverified_startup(make_me
     assert by_name["Open"]["careers_url"] is None and by_name["Verified"]["careers_url"] == "https://x.io/jobs"
     assert kid.get(f"/api/startups/{open_s.pk}").json()["careers_url"] is None
     assert kid.get(f"/api/startups/{verified.pk}").json()["careers_url"] == "https://x.io/jobs"
+
+
+# -- website_domain on pins (the app draws a listed startup's logo from it) --------------
+def test_pins_carry_the_domain_of_listed_startups_only(make_member, make_startup, client_for):
+    make_startup("Listed", "listed.io", 13.09, 80.28)
+    make_startup("Claimed", "claimed.io", 13.1, 80.28, claimed_by=make_member("founder"))
+    c = client_for(make_member())
+    by_name = {p["name"]: p for p in pins(nearby(c))}
+    assert by_name["Listed"]["website_domain"] == "listed.io" and by_name["Claimed"]["website_domain"] is None
+    box = "min_lng=80.2&min_lat=13.0&max_lng=80.4&max_lat=13.2"
+    on_map = {p["name"]: p["website_domain"] for p in pins(c.get("/api/startups/map?" + box))}
+    assert on_map == {"Listed": "listed.io", "Claimed": None}
+    found = c.get("/api/search?q=Listed").json()["startups"]
+    assert found and found[0]["website_domain"] == "listed.io"

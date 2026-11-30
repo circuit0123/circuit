@@ -85,7 +85,7 @@ def storage_size() -> Reading:
 def sign_in_accounts() -> Reading:
     from apps.accounts.models import Member
 
-    n = Member.objects.filter(is_simulated=False, deleted_at__isnull=True).count()
+    n = Member.objects.filter(is_simulated=False, is_bot=False, deleted_at__isnull=True).count()
     return Reading("auth_users", "Sign-in accounts (monthly active users are at most this)", float(n), _limit("auth_users"), "")
 
 

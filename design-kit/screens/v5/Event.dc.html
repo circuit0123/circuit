@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circuit · Circuit Night</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D0C}
+a{color:#F4F6F5;text-decoration:none}
+button,input,textarea{font-family:inherit}
+input::placeholder,textarea::placeholder{color:#8A918D}
+:focus-visible{outline:2px solid #2FBF8A;outline-offset:2px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+.in{animation:in 410ms cubic-bezier(.25,1,.5,1) both}
+.d1{animation-delay:40ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:160ms}
+.sheet{animation:sheet 410ms cubic-bezier(.25,1,.5,1) both}.dim{animation:dim 300ms ease both}
+.tap{transition:transform 175ms cubic-bezier(.25,1,.5,1),opacity 175ms ease}
+.tap:active{transform:scale(.97);opacity:.85}
+.scroller{scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0B0D0C; color: #F4F6F5; font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; ">
+<img src="/_blob/c924640e8b58512cd5c2e89fe2fccbbc" alt="" aria-hidden="true" style="position: absolute; left: -60px; top: -80px; width: 510px; height: 520px; object-fit: cover; filter: blur(80px) saturate(1.2); opacity: 0.45"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 220px; height: 240px; background: linear-gradient(rgba(11,13,12,0), #0B0D0C)"></div>
+<header style="position: relative; height: 56px; padding: 6px 12px 0 12px; display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; align-items: center"><div style="display: flex"><a class="tap" href="Home.dc.html" aria-label="Back" style="position: relative; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #F4F6F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a></div><span></span><div style="display: flex; justify-content: flex-end; gap: 8px"><a class="tap" href="#share" aria-label="Share" style="position: relative; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #F4F6F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 9l5-5 5 5"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></a></div></header>
+<div class="in" style="position: relative; margin: 4px 16px 0 16px; height: 208px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.35)"><img src="/_blob/c924640e8b58512cd5c2e89fe2fccbbc" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<section class="in d1" style="position: relative; margin: 16px 16px 0 16px">
+  <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.025em; ">Circuit Night</h1>
+  <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D; "><span style="flex: 0 0 24px; width: 24px; height: 24px; border-radius: 6px; background: #0E2A20; display: flex; align-items: center; justify-content: center"><svg width="14.2" height="10" viewBox="6 22 88 62" role="img" aria-label="Circuit"><defs><mask id="cm1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect x="0" y="0" width="100" height="100" fill="#fff"></rect><circle cx="20" cy="68" r="11" fill="#000"></circle><circle cx="80" cy="68" r="11" fill="#000"></circle><circle cx="50" cy="39.5" r="8" fill="#000"></circle></mask></defs><path d="M20 68 C20 30, 80 30, 80 68" fill="none" stroke="#2FBF8A" stroke-width="7" stroke-linecap="round" mask="url(#cm1)"></path><circle cx="20" cy="68" r="7" fill="#2FBF8A"></circle><circle cx="80" cy="68" r="7" fill="#2FBF8A"></circle><circle cx="50" cy="39.5" r="4" fill="#ECEDEF"></circle></svg></span>Hosted by <span style="color: #F4F6F5; font-weight: 500">Circuit</span></div></section>
+<section class="in d2" style="position: relative; margin: 16px 16px 0 16px; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; gap: 12px; align-items: center"><span aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 10px; border: 1px solid #2A2F2C; overflow: hidden; display: flex; flex-direction: column"><span style="height: 14px; background: rgba(255,255,255,0.08); font-size: 9px; line-height: 14px; font-weight: 600; text-align: center; color: #9AA19D">[MON]</span><span style="flex: 1; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">[DD]</span></span>
+    <span><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 500;  font-weight: 600">[DAY], [DATE]</span><span style="display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D; ">7:00 PM – 9:30 PM</span></span></div>
+  <div style="display: flex; gap: 12px; align-items: center"><span aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 10px; border: 1px solid #2A2F2C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg></span>
+    <span><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 500;  font-weight: 600">[VENUE]</span><span style="display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D; ">Chennai · address shared once you're approved</span></span></div></section>
+<section class="in d3" aria-label="Going" style="position: relative; margin: 16px 16px 0 16px; padding: 12px; border-radius: 20px; background: #171A19; border: 1px solid #2A2F2C; display: flex; align-items: center; gap: 10px"><span style="display: flex"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 999px; background: #2A2420; color: #E5C3B4; border: 2px solid #171A19; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">M</span><span aria-hidden="true" style="margin-left: -10px; width: 28px; height: 28px; border-radius: 999px; background: #23232E; color: #C3BCF0; border: 2px solid #171A19; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">A</span><span aria-hidden="true" style="margin-left: -10px; width: 28px; height: 28px; border-radius: 999px; background: #1E2A25; color: #9FD9BF; border: 2px solid #171A19; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">I</span></span><span style="font-size: 13px; line-height: 18px; font-weight: 400; color: #F4F6F5; ">Meera, Arun and Ishaan are going</span></section>
+<section class="in d4" style="position: relative; margin: 16px 16px 0 16px"><h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: #9AA19D;  font-weight: 500">About</h2><p style="margin: 4px 0 0 0; font-size: 15px; line-height: 22px; font-weight: 400; ">Short demos, then tables by topic. Everyone leaves with three people to follow up with.</p></section>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 34px 16px; background: rgba(11,13,12,0.94); border-top: 1px solid #2A2F2C; "><a class="tap" href="#join" style="width: 100%; height: 52px; padding: 0 16px; box-sizing: border-box; border: 0; border-radius: 12px; background: #2FBF8A; color: #06140E; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; cursor: pointer; ">Request to join</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

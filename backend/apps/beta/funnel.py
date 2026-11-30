@@ -26,7 +26,7 @@ def _by_src(rows) -> dict[str, int]:
 def funnel(days: int | None = None) -> list[dict]:
     """One row per source: {"src": ..., "clicks": {"value", "hidden"}, ...}, biggest first. `days` limits to the last N days."""
     since = timezone.now() - timedelta(days=days) if days else None
-    members = Member.objects.filter(is_simulated=False, deleted_at__isnull=True)
+    members = Member.objects.filter(is_simulated=False, is_bot=False, deleted_at__isnull=True)
     visits = JoinVisit.objects.all()
     if since:
         members = members.filter(created_at__gte=since)

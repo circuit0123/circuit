@@ -27,6 +27,7 @@ def people(member: Member, text: str) -> list[dict]:
         deleted_at__isnull=True,
         is_minor=False,
         is_simulated=member.is_simulated,
+        is_bot=False,
         role__in=[Role.STUDENT, Role.FOUNDER, Role.MENTOR, Role.INVESTOR],
     ).exclude(Q(profile_visibility=Member.Visibility.HIDDEN) | Q(pk=member.pk) | Q(pk__in=blocked_ids(member.pk)))
     if member.is_minor:
@@ -37,9 +38,11 @@ def people(member: Member, text: str) -> list[dict]:
 
 
 def startups(member: Member, text: str) -> list[dict]:
-    qs = Startup.objects.filter(
-        Q(name__icontains=text) | Q(sector__icontains=text), location__isnull=False, hidden_at__isnull=True
-    ).order_by("name", "id")
+    qs = (
+        Startup.objects.filter(Q(name__icontains=text) | Q(sector__icontains=text), hidden_at__isnull=True)
+        .select_related("neighbourhood")
+        .order_by("name", "id")
+    )
     return services._pins(member, list(qs[:LIMIT]))
 
 

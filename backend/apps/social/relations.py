@@ -113,6 +113,8 @@ def may_message(sender: Member, recipient: Member) -> bool:
     """Under-18 rule for messages: a minor can only talk with their connections and with staff of their own organisation."""
     if sender.suspended_at or recipient.suspended_at or is_blocked(sender.pk, recipient.pk):
         return False
+    if sender.is_bot or recipient.is_bot:
+        return False
     if sender.role not in MESSAGING_ROLES or recipient.role not in MESSAGING_ROLES:
         return False
     if Role.PARTNER_ADMIN in (sender.role, recipient.role):
@@ -128,6 +130,8 @@ def may_request_connection(sender: Member, recipient: Member) -> bool:
     if sender.role not in SOCIAL_ROLES or recipient.role not in SOCIAL_ROLES:
         return False
     if sender.suspended_at or recipient.suspended_at or is_blocked(sender.pk, recipient.pk):
+        return False
+    if sender.is_bot or recipient.is_bot:
         return False
     if sender.is_minor or recipient.is_minor:
         return same_org(sender, recipient)

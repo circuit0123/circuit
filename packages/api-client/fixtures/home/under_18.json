@@ -36,6 +36,7 @@
             "display_name": "Imran Shaikh",
             "headline": "",
             "id": 106,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -63,6 +64,7 @@
             "display_name": "Suriya Nair",
             "headline": "",
             "id": 103,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -86,6 +88,7 @@
             "display_name": "Lavanya Reddy",
             "headline": "",
             "id": 73,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -109,6 +112,7 @@
             "display_name": "Elango Pandian",
             "headline": "",
             "id": 111,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -136,6 +140,7 @@
             "display_name": "Priyanka Venkatesh",
             "headline": "",
             "id": 64,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -159,6 +164,7 @@
             "display_name": "Ravi Kumar",
             "headline": "",
             "id": 10,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -186,6 +192,7 @@
             "display_name": "Bhavna Gupta",
             "headline": "",
             "id": 71,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -209,6 +216,7 @@
             "display_name": "Balaji Thomas",
             "headline": "",
             "id": 97,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -232,6 +240,7 @@
             "display_name": "Harini Pillai",
             "headline": "",
             "id": 79,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -255,6 +264,7 @@
             "display_name": "Gokul Patel",
             "headline": "",
             "id": 60,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -282,6 +292,7 @@
             "display_name": "Shruti Srinivasan",
             "headline": "",
             "id": 110,
+            "is_bot": false,
             "photo": null,
             "role": "student",
             "verification_level": 1
@@ -332,6 +343,7 @@
                 "display_name": "Ravi Kumar",
                 "headline": "",
                 "id": 10,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -364,6 +376,7 @@
               ],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "everyone"
             },
@@ -382,6 +395,7 @@
                 "display_name": "Imran Shaikh",
                 "headline": "",
                 "id": 106,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -407,6 +421,7 @@
               ],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "organisation"
             },
@@ -425,6 +440,7 @@
                 "display_name": "Bhavna Gupta",
                 "headline": "",
                 "id": 71,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -442,6 +458,7 @@
               "media": [],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "everyone"
             },
@@ -460,6 +477,7 @@
                 "display_name": "Gokul Patel",
                 "headline": "",
                 "id": 60,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -485,6 +503,7 @@
               ],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "organisation"
             },
@@ -504,7 +523,7 @@
               "skills": [
                 {
                   "name": "Backend development",
-                  "open_roles": 5,
+                  "open_roles": 6,
                   "slug": "backend-dev"
                 },
                 {
@@ -513,9 +532,9 @@
                   "slug": "frontend-dev"
                 },
                 {
-                  "name": "Embedded systems",
-                  "open_roles": 3,
-                  "slug": "embedded-systems"
+                  "name": "Mobile development",
+                  "open_roles": 4,
+                  "slug": "mobile-dev"
                 }
               ]
             }
@@ -531,6 +550,7 @@
                 "display_name": "Elango Pandian",
                 "headline": "",
                 "id": 111,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -556,6 +576,7 @@
               ],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "everyone"
             },
@@ -574,6 +595,7 @@
                 "display_name": "Suriya Nair",
                 "headline": "",
                 "id": 103,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -591,6 +613,7 @@
               "media": [],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "everyone"
             },
@@ -635,14 +658,14 @@
               },
               "created_at": "2026-03-01T06:00:00Z",
               "description": "",
-              "distance_km": 10.17,
+              "distance_km": 10.5,
               "duration_weeks": null,
               "id": 7,
               "is_open": true,
               "is_team": false,
               "kind": "full_time",
-              "lat": 13.108901517658738,
-              "lng": 80.217011916401,
+              "lat": 13.111921423717945,
+              "lng": 80.21966060634568,
               "location": "Anna Nagar, Chennai",
               "sector": "d2c",
               "skill_match": 0.08,
@@ -669,6 +692,7 @@
                 "display_name": "Karthik Chandrasekar",
                 "headline": "",
                 "id": 93,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -686,6 +710,7 @@
               "media": [],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "organisation"
             },
@@ -704,6 +729,7 @@
                 "display_name": "Saravanan Thomas",
                 "headline": "",
                 "id": 89,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -729,6 +755,7 @@
               ],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "organisation"
             },
@@ -747,6 +774,7 @@
                 "display_name": "Varun Annamalai",
                 "headline": "",
                 "id": 55,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -759,6 +787,7 @@
               "media": [],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "organisation"
             },
@@ -777,6 +806,7 @@
                 "display_name": "Yamini Krishnan",
                 "headline": "",
                 "id": 54,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -802,6 +832,7 @@
               ],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "everyone"
             },
@@ -820,6 +851,7 @@
                 "display_name": "Harini Pillai",
                 "headline": "",
                 "id": 79,
+                "is_bot": false,
                 "photo": null,
                 "role": "student",
                 "verification_level": 1
@@ -837,6 +869,7 @@
               "media": [],
               "my_reactions": [],
               "private_stats": null,
+              "source": null,
               "status": "visible",
               "visibility": "everyone"
             },

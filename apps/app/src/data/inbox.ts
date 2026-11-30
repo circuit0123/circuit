@@ -21,6 +21,8 @@ export type InboxRow = {
   unread: boolean;
   /** A request the viewer started and is waiting on. */
   waiting: boolean;
+  /** Set when the two met through an accepted intro; `via` is who passed it on (null: a direct intro). */
+  intro: { via: string | null } | null;
 };
 
 const IST = "Asia/Kolkata";
@@ -50,6 +52,7 @@ export const toInboxRow = (c: Conv): InboxRow => ({
   time: inboxTime(c.last_message_at),
   unread: c.unread > 0,
   waiting: c.status === "request" && c.started_by_me,
+  intro: c.intro ? { via: c.intro.via?.display_name ?? null } : null,
 });
 
 export const inboxKey = (folder: Folder) => ["inbox", folder];
@@ -77,16 +80,23 @@ export function useInbox(folder: Folder) {
 }
 
 /**
- * Whether the Inbox tab gets its dot: any conversation with something unread (`GET /api/conversations/unread-count`; Requests is always
- * 0 for under-18s). Refreshed by the member's own Realtime channel and every minute.
+ * How much is unread in the Inbox: `GET /api/conversations/unread-count` (Requests is always 0 for under-18s). Refreshed by the member's own
+ * Realtime channel and every minute. The v5 tab bar shows `total` as its badge.
  */
-export function useInboxDot(): boolean {
+export function useInboxUnread(): { chats: number; requests: number; total: number } {
   const qc = useQueryClient();
   const me = useMe().data;
   const { key, enabled } = useKey("inbox", "unread");
   const q = useQuery({ queryKey: key, enabled, refetchInterval: 60_000, queryFn: () => unwrap(api.GET("/api/conversations/unread-count")) });
   useChannels(me ? [`member:${me.id}`] : [], "conversation", () => qc.invalidateQueries({ queryKey: ["inbox"] }));
-  return (q.data?.chats ?? 0) + (q.data?.requests ?? 0) > 0;
+  const chats = q.data?.chats ?? 0;
+  const requests = q.data?.requests ?? 0;
+  return { chats, requests, total: chats + requests };
+}
+
+/** Whether the Inbox tab gets its dot: any conversation with something unread. */
+export function useInboxDot(): boolean {
+  return useInboxUnread().total > 0;
 }
 
 export type Connection = { id: number; name: string; photo: string | null; line: string };
