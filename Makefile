@@ -17,7 +17,7 @@ endef
 
 .DEFAULT_GOAL := help
 .PHONY: landing-screens simulate train ranker-report help doctor setup dev api app landing mock up down logs shell dbshell migrate migrations \
-	reset-demo assign-neighbourhoods load-startups admin-user invite-codes flags flag job jobs daily circuit-round retention export delete-account eval test test-web test-web-v2 check-v5-tokens test-landing e2e lint fmt check \
+	reset-demo assign-neighbourhoods load-startups admin-user invite-codes flags flag job jobs daily circuit-round retention export delete-account eval test test-web test-web-v2 check-v5-tokens map-glyphs test-landing e2e lint fmt check \
 	smoke load-test funnel api-freeze api-client openapi contract-fixtures build build-api build-api-multiarch build-web run-prod-local deploy rollback gcp-setup secret jobs-run monitoring backup-now restore-drill usage-report job-health
 
 help: ## List every command
@@ -203,6 +203,9 @@ test-web: ## Frontend: type check, the "only src/data talks to the backend" rule
 
 check-v5-tokens: ## v5 components use the kit tokens only: fails on a raw hex, rgb(), pixel value or arbitrary duration in v5 files
 	node scripts/check-v5-tokens.mjs
+
+map-glyphs: ## Rebuild the v5 map's Geist Mono label glyphs into apps/app/public/map-fonts (dev-only; needs `cargo install build_pbf_glyphs`)
+	./scripts/build_map_glyphs.sh
 
 test-web-v2: check-v5-tokens ## Frontend ui_v2: Playwright on mock mode with NEXT_PUBLIC_UI_V2=on at 390px and 1440px (every rebuilt screen renders, axe). No backend needed
 	pnpm --filter @circuit/app test:v2

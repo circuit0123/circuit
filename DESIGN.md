@@ -686,6 +686,7 @@ Under `ui_v2` the app follows the Circuit v5 design kit (`design-kit/`: README.m
 - Four tabs: Home, Intros, Discover, Inbox. Profile is in the Home header; Circuits (when its flag is on) is a row on Profile.
 - Components use tokens only: no raw hex, no pixel values (`make check-v5-tokens`).
 - Motion: 175ms / 410ms, `cubic-bezier(.25,1,.5,1)`, transform and opacity only, off under `prefers-reduced-motion`.
+- Map (Discover → Map, `components/v5/MapV5.tsx`): vector map (OpenFreeMap) in the kit's colours, which live only in `src/lib/mapStyle.ts`; labels Geist Mono uppercase from the glyph files in `public/map-fonts`. Claimed startups are logo tiles, listed ones grey lettermarks that only ever offer Claim; crowded pins merge into counted clusters that zoom in. Every pin has a 54px hit area and a name like "Tatvagrid, Agritech, Taramani, hiring". "You are here" shows only when the member has a saved location. The OpenStreetMap credit is always visible and the sheet says "Pins show the neighbourhood, never an exact address."
 
 Product rules do **not** change: reactions stay Helpful / Intro me / Let's talk with no public counts (F15); no fake users, counts or activity; one primary button per screen; under-18 rules; honest copy. The kit's sample names and numbers are placeholders and never ship. The `premium` checks run on the flag-off app; v5 has its own checks in `apps/app/tests/ui-v2.spec.ts`.
 

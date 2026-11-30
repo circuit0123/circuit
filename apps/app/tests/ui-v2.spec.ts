@@ -205,7 +205,7 @@ test.describe("ui_v2", () => {
 
   test("Map: header and filters render", async ({ page }) => {
     await open(page, "/discover?s=map&scenario=default");
-    await expect(page.getByRole("heading", { name: /Nearby/, level: 1 })).toBeVisible();
+    await expect(page.getByLabel("Search the map")).toBeVisible();
     await expect(page.getByRole("group", { name: "Map filters" }).getByRole("button", { name: "Hiring" })).toBeVisible();
   });
 

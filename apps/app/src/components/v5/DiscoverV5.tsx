@@ -16,8 +16,8 @@ import { useAskIntro } from "../home/IntroSheet";
 import { HomeHeader } from "./HomeHeader";
 import { PersonRow, RoleRow, StartupRow } from "./discoverUi";
 
-/** MapLibre is big: it loads only when the map is first opened (DESIGN.md §11). Phase 10 rebuilds the map; until then v5 reuses it. */
-const MapView = dynamic(() => import("../discover/MapView").then((m) => m.MapView), { ssr: false });
+/** MapLibre is big: it loads only when the map is first opened (DESIGN.md §11). */
+const MapV5 = dynamic(() => import("./MapV5").then((m) => m.MapV5), { ssr: false });
 
 const KEY = "circuit.discover.segment";
 const LIST: Segment[] = ["people", "startups", "jobs"];
@@ -61,13 +61,7 @@ export function DiscoverV5() {
     return (
       <>
         <h1 className="sr-only">Discover</h1>
-        <MapView
-          visible={here}
-          filters={filters}
-          onFilters={setFilters}
-          onOpenFilters={() => setSheet(true)}
-          segment={<SegmentedControl label="Discover sections" items={SEGMENTS} value={seg} onChange={(id) => pick(id as Segment)} />}
-        />
+        <MapV5 visible={here} filters={filters} onFilters={setFilters} onOpenFilters={() => setSheet(true)} onList={() => pick("startups")} />
         <FilterSheet open={sheet} onClose={() => setSheet(false)} segment={seg} value={filters} onApply={setFilters} />
       </>
     );
